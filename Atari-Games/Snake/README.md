@@ -3,6 +3,8 @@
 A snake game in a window, written in C++17 with SFML. Everything it shows and plays is made in the code: there are no
 pictures, fonts or sound files, so the program works from any directory.
 
+![A game with open edges: the snake has left the field at the top and comes in again at the bottom](doc/snake.png)
+
 ## Build
 
 Packages on Ubuntu and Debian:
