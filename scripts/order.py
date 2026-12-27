@@ -7,7 +7,6 @@ place only. Text between the markers is replaced, the rest is left alone:
 
     README.md                  <!-- TOC START -->     ... <!-- TOC END -->
                                <!-- STATUS START -->  ... <!-- STATUS END -->
-                               <!-- LICENSES START --> ... <!-- LICENSES END -->
     wiki/Project-Categories.md <!-- CATEGORIES START --> ... <!-- CATEGORIES END -->
 
 Usage: python3 scripts/order.py          rewrite the files
@@ -28,7 +27,6 @@ CATEGORIES = ROOT / "wiki" / "Project-Categories.md"
 
 CELL = 'style="padding:4px 8px; text-align:center; border:1px solid #ddd;"'
 HEAD = 'style="padding:4px 8px; text-align:center; font-weight:bold; border:1px solid #ddd;"'
-NO_LICENSE = "none stated"
 BADGES = {"tested": "✅ tested", "builds": "🔨 builds", "manual": "📖 manual"}
 
 
@@ -75,18 +73,6 @@ def build_status_table(data):
         for project in members:
             link = urllib.parse.quote(project["dir"])
             lines.append(f"| [{project['title']}](./{link}) | {project['summary']} | {BADGES[project['status']]} |")
-    return "\n".join(lines)
-
-
-def build_license_table(projects):
-    """One row per license; projects without one come last."""
-    groups = {}
-    for project in projects:
-        groups.setdefault(project["license"], []).append(project)
-    lines = ["| License | Projects |", "|---|---|"]
-    for name in sorted(groups, key=lambda n: (n == NO_LICENSE, n)):
-        links = ", ".join(f"[{p['title']}](./{urllib.parse.quote(p['dir'])})" for p in groups[name])
-        lines.append(f"| {name} | {links} |")
     return "\n".join(lines)
 
 
@@ -140,7 +126,6 @@ def generate(data):
         raise ValueError(f"README.md has no '### [..](./<dir>)' section for: {', '.join(absent)}")
     readme = replace_region(readme, "TOC", build_toc_table(projects))
     readme = replace_region(readme, "STATUS", build_status_table(data))
-    readme = replace_region(readme, "LICENSES", build_license_table(projects))
     categories = replace_region(CATEGORIES.read_text(encoding="utf-8"), "CATEGORIES",
                                 build_category_tables(data))
     return {README: readme, CATEGORIES: categories}

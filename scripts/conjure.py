@@ -61,7 +61,7 @@ def validate_manifest(data, root=ROOT):
     seen = set()
     for project in data.get("projects", []):
         name = project.get("dir", "<missing dir>")
-        for key in ("dir", "title", "category", "status", "build", "summary", "license"):
+        for key in ("dir", "title", "category", "status", "build", "summary"):
             if not project.get(key):
                 problems.append(f"{name}: '{key}' is missing")
         if name in seen:
@@ -330,7 +330,6 @@ def command_info(data, args):
     print(f"{project['title']}  ({project['dir']})\n  {project['summary']}")
     print(f"  status    {project['status']}: {project.get('reason', STATUSES[project['status']])}")
     print(f"  build     {project['build']}")
-    print(f"  license   {project['license']}")
     for key, label in (("apt", "needs"), ("apt_optional", "optional"), ("programs", "programs")):
         if project.get(key):
             print(f"  {label:<9} {' '.join(project[key])}")

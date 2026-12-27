@@ -30,8 +30,7 @@
       ],
       "programs": [
         "filelock"
-      ],
-      "license": "MIT"
+      ]
     },
     {
       "dir": "GenXPassword",
@@ -48,8 +47,7 @@
       "programs": [
         "genxpass",
         "GenXPassword"
-      ],
-      "license": "MIT"
+      ]
     },
     {
       "dir": "Chess_Engine",
@@ -62,8 +60,7 @@
       "programs": [
         "chess_uci",
         "chess_perft"
-      ],
-      "license": "MIT"
+      ]
     },
     {
       "dir": "NaiveCircuitSimulator",
@@ -77,7 +74,6 @@
         "nodewise",
         "nodewise-editor"
       ],
-      "license": "MIT",
       "apt": [
         "libsdl2-dev"
       ]
@@ -92,8 +88,7 @@
       "tech": "C++17",
       "programs": [
         "jsteps"
-      ],
-      "license": "MIT"
+      ]
     },
     {
       "dir": "Regular_Expression_Convertors",
@@ -105,8 +100,7 @@
       "tech": "C++17",
       "programs": [
         "regauto"
-      ],
-      "license": "MIT"
+      ]
     },
     {
       "dir": "Tokenizer_tok",
@@ -116,7 +110,6 @@
       "build": "cmake",
       "summary": "Table-driven tokenizer library for C, C++, Python, JavaScript and your own languages, with the highlighter tok.",
       "tech": "C11",
-      "license": "MIT",
       "programs": [
         "tok"
       ]
@@ -131,8 +124,7 @@
       "tech": "C++17",
       "programs": [
         "jsonconv"
-      ],
-      "license": "MIT"
+      ]
     },
     {
       "dir": "KeyToValue",
@@ -142,7 +134,6 @@
       "build": "cmake",
       "summary": "K2V configuration files: a C library that reads typed values and changes single ones in place, and the tool k2v.",
       "tech": "C11",
-      "license": "MIT",
       "programs": [
         "k2v"
       ]
@@ -155,7 +146,6 @@
       "build": "cmake",
       "summary": "crew, a header-only thread pool: results, exceptions, follow-ups, a bounded queue, parallel loops and a clean end.",
       "tech": "C++17",
-      "license": "MIT",
       "programs": [
         "crew_first_steps",
         "crew_count_primes",
@@ -170,7 +160,6 @@
       "build": "cmake",
       "summary": "hailstone calculates Collatz sequences for numbers of any size and searches ranges for records.",
       "tech": "C++17",
-      "license": "MIT",
       "programs": [
         "hailstone"
       ]
@@ -183,7 +172,6 @@
       "build": "cmake",
       "summary": "staticpagegen makes a web page and a Gopher menu for every directory of a tree and updates only what has changed.",
       "tech": "C11",
-      "license": "MIT",
       "programs": [
         "staticpagegen"
       ]
@@ -196,7 +184,6 @@
       "build": "cmake",
       "summary": "monitor, a process monitor for the terminal with sorting, a filter and signals, and one measurement as text or JSON for scripts.",
       "tech": "C++17",
-      "license": "MIT",
       "programs": [
         "monitor"
       ]
@@ -212,7 +199,6 @@
       "apt_optional": [
         "libsfml-dev"
       ],
-      "license": "MIT",
       "programs": [
         "tetris",
         "snake",
@@ -230,7 +216,6 @@
       "apt_optional": [
         "libsfml-dev"
       ],
-      "license": "MIT",
       "programs": [
         "hangman"
       ]
@@ -246,7 +231,6 @@
       "apt": [
         "libsdl2-dev"
       ],
-      "license": "MIT",
       "programs": [
         "pong"
       ]
@@ -259,7 +243,6 @@
       "build": "cmake",
       "summary": "matrix, falling characters for the terminal, with options for colour, speed and characters and pictures that can be repeated.",
       "tech": "C11",
-      "license": "MIT",
       "programs": [
         "matrix"
       ]
@@ -272,7 +255,6 @@
       "build": "cmake",
       "summary": "pipes, growing pipes for the terminal, with options for number, style, crossings and colour and pictures that can be repeated.",
       "tech": "C11",
-      "license": "MIT",
       "programs": [
         "pipes"
       ]

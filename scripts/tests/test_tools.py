@@ -13,7 +13,7 @@ import order  # noqa: E402
 
 def project(**changes):
     base = {"dir": "Demo", "title": "Demo", "category": "tools", "status": "tested",
-            "build": "cmake", "summary": "A demo.", "license": "MIT"}
+            "build": "cmake", "summary": "A demo."}
     return {**base, **changes}
 
 
@@ -44,7 +44,7 @@ class Manifest(unittest.TestCase):
                 ({"dir": "Gone"}, "does not exist"), ({"category": "x"}, "unknown category"),
                 ({"status": "great"}, "unknown status"), ({"build": "bazel"}, "unknown build system"),
                 ({"summary": ""}, "'summary' is missing"),
-                ({"license": ""}, "'license' is missing"), ({"build": "none"}, "nothing to build"),
+                ({"summary": ""}, "'summary' is missing"), ({"build": "none"}, "nothing to build"),
                 ({"status": "manual"}, "needs a 'reason'"), ({"build": "script"}, "needs 'commands'")):
             with self.subTest(changes):
                 self.assertTrue(any(expected in p for p in self.problems(project(**changes))))
@@ -136,13 +136,6 @@ class Documentation(unittest.TestCase):
         table = order.build_toc_table(projects)
         for entry in projects:
             self.assertEqual(table.count(f">{entry['title']}</a>"), 1)
-
-
-    def test_licenses_list_unlicensed_projects_last(self):
-        table = order.build_license_table([project(title="A", license=order.NO_LICENSE), project(title="B"),
-                                           project(title="C", license="Unlicense")])
-        self.assertEqual([row.split("|")[1].strip() for row in table.splitlines()[2:]],
-                         ["MIT", "Unlicense", order.NO_LICENSE])
 
 
 class CommandLine(unittest.TestCase):
