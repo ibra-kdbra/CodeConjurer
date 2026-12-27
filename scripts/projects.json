@@ -109,6 +109,19 @@
       "license": "MIT"
     },
     {
+      "dir": "KeyToValue",
+      "title": "Key To Value",
+      "category": "libraries",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "K2V configuration files: a C library that reads typed values and changes single ones in place, and the tool k2v.",
+      "tech": "C11",
+      "license": "MIT",
+      "programs": [
+        "k2v"
+      ]
+    },
+    {
       "dir": "Thread_Pool",
       "title": "Thread Pool",
       "category": "libraries",

@@ -1,0 +1,9 @@
+# Settings of the example server
+name = "demo server"
+port = "8080"
+verbose = "true"
+timeout = "2.5"
+
+# Hosts that may connect
+allow = ["127.0.0.1", "10.0.0.7"]
+greeting = "Hello,\nworld"
