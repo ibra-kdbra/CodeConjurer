@@ -1,183 +1,172 @@
 #!/usr/bin/env python3
 """
-README Table of Contents Generator
+Generate the parts of the documentation that list projects.
 
-This script automatically generates and updates the Table of Contents (TOC)
-in the README.md file based on project directories in the repository.
+Everything comes from scripts/projects.json, so a project is described in one
+place only. Text between the markers is replaced, the rest is left alone:
+
+    README.md                  <!-- TOC START -->     ... <!-- TOC END -->
+                               <!-- STATUS START -->  ... <!-- STATUS END -->
+                               <!-- LICENSES START --> ... <!-- LICENSES END -->
+    wiki/Project-Categories.md <!-- CATEGORIES START --> ... <!-- CATEGORIES END -->
+
+Usage: python3 scripts/order.py          rewrite the files
+       python3 scripts/order.py --check  only report whether they are current
 """
-import os
-import sys
+import json
 import math
 import re
+import sys
 import urllib.parse
-from pathlib import Path
 from itertools import zip_longest
+from pathlib import Path
 
-# Configuration
-README = "README.md"
-EXCLUDE = {".git", ".github", "scripts", "__pycache__", "wiki"}
-# Override mapping: directory name -> desired header display
-OVERRIDES = {
-    "Dump_c++": "Dump C++",
-    # can add any other overrides
-}
+ROOT = Path(__file__).resolve().parent.parent
+MANIFEST = ROOT / "scripts" / "projects.json"
+README = ROOT / "README.md"
+CATEGORIES = ROOT / "wiki" / "Project-Categories.md"
 
-
-def display_name(name):
-    """Derive a human-friendly display name for TOC entries."""
-    if name in OVERRIDES:
-        return OVERRIDES[name]
-    # Insert spaces before camelCase boundaries, then replace underscores
-    s = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', name)
-    s = s.replace('_', ' ')
-    return s.strip()
+CELL = 'style="padding:4px 8px; text-align:center; border:1px solid #ddd;"'
+HEAD = 'style="padding:4px 8px; text-align:center; font-weight:bold; border:1px solid #ddd;"'
+NO_LICENSE = "none stated"
+BADGES = {"tested": "✅ tested", "builds": "🔨 builds", "manual": "📖 manual"}
 
 
-def slugify(name):
-    """Create a GitHub-style slug for anchor IDs."""
-    base = OVERRIDES.get(name, name)
-    # Split camelCase and underscores
-    s = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', base)
-    s = s.replace('_', ' ')
-    s = s.lower()
-    # Remove plus signs
-    s = s.replace('+', '')
-    # Keep alphanumeric, spaces, hyphens
-    s = re.sub(r"[^\w\s-]", "", s)
-    # Collapse spaces into hyphens
-    return re.sub(r"\s+", "-", s.strip())
+def slugify(title):
+    """The anchor GitHub gives to a heading with this text."""
+    kept = re.sub(r"[^\w\s-]", "", title.lower())
+    return re.sub(r"\s", "-", kept.strip())
 
 
-def header_display_from_slug(slug):
-    """Convert slug back to a Title Case display without hyphens."""
-    disp = slug.replace('-', ' ')
-    return disp.title()
-
-
-def header_range(col):
-    """Compute column header ranges (e.g., 'A-M')."""
-    if not col:
+def header_range(column):
+    """Column header such as 'A–J'."""
+    if not column:
         return ""
-    first = slugify(col[0])[0].upper()
-    last = slugify(col[-1])[0].upper()
-    return f"{first}–{last}"
-
-
-def collect_projects(base_path):
-    """Collect and return sorted list of project directories."""
-    base = Path(base_path)
-    if not base.is_dir():
-        raise ValueError(f"Base path '{base_path}' is not a valid directory")
-    
-    projects = sorted(
-        [d.name for d in base.iterdir()
-         if d.is_dir()
-         and d.name not in EXCLUDE
-         and not d.name.startswith('.')],
-        key=str.lower
-    )
-    return projects
+    return f"{column[0]['title'][0].upper()}–{column[-1]['title'][0].upper()}"
 
 
 def build_toc_table(projects):
-    """Build HTML table for the Table of Contents."""
-    # Split into 3 roughly even columns
-    cols = 3
-    chunk = math.ceil(len(projects) / cols) if projects else 1
-    columns = [projects[i*chunk:(i+1)*chunk] for i in range(cols)]
-
-    # Build HTML table
-    lines = [
-        '<table style="width:100%; border-collapse: collapse; border:1px solid #ddd;">',
-        '  <thead>',
-        '    <tr>'
-    ]
-    for col in columns:
-        lines.append(
-            f'      <th style="padding:4px 8px; text-align:center; font-weight:bold; border:1px solid #ddd;">{header_range(col)}</th>'
-        )
-    lines += ['    </tr>', '  </thead>', '  <tbody>']
-
-    for row in zip_longest(*columns, fillvalue=""):
-        lines.append('    <tr>')
-        for cell in row:
-            if cell:
-                slug = slugify(cell)
-                disp = display_name(cell)
-                lines.append(
-                    f'      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#' + slug + f'">{disp}</a></td>'
-                )
-            else:
-                lines.append(
-                    '      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"></td>'
-                )
-        lines.append('    </tr>')
-    lines += ['  </tbody>', '</table>']
+    """Three-column HTML table linking to the README sections."""
+    columns_count = 3
+    chunk = max(1, math.ceil(len(projects) / columns_count))
+    columns = [projects[i * chunk:(i + 1) * chunk] for i in range(columns_count)]
+    lines = ['<table style="width:100%; border-collapse: collapse; border:1px solid #ddd;">',
+             "  <thead>", "    <tr>"]
+    lines += [f"      <th {HEAD}>{header_range(column)}</th>" for column in columns]
+    lines += ["    </tr>", "  </thead>", "  <tbody>"]
+    for row in zip_longest(*columns):
+        lines.append("    <tr>")
+        for project in row:
+            link = f'<a href="#{slugify(project["title"])}">{project["title"]}</a>' if project else ""
+            lines.append(f"      <td {CELL}>{link}</td>")
+        lines.append("    </tr>")
+    lines += ["  </tbody>", "</table>"]
     return "\n".join(lines)
 
 
-def normalize_headers(content):
-    """Normalize all headers to slug-based Title Case (no underscores or hyphens)."""
-    pattern = re.compile(r'^(### \[)([^\]]+)(\]\(\./([^\)]+)\))', re.MULTILINE)
-    
-    def repl(match):
-        raw = match.group(4)
-        # Decode URL-encoded directory name
-        decoded = urllib.parse.unquote(raw)
-        # Generate slug and display
-        slug = slugify(decoded)
-        disp = header_display_from_slug(slug)
-        # Keep original raw in link
-        return f"### [{disp}](./{raw})"
-    
-    return pattern.sub(repl, content)
+def build_status_table(data):
+    """One row per project, grouped by category."""
+    lines = ["| Project | What it is | Status |", "|---|---|---|"]
+    for category, name in data["categories"].items():
+        members = [p for p in data["projects"] if p["category"] == category]
+        if not members:
+            continue
+        lines.append(f"| **{name}** | | |")
+        for project in members:
+            link = urllib.parse.quote(project["dir"])
+            lines.append(f"| [{project['title']}](./{link}) | {project['summary']} | {BADGES[project['status']]} |")
+    return "\n".join(lines)
 
 
-def update_toc_in_content(content, new_toc):
-    """Replace TOC region in content with new TOC."""
-    toc_re = re.compile(r"(<!-- TOC START -->)(.*?)(<!-- TOC END -->)", re.S)
-    return toc_re.sub(rf"\1\n{new_toc}\n\3", content)
+def build_license_table(projects):
+    """One row per license; projects without one come last."""
+    groups = {}
+    for project in projects:
+        groups.setdefault(project["license"], []).append(project)
+    lines = ["| License | Projects |", "|---|---|"]
+    for name in sorted(groups, key=lambda n: (n == NO_LICENSE, n)):
+        links = ", ".join(f"[{p['title']}](./{urllib.parse.quote(p['dir'])})" for p in groups[name])
+        lines.append(f"| {name} | {links} |")
+    return "\n".join(lines)
+
+
+def build_category_tables(data):
+    """The wiki page: one table per category."""
+    sections = []
+    for category, name in data["categories"].items():
+        members = [p for p in data["projects"] if p["category"] == category]
+        if not members:
+            continue
+        rows = [f"| [{p['title']}](Project-Overview#{slugify(p['title'])}) | {p['summary']} "
+                f"| {p.get('tech', '')} | {BADGES[p['status']]} |" for p in members]
+        sections.append("\n".join([f"## {name}", "", "| Project | Description | Technologies | Status |",
+                                   "|---------|-------------|--------------|--------|", *rows]))
+    return "\n\n---\n\n".join(sections)
+
+
+def normalize_headers(content, projects):
+    """Give every '### [..](./Dir)' heading the title from the manifest, so anchors match."""
+    titles = {p["dir"]: p["title"] for p in projects}
+
+    def replace(match):
+        directory = urllib.parse.unquote(match.group(2)).strip("/")
+        title = titles.get(directory, match.group(1))
+        return f"### [{title}](./{match.group(2)})"
+
+    return re.sub(r"^### \[([^\]]+)\]\(\./([^)]+)\)", replace, content, flags=re.MULTILINE)
+
+
+def replace_region(content, name, generated):
+    """Replace the text between '<!-- NAME START -->' and '<!-- NAME END -->'."""
+    region = re.compile(rf"(<!-- {name} START -->)(.*?)(<!-- {name} END -->)", re.S)
+    if not region.search(content):
+        raise ValueError(f"markers for {name} not found")
+    return region.sub(lambda m: f"{m.group(1)}\n{generated}\n{m.group(3)}", content)
+
+
+def missing_sections(readme, projects):
+    """Projects without their own README section."""
+    present = {urllib.parse.unquote(d).strip("/")
+               for d in re.findall(r"^### \[[^\]]+\]\(\./([^)]+)\)", readme, flags=re.MULTILINE)}
+    return [p["dir"] for p in projects if p["dir"] not in present]
+
+
+def generate(data):
+    """Return {path: new content}."""
+    projects = sorted(data["projects"], key=lambda p: p["title"].lower())
+    readme = normalize_headers(README.read_text(encoding="utf-8"), projects)
+    absent = missing_sections(readme, projects)
+    if absent:
+        raise ValueError(f"README.md has no '### [..](./<dir>)' section for: {', '.join(absent)}")
+    readme = replace_region(readme, "TOC", build_toc_table(projects))
+    readme = replace_region(readme, "STATUS", build_status_table(data))
+    readme = replace_region(readme, "LICENSES", build_license_table(projects))
+    categories = replace_region(CATEGORIES.read_text(encoding="utf-8"), "CATEGORIES",
+                                build_category_tables(data))
+    return {README: readme, CATEGORIES: categories}
 
 
 def main():
-    """Main entry point for the TOC generator."""
-    readme_path = Path(README)
-    
-    # Verify README exists
-    if not readme_path.is_file():
-        print(f"Error: {README} not found in current directory", file=sys.stderr)
-        sys.exit(1)
-    
+    """Main entry point."""
+    check = "--check" in sys.argv[1:]
     try:
-        # Collect project directories
-        projects = collect_projects('.')
-        
-        if not projects:
-            print("Warning: No project directories found", file=sys.stderr)
-        
-        # Build new TOC
-        new_toc = build_toc_table(projects)
-        
-        # Read README.md
-        content = readme_path.read_text(encoding="utf-8")
-        
-        # Normalize headers
-        content = normalize_headers(content)
-        
-        # Replace TOC region
-        updated = update_toc_in_content(content, new_toc)
-        
-        # Write back if changed
-        if updated != content:
-            readme_path.write_text(updated, encoding="utf-8")
-            print(f"✅ {README} updated successfully")
+        data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        outdated = {path: text for path, text in generate(data).items()
+                    if path.read_text(encoding="utf-8") != text}
+    except (OSError, ValueError, KeyError) as err:
+        print(f"Error: {err}", file=sys.stderr)
+        return 1
+    for path, text in outdated.items():
+        name = path.relative_to(ROOT)
+        if check:
+            print(f"❌ {name} is out of date, run: python3 scripts/order.py", file=sys.stderr)
         else:
-            print(f"ℹ️  {README} already up to date")
-            
-    except (OSError, ValueError) as e:
-        print(f"Error: {e}", file=sys.stderr)
-        sys.exit(1)
+            path.write_text(text, encoding="utf-8")
+            print(f"✅ {name} updated")
+    if not outdated:
+        print("ℹ️  Documentation already up to date")
+    return 1 if check and outdated else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

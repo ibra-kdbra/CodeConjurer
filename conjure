@@ -1,0 +1,3 @@
+#!/bin/sh
+# Entry point for the repository tool, see scripts/conjure.py.
+exec python3 "$(dirname "$0")/scripts/conjure.py" "$@"

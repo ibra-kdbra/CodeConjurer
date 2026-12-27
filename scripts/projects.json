@@ -1,0 +1,109 @@
+{
+  "apt_base": [
+    "build-essential",
+    "cmake",
+    "ninja-build",
+    "pkg-config",
+    "libgtest-dev"
+  ],
+  "categories": {
+    "security": "🔐 Security & Cryptography",
+    "engines": "♟️ Engines & Simulation",
+    "languages": "🛠️ Compilers & Language Tools",
+    "libraries": "📚 Libraries & Frameworks",
+    "algorithms": "🧮 Algorithms & Data Structures",
+    "tools": "🔧 Developer & System Tools",
+    "games": "🎮 Games",
+    "graphics": "🖼️ Graphics & Visualization"
+  },
+  "projects": [
+    {
+      "dir": "FileLockSocket",
+      "title": "File Lock Socket",
+      "category": "security",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Encrypt files and send them over the network with one tool, filelock: tampering, truncation and wrong passwords are detected.",
+      "tech": "C++17, OpenSSL",
+      "apt": [
+        "libssl-dev"
+      ],
+      "programs": [
+        "filelock"
+      ],
+      "license": "MIT"
+    },
+    {
+      "dir": "Chess_Engine",
+      "title": "Chess Engine",
+      "category": "engines",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "UCI chess engine with a full search and tapered evaluation, and an optional board window to play against it.",
+      "tech": "C++17",
+      "programs": [
+        "chess_uci",
+        "chess_perft"
+      ],
+      "license": "MIT"
+    },
+    {
+      "dir": "NaiveCircuitSimulator",
+      "title": "Naive Circuit Simulator",
+      "category": "engines",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "nodewise calculates circuits of any shape: operating point, DC sweep, AC and transient analysis, as a library, a command and an editor.",
+      "tech": "C++17, SDL2 (editor)",
+      "programs": [
+        "nodewise",
+        "nodewise-editor"
+      ],
+      "license": "MIT",
+      "apt": [
+        "libsdl2-dev"
+      ]
+    },
+    {
+      "dir": "Regular_Expression_Convertors",
+      "title": "Regular Expression Convertors",
+      "category": "languages",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "regauto turns regular expressions into ε-NFA, NFA, DFA and minimal DFA, matches words and compares two expressions.",
+      "tech": "C++17",
+      "programs": [
+        "regauto"
+      ],
+      "license": "MIT"
+    },
+    {
+      "dir": "Thread_Pool",
+      "title": "Thread Pool",
+      "category": "libraries",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "crew, a header-only thread pool: results, exceptions, follow-ups, a bounded queue, parallel loops and a clean end.",
+      "tech": "C++17",
+      "license": "MIT",
+      "programs": [
+        "crew_first_steps",
+        "crew_count_primes",
+        "crew_bounded_queue"
+      ]
+    },
+    {
+      "dir": "Collatz",
+      "title": "Collatz",
+      "category": "algorithms",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "hailstone calculates Collatz sequences for numbers of any size and searches ranges for records.",
+      "tech": "C++17",
+      "license": "MIT",
+      "programs": [
+        "hailstone"
+      ]
+    }
+  ]
+}
