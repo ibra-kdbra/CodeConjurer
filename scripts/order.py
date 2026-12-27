@@ -8,6 +8,10 @@ place only. Text between the markers is replaced, the rest is left alone:
     README.md                  <!-- TOC START -->     ... <!-- TOC END -->
                                <!-- STATUS START -->  ... <!-- STATUS END -->
     wiki/Project-Categories.md <!-- CATEGORIES START --> ... <!-- CATEGORIES END -->
+    wiki/Project-Overview.md   <!-- OVERVIEW START --> ... <!-- OVERVIEW END -->
+
+The overview in the wiki repeats the sections of README.md, with links that work
+from there.
 
 Usage: python3 scripts/order.py          rewrite the files
        python3 scripts/order.py --check  only report whether they are current
@@ -24,6 +28,9 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "scripts" / "projects.json"
 README = ROOT / "README.md"
 CATEGORIES = ROOT / "wiki" / "Project-Categories.md"
+OVERVIEW = ROOT / "wiki" / "Project-Overview.md"
+REPOSITORY = "https://github.com/ibra-kdbra/CodeConjurer"
+RAW = "https://raw.githubusercontent.com/ibra-kdbra/CodeConjurer/main"
 
 CELL = 'style="padding:4px 8px; text-align:center; border:1px solid #ddd;"'
 HEAD = 'style="padding:4px 8px; text-align:center; font-weight:bold; border:1px solid #ddd;"'
@@ -117,6 +124,36 @@ def missing_sections(readme, projects):
     return [p["dir"] for p in projects if p["dir"] not in present]
 
 
+def section(readme, directory):
+    """The text of a project in README.md, without the heading and the link back to the list."""
+    for match in re.finditer(r"^### \[[^\]]+\]\(\./([^)]+)\)[^\n]*\n(.*?)(?=^### \[|^## |\Z)", readme, re.S | re.M):
+        if urllib.parse.unquote(match.group(1)).strip("/") == directory:
+            return match.group(2).split('<div align="right">')[0].strip()
+    raise ValueError(f"README.md has no section for {directory}")
+
+
+def for_the_wiki(text):
+    """Relative links lead to the repository, relative pictures to the files themselves. Code stays as it is."""
+    parts = re.split(r"(^```.*?^```|`[^`\n]*`)", text, flags=re.S | re.M)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r'(!\[[^\]]*\]\(|src=")\./', rf"\g<1>{RAW}/", parts[i])
+        parts[i] = re.sub(r'(\]\(|href=")\./', rf"\g<1>{REPOSITORY}/blob/main/", parts[i])
+    return "".join(parts)
+
+
+def build_overview(readme, projects):
+    """The wiki page with one section per project."""
+    sections = []
+    for project in projects:
+        link = f"{REPOSITORY}/tree/main/{urllib.parse.quote(project['dir'])}"
+        facts = [f"**Directory**: [`{project['dir']}`]({link})", f"**Written in**: {project.get('tech', 'C++')}"]
+        if project.get("programs"):
+            facts.append("**Programs**: " + ", ".join(f"`{name}`" for name in project["programs"]))
+        sections.append("\n\n".join([f"## {project['title']}", " · ".join(facts),
+                                     for_the_wiki(section(readme, project["dir"]))]))
+    return "\n\n---\n\n".join(sections)
+
+
 def generate(data):
     """Return {path: new content}."""
     projects = sorted(data["projects"], key=lambda p: p["title"].lower())
@@ -128,7 +165,8 @@ def generate(data):
     readme = replace_region(readme, "STATUS", build_status_table(data))
     categories = replace_region(CATEGORIES.read_text(encoding="utf-8"), "CATEGORIES",
                                 build_category_tables(data))
-    return {README: readme, CATEGORIES: categories}
+    overview = replace_region(OVERVIEW.read_text(encoding="utf-8"), "OVERVIEW", build_overview(readme, projects))
+    return {README: readme, CATEGORIES: categories, OVERVIEW: overview}
 
 
 def main():

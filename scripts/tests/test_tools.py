@@ -104,12 +104,13 @@ class Links(unittest.TestCase):
     def test_only_missing_relative_targets_are_reported(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            (root / "a b.md").write_text("x")
+            (root / "a b.md").write_text("## A *part*, with [link](x)\n## Same\n## Same\n```\n# code\n```\n")
             page = root / "README.md"
-            page.write_text("[ok](./a%20b.md#part) [web](https://example.org) [here](#top)\n"
+            page.write_text("[ok](./a%20b.md#a-part-with-link) [web](https://example.org) [here](#top)\n"
+                            '<a id="top"></a> [second](a%20b.md#same-1) [none](a%20b.md#code) [no](#same)\n'
                             '[gone](./gone.md) <img src="gone.png"> `[code](no.md)`\n'
                             "```\n[code](no.md)\n```\n")
-            self.assertEqual(conjure.broken_links(page), ["./gone.md", "gone.png"])
+            self.assertEqual(conjure.broken_links(page), ["a%20b.md#code", "#same", "./gone.md", "gone.png"])
 
 
 class Documentation(unittest.TestCase):
@@ -130,6 +131,21 @@ class Documentation(unittest.TestCase):
                          "a\n<!-- TOC START -->\nnew \\1\n<!-- TOC END -->\nb")
         with self.assertRaises(ValueError):
             order.replace_region("no markers", "TOC", "x")
+
+    def test_overview_repeats_the_readme_with_links_for_the_wiki(self):
+        readme = ("### [Dump C++](./Dump_c%2B%2B)\n\nSee [here](./Dump_c%2B%2B/a.md) and `[code](./b)`.\n"
+                  '<img src="./Dump_c%2B%2B/a.png">\n```\n# [c](./d)\n```\n\n<div align="right">\nback\n</div>\n\n#\n\n'
+                  "### [Next](./Next)\n\nother\n")
+        text = order.build_overview(readme, [project(dir="Dump_c++", title="Dump C++", programs=["abidump"])])
+        self.assertIn("## Dump C++\n", text)
+        self.assertIn("**Programs**: `abidump`", text)
+        self.assertIn(f"See [here]({order.REPOSITORY}/blob/main/Dump_c%2B%2B/a.md) and `[code](./b)`.", text)
+        self.assertIn(f'<img src="{order.RAW}/Dump_c%2B%2B/a.png">', text)
+        self.assertIn("```\n# [c](./d)\n```", text)
+        for other in ("back", "Next", "other"):
+            self.assertNotIn(other, text)
+        with self.assertRaises(ValueError):
+            order.section(readme, "Dump")
 
     def test_all_projects_are_in_the_table_once(self):
         projects = [project(dir=f"P{i}", title=f"P{i:02}") for i in range(7)]

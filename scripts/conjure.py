@@ -274,19 +274,34 @@ def build_many(projects, args, with_tests):
 LINK = re.compile(r"\]\(<?([^)>\s]+)>?(?:\s+\"[^\"]*\")?\)|(?:src|href)=\"([^\"]+)\"")
 
 
-def broken_links(document, root=ROOT):
-    """Relative links in a Markdown file that point at nothing."""
+def anchors(document):
+    """The names that '#name' can refer to in a Markdown file: headings, as GitHub names them, and ids."""
+    text = document.read_text(encoding="utf-8")
+    names = set(re.findall(r"\b(?:id|name)=\"([^\"]+)\"", text))
+    seen = {}
+    for heading in re.findall(r"^#{1,6} +(.+?)(?: +#+)? *$", re.sub(r"^```.*?^```", "", text, flags=re.S | re.M), re.M):
+        plain = re.sub(r"!?\[([^\]]*)\]\([^)]*\)|<[^>]+>", r"\1", heading)
+        slug = re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", plain.lower()))
+        names.add(f"{slug}-{seen[slug]}" if slug in seen else slug)
+        seen[slug] = seen.get(slug, 0) + 1
+    return names
+
+
+def broken_links(document):
+    """Relative links in a Markdown file that point at nothing, and links to headings that do not exist."""
     text = re.sub(r"```.*?```", "", document.read_text(encoding="utf-8"), flags=re.S)
     text = re.sub(r"`[^`\n]*`", "", text)
     broken = []
     for match in LINK.finditer(text):
         target = match.group(1) or match.group(2)
-        if re.match(r"[a-z][a-z0-9+.\-]*:|#|//|\.\./\.\./", target, re.I):
+        if re.match(r"[a-z][a-z0-9+.\-]*:|//|\.\./\.\./", target, re.I):
             continue
         path = urllib.parse.unquote(target.split("#")[0].split("?")[0])
         if document.parent.name == "wiki" and "." not in Path(path).name:
             path += ".md"  # wiki pages link to each other without an extension
-        if path and not (document.parent / path).exists():
+        page = document.parent / path if path else document
+        anchor = urllib.parse.unquote(target.partition("#")[2])
+        if not page.exists() or (anchor and page.suffix == ".md" and anchor not in anchors(page)):
             broken.append(target)
     return broken
 
