@@ -1,0 +1,9 @@
+.title RC low-pass: step response and frequency response
+.param r = 1k
+.param c = 1uF
+V1 in 0 dc 5 ac 1
+R1 in out {r}
+C1 out 0 {c} ic=0
+.tran 1ms 5ms uic
+.ac dec 1 1.591549431Hz 15915.49431Hz
+.print v(out) i(R1)

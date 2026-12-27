@@ -1,0 +1,7 @@
+.title Characteristic of a diode behind a 1 kohm resistor
+.model small d(is=2.5n n=1.8 rs=0.6)
+V1 in 0 0
+R1 in a 1kohm
+D1 a 0 small
+.dc V1 -1 5 1
+.print v(a) i(D1) p(D1)

@@ -1,0 +1,7 @@
+#pragma once
+
+namespace nodewise {
+
+inline constexpr const char* version = "@PROJECT_VERSION@";
+
+}  // namespace nodewise
