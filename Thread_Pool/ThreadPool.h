@@ -3,6 +3,7 @@
 
 #include <thread>
 #include <mutex>
+#include <condition_variable>
 #include <vector>
 #include <queue>
 #include <future>
@@ -32,11 +33,16 @@ public:
 		{
 			while (true)
 			{
-				std::unique_lock<std::mutex> lock(this->_queueMutex);
-				this->_condition.wait(lock,
-					[this] { return !this->_taskQueue.empty(); });
-				auto task = this->_taskQueue.front();
-				this->_taskQueue.pop();
+				Task task;
+				{
+					// Pop under the lock, but run the task after releasing it,
+					// so add() and getSize() are not blocked by a running task.
+					std::unique_lock<std::mutex> lock(this->_queueMutex);
+					this->_condition.wait(lock,
+						[this] { return !this->_taskQueue.empty(); });
+					task = this->_taskQueue.front();
+					this->_taskQueue.pop();
+				}
 				task.task();
 				if (task.callback != nullptr)
 					task.callback();
@@ -50,12 +56,16 @@ public:
 		Task task;
 		task.task = func;
 		task.callback = callback;
-		_taskQueue.push(task);
+		{
+			std::lock_guard<std::mutex> lock(this->_queueMutex);
+			_taskQueue.push(task);
+		}
 		this->_condition.notify_one();
 	}
 
 	int getSize()
 	{
+		std::lock_guard<std::mutex> lock(this->_queueMutex);
 		return _taskQueue.size();
 	}
 
