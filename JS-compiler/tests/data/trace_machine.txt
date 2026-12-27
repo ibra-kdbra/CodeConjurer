@@ -1,0 +1,8 @@
+f0:0  set r0, 1
+f0:1  unless.lt r0, 2, 3                r0=1
+f0:2  add r0, r0, 1                     r0=1
+f0:3  global r3, "console"
+f0:4  get r2, r3, "log"                 r3={}
+f0:5  set r4, r0                        r0=2
+f0:6  call r1, r2, 1                    r2=[Function: log], r3={}, r4=2
+f0:7  return undefined

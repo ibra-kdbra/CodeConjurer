@@ -1,0 +1,23 @@
+reverse nothing
+sort nothing
+fill nothing
+pop length
+shift length
+push length
+unshift length
+splice length
+[{"0":"a","1":"b","length":2},{"2":"x","length":3}]
+[ 1, 2 ] TypeError TypeError
+0 [ 7 ]
+3 TypeError
+TypeError TypeError
+object TypeError
+TypeError TypeError [ 1, 2 ]
+[object String] [object Object] own
+RangeError 4294967295 4294967294,4294967295,4294967296
+[ '\ud800', '\x9F', 'a\udfff' ]
+1 4 0 a true
+[ 1, 2 ] 2
+RangeError Invalid array length [ 1, 2 ] 4
+[ 1 ] 6
+TypeError 6

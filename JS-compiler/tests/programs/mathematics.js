@@ -1,0 +1,25 @@
+// Numbers and Math. Functions whose last digit is not prescribed are rounded.
+const near = v => Math.abs(v) < 1e-12 ? 0 : Number(v.toFixed(10));
+console.log(Math.abs(-3), Math.abs('-4'), Math.floor(-1.5), Math.ceil(-1.5), Math.ceil(-0.5), Math.round(1.5), Math.round(-1.5), Math.round(0.49999999999999994), Math.round(2 ** 52 + 1));
+console.log(Math.sqrt(2), Math.cbrt(27), Math.pow(2, 0.5) === Math.SQRT2, Math.hypot(3, 4), Math.hypot(), Math.hypot(NaN, Infinity), Math.sign(-0), Math.sign('a'));
+console.log([Math.sin(1), Math.cos(1), Math.tan(1), Math.atan(1), Math.atan2(1, -1), Math.exp(1), Math.log(10), Math.log2(8), Math.log10(1000)].map(near).join());
+console.log(Math.min(1, '0', 2), Math.max('a', 1), Math.min(0, -0), Math.max(-0, 0), Math.trunc('7.9'), Math.log(-1), Math.PI, Math.E);
+console.log(Math.random() < 1, Math.random() >= 0, typeof Math, Math.floor.length, Math.nothing);
+console.log(Number.isInteger(5), Number.isInteger(5.5), Number.isInteger('5'), Number.isSafeInteger(2 ** 53), Number.isNaN('a'), isNaN('a'), isFinite('5'), Number.isFinite('5'));
+console.log(Number.EPSILON, Number.MAX_SAFE_INTEGER, Number.MIN_SAFE_INTEGER, Number.MAX_VALUE, Number.MIN_VALUE);
+for (const n of [123456789, 9007199254740991]) for (let radix = 2; radix <= 36; radix++) if (parseInt(n.toString(radix), radix) !== n) console.log("wrong", n, radix);
+console.log((255).toString(2), (-255).toString(36), (0.5).toString(2), (0.1).toString(3).slice(0, 20), (1e21).toString(16), NaN.toString(2), (-0).toString());
+console.log((1.005).toFixed(2), (0).toFixed(2), (-0.5).toFixed(0), (1e20).toFixed(2), (123.456).toFixed(), (0.000001).toFixed(7), (5e-324).toFixed(3), (1.45).toFixed(1), (-1.5).toFixed(0), NaN.toFixed(1), (1234.5678).toFixed(3));
+console.log(parseInt('0b11'), parseInt('  42abc'), parseInt('-0x1F'), parseInt('9', 8), parseInt('z', 36), parseInt('1e3'), parseInt(null), parseInt('123', 37), parseInt(1e21), parseInt('99999999999999999999'));
+console.log(parseFloat('  -1.5e3x'), parseFloat('.5.5'), parseFloat('Infinityx'), parseFloat('-.5'), parseFloat('e5'), parseFloat('1e'), parseFloat('0x10'));
+console.log(Number(''), Number(' \n'), Number('1 2'), Number('0b101'), Number('0o17'), Number('+0x1'), Number('1e1000'), Number('-Infinity'), Number([]), Number(['5']), Number({}), Number(true), Number(null), Number());
+console.log(1e21 + 1, 123456789012345680000, 1.7976931348623157e308 * 10, 0.1 * 3, 1 / 3, 100, 1e100, 1.5e-10, 123e-20, 0.00001, 4.35, 4.349999999999999, 2 ** 31, 2 ** 64, 2 ** -1074);
+console.log(5 % 3, -5 % 3, 5 % -3, 5.5 % 2.5, 5 % Infinity, Infinity % 5, 0 % 5, -0 % 5, 1 % 0, 2 ** 53 % 3, 1e300 % 7);
+console.log(1 << 31, 1 << 32, -1 >>> 31, 2 ** 32 >> 0, 2 ** 32 + 5 | 0, -(2 ** 33) + 1 | 0, 1.9 | 0, -1.9 | 0, NaN | 0, Infinity | 0, ~~3.7, 6 & -2, 6 ^ -2, '7' & 3, null | 1);
+console.log(0 / 0, 1 / 0, -1 / 0, 0 * -1, -0 + 0, -0 - 0, 0 === -0, 1 / (0 * -1), Infinity - Infinity, Infinity * 0, 2 ** 1024, (-2) ** 3, (-8) ** (1 / 3), 0 ** 0);
+console.log(0.1 + 0.7, 1.1 * 1.1, 3 * 1.1, 0.7 + 0.1 + 0.3, 9007199254740993, 0.1 + 0.2 === 0.3, 1e16 + 1, 5e-324 / 2, 1.0, 1.50, 0xFFFFFFFFFFFFF, 0b1111, 0o777, 1_000_000.5);
+let x = 0; for (let i = 0; i < 1000; i++) x += 0.1; console.log(x);
+let n = 1; for (let i = 0; i < 25; i++) { n *= 7; n = n > 1e9 ? n / 3 : n + 0.5; } console.log(n);
+const o = new Number(5); console.log(o + 1, typeof o, o == 5, o === 5, o.valueOf(), new Boolean(false) ? 'object' : 'value', Boolean(''), Boolean('0'), String(5), Number('5') + 1);
+console.log(5..toString(), 5.0.toFixed(1), (5).constructor === Number, (12.34).toString(8).slice(0, 12), (1e-7).toString(), (123.456e5).toString());
+console.log(undefined + 1, null + 1, true + '1', [] * 2, [3] * [4], {} * 2, '0x10' * 1, '' * 1, ' 5 ' * 1, -'5', +'-0', 1 / +'-0');

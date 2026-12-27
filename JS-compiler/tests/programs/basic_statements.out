@@ -1,0 +1,16 @@
+0 10 20
+finally 1
+finally 2
+finally 3
+return RangeError/thrown replaced
+0 1
+1 1
+2 1
+2 2
+2 3
+neither
+falls through
+ReferenceError
+TypeError
+ReferenceError
+no

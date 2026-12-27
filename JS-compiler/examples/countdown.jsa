@@ -1,0 +1,11 @@
+; Written by hand: counts from 3 to 1.
+function f0 "countdown"
+    set r0, 3
+    global r2, "console"
+    get r1, r2, "log"       ; r1 = the function, r2 = this
+next:
+    set r3, r0              ; the only argument
+    call r4, r1, 1
+    dec r0, r0
+    if.gt r0, 0, next
+    return undefined

@@ -1,0 +1,108 @@
+false false true true false true false true
+true true false false false true false true
+false false true true false true false true
+7 3 10 2.5 1 20 1 1 0 7 7
+7 -3 10 0.4 2 64 0 0 0 7 7
+7 3 10 2.5 1 20 1 1 0 7 7
+cdfhABEG abfhCDEG cdfhABEG  yes true
+false true false true true false true false
+false true false true true false true false
+false true false true true false true false
+10 0 25 1 0 160 0 0 5 5 0
+10 0 25 1 0 160 0 0 5 5 0
+10 0 25 1 0 160 0 0 5 5 0
+bdegACFH bdegACFH bdegACFH  yes true
+true true false false false true false true
+false false true true false true false true
+true true false false false true false true
+12 -2 35 0.7142857142857143 5 640 0 0 5 7 2
+12 2 35 1.4 2 224 0 0 5 7 2
+12 -2 35 0.7142857142857143 5 640 0 0 5 7 2
+abfhCDEG cdfhABEG abfhCDEG  no false
+false false true true false true false true
+true true false false false true false true
+false false true true false true false true
+5 5 -0 -Infinity NaN 5 5 5 0 5 5
+5 -5 -0 -0 -0 0 0 0 0 5 5
+5 5 -0 -Infinity NaN 5 5 5 0 5 5
+cdfhABEG abfhCDEG cdfhABEG  no true
+false false false false false true false true
+false false false false false true false true
+false false false false false true false true
+NaN NaN NaN NaN NaN 5 5 5 0 5 5
+NaN NaN NaN NaN NaN 0 0 0 0 5 5
+NaN NaN NaN NaN NaN 5 5 5 0 5 5
+fhABCDEG fhABCDEG fhABCDEG  no true
+false true false true true false false true
+false true false true true false false true
+false true false true true false false true
+55 0 25 1 0 160 0 0 5 5 0
+55 0 25 1 0 160 0 0 5 5 0
+55 0 25 1 0 160 0 0 5 5 0
+bdehACFG bdehACFG bdehACFG  no true
+false false false false false true false true
+false false false false false true false true
+false false false false false true false true
+5text NaN NaN NaN NaN 5 5 5 0 5 5
+text5 NaN NaN NaN NaN 0 0 0 0 5 5
+5text NaN NaN NaN NaN 5 5 5 0 5 5
+fhABCDEG fhABCDEG fhABCDEG  no true
+false false true true false true false true
+true true false false false true false true
+false false true true false true false true
+5 5 0 Infinity NaN 5 5 5 0 5 5
+5 -5 0 0 0 0 0 0 0 5 5
+5 5 0 Infinity NaN 5 5 5 0 5 5
+cdfhABEG abfhCDEG cdfhABEG  no true
+false false false false false true false true
+false false false false false true false true
+false false false false false true false true
+NaN NaN NaN NaN NaN 5 5 5 0 5 5
+NaN NaN NaN NaN NaN 0 0 0 0 5 5
+NaN NaN NaN NaN NaN 5 5 5 0 5 5
+fhABCDEG fhABCDEG fhABCDEG  no true
+false false true true false true false true
+true true false false false true false true
+false false true true false true false true
+6 4 5 5 0 10 2 2 1 5 4
+6 -4 5 0.2 1 32 0 0 1 5 4
+6 4 5 5 0 10 2 2 1 5 4
+cdfhABEG abfhCDEG cdfhABEG  no true
+false true false true true false false true
+false true false true true false false true
+false true false true true false false true
+55 0 25 1 0 160 0 0 5 5 0
+55 0 25 1 0 160 0 0 5 5 0
+55 0 25 1 0 160 0 0 5 5 0
+bdehACFG bdehACFG bdehACFG  no true
+true true false false false true false true
+false false true true false true false true
+true true false false false true false true
+11 -1 30 0.8333333333333334 5 320 0 0 4 7 3
+11 1 30 1.2 1 192 0 0 4 7 3
+11 -1 30 0.8333333333333334 5 320 0 0 4 7 3
+abfhCDEG cdfhABEG abfhCDEG  no true
+false left,right
+false left,right
+true left,right
+true left,right
+10 left,right
+2 left,right
+24 left,right
+1.5 left,right
+2 left,right
+96 left,right
+0 left,right
+0 left,right
+4 left,right
+6 left,right
+2 left,right
+1296 left,right
+NaN left,right
+true right
+true left
+false 
+left 
+left left
+2 right
+36 left,right

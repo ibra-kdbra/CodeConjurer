@@ -1,0 +1,36 @@
+1 3 3
+undefined called before its declaration
+[ 0, 1, 2, 3, 3, 3 ]
+6 0,1,2,3,4,5
+innermost
+inner
+5 10
+[ 1, 6 ]
+ReferenceError: Cannot access 'x' before initialization
+ReferenceError: Cannot access 'z' before initialization
+1 2
+Cannot access 'q' before initialization
+ReferenceError: missing is not defined
+ReferenceError: missing is not defined
+undefined
+TypeError: Assignment to constant variable.
+2
+TypeError: Cannot assign to read only property 'undefined' of object '#<Object>'
+11 5
+[ 101, 22, 30 ] 2
+12 3
+r/l
+2-1
+1
+3628800 undefined self
+TypeError: Assignment to constant variable.
+[ 10, 2, 12 ] [ 10, 5, 15 ] [ 10, NaN, NaN ]
+[ 3, 7, 3 ]
+1:0: 1:2:2,3 1 1
+ReferenceError: Cannot access 'b' before initialization
+2object function
+5
+ReferenceError: Cannot access 'a' before initialization
+ReferenceError: Cannot access 'c' before initialization
+outside outside inside inside
+3 4

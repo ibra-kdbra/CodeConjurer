@@ -1,0 +1,23 @@
+source "test.js"
+
+function f0 "<program>" length=0 parameters=0 registers=8 carriers=1
+    ; variables: add=r0
+    closure r0, f1, c0
+    ; 4: console.log(add(1));
+    global r3, "console"               @4:1
+    get r2, r3, "log"                  @4:9
+    set r5, r0
+    set r6, undefined
+    set r7, 1
+    call r4, r5, 1                     @4:13 "add"
+    call r1, r2, 1                     @4:9 "console.log"
+    return undefined
+
+function f1 "add" length=1 parameters=2 registers=3 carriers=1 constructs
+    ; variables: a=r0, b=r1
+    if.differ r1, undefined, L1
+    set r1, 2
+    ; 2: return a + b;
+L1:
+    add r2, r0, r1                     @2:12
+    return r2

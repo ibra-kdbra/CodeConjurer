@@ -1,0 +1,5 @@
+[ 1, 'two', [ 3 ] ] { a: 1, 'b c': undefined } [] {} [ <2 empty items>, 1 ]
+{ a: { b: { c: [Object] } } } [ 1, [ 2, [ 3, [Array] ] ] ] [ "it's", 'say "x"', 'a\nb' ]
+[Function: named] [Function (anonymous)] null undefined [ null, undefined, -0 ]
+<ref *1> { n: 1, self: [Circular *1] }
+{"2":2,"b":1,"a":[1,null,null,null,null,0],"s":"q\"\n"}

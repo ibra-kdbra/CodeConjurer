@@ -1,0 +1,45 @@
+true RangeError false RangeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true RangeError false RangeError
+true RangeError false RangeError
+true RangeError false RangeError
+true RangeError false RangeError
+true RangeError false RangeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true TypeError true TypeError
+true Error false Error
+true TypeError true TypeError
+true Mine false Error
+true SyntaxError false SyntaxError
+true SyntaxError false SyntaxError
+true TypeError true TypeError
+true TypeError true TypeError
+outer inner false [] Error: outer
+Error: shown [object Error]
+[ true, true, true, true, true ]
+RangeError Maximum call stack size exceeded true
+RangeError Maximum call stack size exceeded true
+RangeError Maximum call stack size exceeded true
+true
+true
+true
+true
+100 101

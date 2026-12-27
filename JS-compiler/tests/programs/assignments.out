@@ -1,0 +1,34 @@
+base,key,value 6
+14
+159.5
+set! 7 0 x
+2 number
+7 number 8
+4
+5
+2 3
+1 dy [ 3, undefined ] 2
+1 3 4 [ 'a', 'n' ]
+2 1 [ 2, 1 ]
+A default zero
+h é [ 'l', 'l', 'o' ]
+4
+1 2
+[ 5 ]
+3
+TypeError
+TypeError
+TypeError
+TypeError
+TypeError
+fallback
+1
+2
+then
+3 3
+6
+[ 3, 2, 3 ] 2
+21 7 8 9 10
+undefined undefined undefined false
+4 4 4 undefined 4 4
+true undefined true false true

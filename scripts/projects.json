@@ -83,6 +83,19 @@
       ]
     },
     {
+      "dir": "JS-compiler",
+      "title": "JavaScript compiler",
+      "category": "languages",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "jsteps, a compiler, virtual machine and interpreter for a part of JavaScript that shows every step from the tokens to the bytecode.",
+      "tech": "C++17",
+      "programs": [
+        "jsteps"
+      ],
+      "license": "MIT"
+    },
+    {
       "dir": "Regular_Expression_Convertors",
       "title": "Regular Expression Convertors",
       "category": "languages",

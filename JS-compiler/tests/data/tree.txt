@@ -1,0 +1,17 @@
+Program  @1:1
+  If  @1:1
+    condition: Binary  @1:5
+      first: Name "a"  @1:5
+      <: Number 1  @1:9
+    then: ExpressionStatement  @1:12
+      Access  @1:12
+        base: Name "b"  @1:12
+        Call  @1:12
+          argument: Number 2  @1:14
+    else: ExpressionStatement  @1:23
+      Assignment =  @1:23
+        target: Access  @1:23
+          base: Name "c"  @1:23
+          Property "d"  @1:25
+        value: Unary -  @1:29
+          Name "x"  @1:30

@@ -1,0 +1,49 @@
+{"1":"index","n":1.5,"s":"q\"\\/\n\u0001é😀\ud800","b":[true,false,null],"e":{},"a":[],"nested":{"deep":[{"x":1}]}}
+{
+  "1": "index",
+  "n": 1.5,
+  "s": "q\"\\/\n\u0001é😀\ud800",
+  "b": [
+    true,
+    false,
+    null
+  ],
+  "e": {},
+  "a": [],
+  "nested": {
+    "deep": [
+      {
+        "x": 1
+      }
+    ]
+  }
+}
+[
+--1,
+--[
+----2,
+----[]
+--],
+--{}
+] 15 15 {"a":1}
+{"a":1,"c":{"a":3}} {"a":2,"b":"x"} [null,2]
+"own" {"d":"d"} 3 "s" [false]
+undefined undefined null null "x" 0 [null,null,null,0,1e+21,1e-7]
+{"a":[1,-2500,"xA\n/",true,null,{}],"b":{"c":[]},"a2":0} -2500 4 [ 'a', 'b', 'a2' ]
+5 s null 0 2 { '1': 2, '2': 1 } -0 100
+{ a: [ 2, 4, { b: 6 } ] } [ 1, <1 empty item>, 3 ]
+[ '1', '5', 'b', 'a' ] [ 4, 3, 1, 2 ] [ [ '1', 4 ], [ '5', 3 ], [ 'b', 1 ], [ 'a', 2 ] ] { '0': 9, '1': 'y', '5': 3, z: 0, a: 2, b: 1 }
+{ a: 1, b: 2 } true false [ '0', '1' ] [ '0', '1' ] []
+TypeError: Cannot assign to read only property 'a' of object '#<Object>'
+TypeError: Cannot add property c, object is not extensible
+TypeError: Cannot delete property 'a' of #<Object>
+{ a: 1, inner: { b: 2 } } true false true
+false [ 'x' ] null
+[ 'own3', 'shared4', 'up1' ] [ 'own', 'shared' ] false true
+[object Object] [object Array] [object Null] [object Number] true  true
+{ '7': 5, 'a-b': 1, 'c d': 2, e: 3, if: 4, 'é': 6, '': 7, '1a': 8 } { "'": "'", '"': '"', '`': `'"` } [ '\'"`' ]
+[ [ [ [Array] ] ], { a: [ [Array] ] } ] [ { a: { b: [Object] } } ] [ [] ] [ {} ] { a: [], b: {} } [ <1 empty item>, 1, <2 empty items>, 2, <1 empty item> ] [ undefined, <1 empty item>, null ]
+[ [Function (anonymous)], [Function: max], [Function: Point] ] { m: [Function: m], a: [Function: a] }
+Point { x: 1 } Point {} [Number: 1] [String: 's'] [Boolean: true] [ [Number: -0] ]
+[ 1, extra: 'e', '-1': 'n' ] [Function (anonymous)] { p: 1 } [Function: n] { q: [ 2 ] }
+<ref *1> { name: 'l', list: [ [Circular *1], { up: [Circular *1] } ] } [ <ref *1> [ { name: 'l', list: [Circular *1] }, { up: [Object] } ] ]
