@@ -1,3 +1,5 @@
 build/
+win_build/
+install_scripts/GenXPasswordInstaller.exe
 Makefile
 .qmake.stash

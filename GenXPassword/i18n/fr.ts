@@ -1,308 +1,315 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1">
+<TS version="2.1" language="fr">
 <context>
-    <name>QObject</name>
+    <name>PasswordGenerator</name>
     <message>
-        <location filename="../src/main.cpp" line="62"/>
-        <source>GenPassword is now running</source>
-        <translation>GenPassword est maintenant en cours d'exécution</translation>
-    </message>
-    <message>
-        <location filename="../src/main.cpp" line="63"/>
-        <source>The application is already running.
-Another instance cannot be started.</source>
-        <translation>L'application est déjà en cours d'exécution. 
-Une autre instance ne peut pas être démarrée.</translation>
-    </message>
-    <message>
-        <location filename="../src/main.cpp" line="75"/>
-        <source>Error</source>
-        <translation>Erreur</translation>
-    </message>
-    <message>
-        <location filename="../src/main.cpp" line="76"/>
-        <source>The theme index specified in the configuration file is invalid. 
-Please check the value and try again.</source>
-        <translation>L'indice de thème spécifié dans le fichier de configuration est invalide. 
-Veuillez vérifier la valeur et réessayer.</translation>
-    </message>
-    <message>
-        <location filename="../src/passwordgenerator.cpp" line="39"/>
-        <source>Numeric characters</source>
-        <translation>Caractères numériques</translation>
-    </message>
-    <message>
-        <location filename="../src/passwordgenerator.cpp" line="40"/>
-        <source>Symbols characters</source>
-        <translation>Caractères spéciaux</translation>
-    </message>
-    <message>
-        <location filename="../src/passwordgenerator.cpp" line="41"/>
-        <source>Lowercase letters</source>
-        <translation>Lettres minuscules</translation>
-    </message>
-    <message>
-        <location filename="../src/passwordgenerator.cpp" line="42"/>
-        <source>Uppercase letters</source>
-        <translation>Lettres majuscules</translation>
-    </message>
-    <message>
-        <location filename="../src/passwordgenerator.cpp" line="52"/>
         <source>Your password will be generated here</source>
         <translation>Votre mot de passe sera généré ici</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="60"/>
         <source>Generate a new password</source>
         <translation>Générer un nouveau mot de passe</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="63"/>
         <source>Copy the password to the clipboard</source>
-        <translation>Copier le mot de passe dans le presse-papier</translation>
+        <translation>Copier le mot de passe dans le presse-papiers</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="72"/>
+        <source>Numeric characters</source>
+        <translation>Caractères numériques</translation>
+    </message>
+    <message>
         <source>Contain the numbers: 0-9</source>
         <translation>Contient les chiffres : 0-9</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="76"/>
+        <source>Symbols characters</source>
+        <translation>Caractères spéciaux</translation>
+    </message>
+    <message>
         <source>Contain special symbols:
 !&quot;#$%&amp;&apos;()*+,-./:;&lt;=&gt;?@[\]^_`{|}~</source>
         <translation>Contient des symboles spéciaux :
 !&quot;#$%&amp;&apos;()*+,-./:;&lt;=&gt;?@[\]^_`{|}~</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="80"/>
+        <source>Lowercase letters</source>
+        <translation>Lettres minuscules</translation>
+    </message>
+    <message>
         <source>Contain lowercase letters: a-z</source>
         <translation>Contient des lettres minuscules : a-z</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="84"/>
+        <source>Uppercase letters</source>
+        <translation>Lettres majuscules</translation>
+    </message>
+    <message>
         <source>Contain uppercase letters: A-Z</source>
         <translation>Contient des lettres majuscules : A-Z</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="86"/>
-        <source>Characters to add</source>
-        <translation>Caractères à ajouter</translation>
+        <source>Avoid look-alikes</source>
+        <translation>Éviter les caractères semblables</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="89"/>
-        <source>Characters to remove</source>
-        <translation>Caractères à supprimer</translation>
+        <source>Leave out characters that are easily confused:
+%1</source>
+        <translation>Écarte les caractères faciles à confondre :
+%1</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="119"/>
+        <source>Words instead of characters</source>
+        <translation>Des mots au lieu de caractères</translation>
+    </message>
+    <message>
+        <source>Make a passphrase out of random English words</source>
+        <translation>Crée une phrase de passe avec des mots anglais tirés au hasard</translation>
+    </message>
+    <message>
         <source>Add</source>
         <translation>Ajouter</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="120"/>
         <source>Remove</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="251"/>
-        <source>Information</source>
-        <translation>Information</translation>
+        <source>Characters to add</source>
+        <translation>Caractères à ajouter</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="252"/>
+        <source>Characters to remove</source>
+        <translation>Caractères à supprimer</translation>
+    </message>
+    <message>
+        <source>Between the words</source>
+        <translation>Entre les mots</translation>
+    </message>
+    <message>
+        <source>Nothing</source>
+        <translation>Rien</translation>
+    </message>
+    <message>
+        <source>Picked from the %1 words of the built-in list</source>
+        <translation>Tirés des %1 mots de la liste intégrée</translation>
+    </message>
+    <message>
+        <source>Number of words</source>
+        <translation>Nombre de mots</translation>
+    </message>
+    <message>
+        <source>Number of characters</source>
+        <translation>Nombre de caractères</translation>
+    </message>
+    <message>
+        <source>A new password is on the clipboard.</source>
+        <translation>Un nouveau mot de passe est dans le presse-papiers.</translation>
+    </message>
+    <message>
+        <source>The password has been removed from the clipboard.</source>
+        <translation>Le mot de passe a été retiré du presse-papiers.</translation>
+    </message>
+    <message>
         <source>No characters have been selected for the password. 
-            Please select at least one character.</source>
-        <translation>Aucun caractère n'a été sélectionné pour le mot de passe. 
-            Veuillez sélectionner au moins un caractère.</translation>
+Please select at least one character.</source>
+        <translation>Aucun caractère n&apos;a été sélectionné pour le mot de passe.
+Veuillez sélectionner au moins un caractère.</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="262"/>
+        <source>All numbers are removed. Turn off &quot;%1&quot;.</source>
+        <translation>Tous les chiffres sont supprimés. Désactivez « %1 ».</translation>
+    </message>
+    <message>
+        <source>All symbols are removed. Turn off &quot;%1&quot;.</source>
+        <translation>Tous les symboles sont supprimés. Désactivez « %1 ».</translation>
+    </message>
+    <message>
+        <source>All lowercase letters are removed. Turn off &quot;%1&quot;.</source>
+        <translation>Toutes les minuscules sont supprimées. Désactivez « %1 ».</translation>
+    </message>
+    <message>
+        <source>All uppercase letters are removed. Turn off &quot;%1&quot;.</source>
+        <translation>Toutes les majuscules sont supprimées. Désactivez « %1 ».</translation>
+    </message>
+    <message>
+        <source>Too short to contain each of the %1 selected kinds of characters.</source>
+        <translation>Trop court pour contenir chacun des %1 types de caractères sélectionnés.</translation>
+    </message>
+    <message>
+        <source>The character %1 is invisible or merges with its neighbour and cannot be added.</source>
+        <translation>Le caractère %1 est invisible ou se combine avec le précédent et ne peut pas être ajouté.</translation>
+    </message>
+    <message>
+        <source>The text between the words contains a character that cannot be used.</source>
+        <translation>Le texte entre les mots contient un caractère inutilisable.</translation>
+    </message>
+    <message>
+        <source>weak</source>
+        <translation>faible</translation>
+    </message>
+    <message>
+        <source>fair</source>
+        <translation>moyen</translation>
+    </message>
+    <message>
+        <source>strong</source>
+        <translation>fort</translation>
+    </message>
+    <message>
+        <source>very strong</source>
+        <translation>très fort</translation>
+    </message>
+    <message>
+        <source>This password: %1 bits, %2</source>
+        <translation>Ce mot de passe : %1 bits, %2</translation>
+    </message>
+    <message>
+        <source>Next password: %1 bits, %2</source>
+        <translation>Prochain mot de passe : %1 bits, %2</translation>
+    </message>
+    <message>
+        <source>No password could be generated: %1</source>
+        <translation>Aucun mot de passe n&apos;a pu être généré : %1</translation>
+    </message>
+    <message>
+        <source>Show Password</source>
+        <translation>Afficher le mot de passe</translation>
+    </message>
+    <message>
         <source>Hide Password</source>
         <translation>Masquer le mot de passe</translation>
     </message>
     <message>
-        <location filename="../src/passwordgenerator.cpp" line="266"/>
-        <source>Show Password</source>
-        <translation>Afficher le mot de passe</translation>
+        <source>Copied. The clipboard will be cleared in %1 seconds.</source>
+        <translation>Copié. Le presse-papiers sera vidé dans %1 secondes.</translation>
+    </message>
+    <message>
+        <source>Copied.</source>
+        <translation>Copié.</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>GenXPassword is now running</source>
+        <translation>GenXPassword est en cours d&apos;exécution</translation>
+    </message>
+    <message>
+        <source>The application is already running.
+Another instance cannot be started.</source>
+        <translation>L&apos;application est déjà en cours d&apos;exécution.
+Une autre instance ne peut pas être démarrée.</translation>
     </message>
 </context>
 <context>
     <name>Window</name>
     <message>
-        <location filename="../src/window.cpp" line="150"/>
+        <source>%1 keeps running in the tray. To quit it, right-click the tray icon and select &quot;Quit&quot;.</source>
+        <translation>%1 reste actif dans la zone de notification. Pour quitter, faites un clic droit sur l&apos;icône et choisissez « Quitter ».</translation>
+    </message>
+    <message>
         <source>&amp;Languages</source>
         <translation>&amp;Langues</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="151"/>
         <source>&amp;Themes</source>
         <translation>&amp;Thèmes</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="152"/>
         <source>&amp;Shortcuts</source>
         <translation>&amp;Raccourcis</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="153"/>
+        <source>Clear Clip&amp;board After</source>
+        <translation>&amp;Vider le presse-papiers après</translation>
+    </message>
+    <message>
         <source>&amp;Help</source>
         <translation>&amp;Aide</translation>
     </message>
     <message>
-    <location filename="../src/window.cpp" line="158"/>
-    <source>[en] English</source>
-    <translation>[en] English</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="159"/>
-        <source>[es] Spanish</source>
-        <translation>[es] Español</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="160"/>
-        <source>[fr] French</source>
-        <translation>[fr] Français</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="161"/>
-        <source>[ja] Japenese</source>
-        <translation>[ja] 日本語</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="162"/>
-        <source>[ar] Arabic</source>
-        <translation>[ar] العربية</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="164"/>
         <source>Light</source>
         <translation>Clair</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="165"/>
         <source>Dark</source>
         <translation>Sombre</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="171"/>
-        <source>&amp;Custom Title Bar</source>
-        <translation>&amp;Barre de titre personnalisée</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="173"/>
-        <source>&amp;About %1</source>
-        <translation>&amp;À propos de %1</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="174"/>
-        <source>&amp;Credits</source>
-        <translation>&amp;Crédits</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="175"/>
-        <source>About &amp;Qt</source>
-        <translation>À propos de &amp;Qt</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="177"/>
-        <source>E&amp;xit</source>
-        <translation>&amp;Quitter</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="185"/>
         <source>&amp;Generate Password</source>
         <translation>&amp;Générer un mot de passe</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="188"/>
         <source>Cut Password</source>
         <translation>Couper le mot de passe</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="192"/>
         <source>&amp;Copy Password</source>
         <translation>&amp;Copier le mot de passe</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="260"/>
+        <source>Never</source>
+        <translation>Jamais</translation>
+    </message>
+    <message>
+        <source>%1 seconds</source>
+        <translation>%1 secondes</translation>
+    </message>
+    <message>
+        <source>&amp;Custom Title Bar</source>
+        <translation>&amp;Barre de titre personnalisée</translation>
+    </message>
+    <message>
+        <source>&amp;About %1</source>
+        <translation>&amp;À propos de %1</translation>
+    </message>
+    <message>
+        <source>&amp;Credits</source>
+        <translation>&amp;Crédits</translation>
+    </message>
+    <message>
+        <source>About &amp;Qt</source>
+        <translation>À propos de &amp;Qt</translation>
+    </message>
+    <message>
+        <source>E&amp;xit</source>
+        <translation>&amp;Quitter</translation>
+    </message>
+    <message>
         <source>Show %1</source>
         <translation>Afficher %1</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="261"/>
         <source>New+Copy Password</source>
-        <translation>Nouveau+Copier le mot de passe</translation>
+        <translation>Nouveau mot de passe et copier</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="357"/>
-        <source>Restart Required</source>
-        <translation>Redémarrage requis</translation>
+        <source>Quit</source>
+        <translation>Quitter</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="358"/>
-        <source>You will need to restart in order to use your new language setting
-Your password will be lost if you do not save it before restarting.</source>
-        <translation>Vous devez redémarrer pour appliquer votre nouveau paramètre de langue.
-Votre mot de passe sera perdu si vous ne le sauvegardez pas avant de redémarrer.</translation>
+        <source>Warning</source>
+        <translation>Avertissement</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="362"/>
-        <source>Restart Now</source>
-        <translation>Redémarrer maintenant</translation>
+        <source>Could not load translation file.</source>
+        <translation>Impossible de charger le fichier de traduction.</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="364"/>
-        <source>Restart Later</source>
-        <translation>Redémarrer plus tard</translation>
+        <source>&lt;div style=&quot;text-align: center&quot;&gt;&lt;h1&gt;%1&lt;/h1&gt;&lt;p&gt;Version: %2&lt;/p&gt;&lt;p&gt;%1 is a free password generator that helps you create random and customizable passwords. The program adds or removes characters in the following order:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Numbers, Symbols, Lowercase letters, Uppercase letters&lt;/li&gt;&lt;li&gt;Adds the letters that the user has specified&lt;/li&gt;&lt;li&gt;Removes the letters that the user has specified&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;For issues or contributions, visit the &lt;a href=https://github.com/ibra-kdbra/CodeConjurer/tree/main/GenXPassword style=color:#0097CF&gt;GitHub repository&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright © 2024 - ibra-kdbra&lt;/p&gt;&lt;p&gt;This program comes with NO WARRANTY OF ANY KIND.&lt;br&gt;See the &lt;a href=https://github.com/ibra-kdbra/CodeConjurer/blob/main/LICENSE style=color:#0097CF&gt;MIT License&lt;/a&gt; for details.&lt;/p&gt;&lt;/div&gt;</source>
+        <translation>&lt;div style=&quot;text-align: center&quot;&gt;&lt;h1&gt;%1&lt;/h1&gt;&lt;p&gt;Version : %2&lt;/p&gt;&lt;p&gt;%1 est un générateur de mots de passe gratuit qui vous aide à créer des mots de passe aléatoires et personnalisables. Le programme ajoute ou supprime des caractères dans l&apos;ordre suivant :&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Chiffres, symboles, lettres minuscules, lettres majuscules&lt;/li&gt;&lt;li&gt;Ajoute les lettres spécifiées par l&apos;utilisateur&lt;/li&gt;&lt;li&gt;Supprime les lettres spécifiées par l&apos;utilisateur&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Pour signaler des problèmes ou contribuer, visitez le &lt;a href=https://github.com/ibra-kdbra/CodeConjurer/tree/main/GenXPassword style=color:#0097CF&gt;dépôt GitHub&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright © 2024 - ibra-kdbra&lt;/p&gt;&lt;p&gt;Ce programme est fourni SANS AUCUNE GARANTIE DE QUELQUE NATURE QUE CE SOIT.&lt;br&gt;Consultez la &lt;a href=https://github.com/ibra-kdbra/CodeConjurer/blob/main/LICENSE style=color:#0097CF&gt;licence MIT&lt;/a&gt; pour plus de détails.&lt;/p&gt;&lt;/div&gt;</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="377"/>
-        <source>Error</source>
-        <translation>Erreur</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="378"/>
-        <source>Error: &quot;enum QProcess::ProcessError&quot;
-Value error: %1
-The program can still be used
-but cannot be restarted due to an error.
-
-Do you want copy this error in your clipboad?</source>
-        <translation>Erreur : &quot;enum QProcess::ProcessError&quot;
-Erreur de valeur : %1
-Le programme peut encore être utilisé,
-mais ne peut pas être redémarré en raison d'une erreur.
-
-Voulez-vous copier cette erreur dans votre presse-papiers ?</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="384"/>
-        <source>Copy to clipboard</source>
-        <translation>Copier dans le presse-papiers</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="386"/>
-        <source>No</source>
-        <translation>Non</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="422"/>
-        <source>&lt;div style=&quot;text-align: center&quot;&gt;&lt;h1&gt;%1&lt;/h1&gt;&lt;p&gt;Version: %2&lt;/p&gt;&lt;p&gt;%1 is a free password generator that helps you create random and customizable passwords. The program adds or removes characters in the following order:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Numbers, Symbols, Lowercase letters, Uppercase letters&lt;/li&gt;&lt;li&gt;Adds the letters that the user has specified&lt;/li&gt;&lt;li&gt;Removes the letters that the user has specified&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;For issues or contributions, visit the &lt;a href=https://github.com/ibra-kdbra/Cpp_Projects/tree/main/GenXPassword style=color:#0097CF&gt;GitHub repository&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright © 2024 - ibra-kdbra&lt;/p&gt;&lt;p&gt;This program comes with NO WARRANTY OF ANY KIND.&lt;br&gt;See the &lt;a href=https://www.gnu.org/licenses/gpl-3.0.html style=color:#0097CF&gt;GNU General Public License&lt;/a&gt; for details.&lt;/p&gt;&lt;/div&gt;</source>
-        <translation>&lt;div style=&quot;text-align: center&quot;&gt;&lt;h1&gt;%1&lt;/h1&gt;&lt;p&gt;Version : %2&lt;/p&gt;&lt;p&gt;%1 est un générateur de mots de passe gratuit qui vous aide à créer des mots de passe aléatoires et personnalisables. Le programme ajoute ou supprime des caractères dans l'ordre suivant :&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Chiffres, symboles, lettres minuscules, lettres majuscules&lt;/li&gt;&lt;li&gt;Ajoute les lettres spécifiées par l'utilisateur&lt;/li&gt;&lt;li&gt;Supprime les lettres spécifiées par l'utilisateur&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Pour signaler des problèmes ou contribuer, visitez le &lt;a href=https://github.com/ibra-kdbra/Cpp_Projects/tree/main/GenXPassword style=color:#0097CF&gt;dépôt GitHub&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright © 2024 - ibra-kdbra&lt;/p&gt;&lt;p&gt;Ce programme est fourni SANS AUCUNE GARANTIE DE QUELQUE NATURE QUE CE SOIT.&lt;br&gt;Consultez la &lt;a href=https://www.gnu.org/licenses/gpl-3.0.html style=color:#0097CF&gt;licence publique générale GNU&lt;/a&gt; pour plus de détails.&lt;/p&gt;&lt;/div&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="443"/>
         <source>About %1</source>
         <translation>À propos de %1</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="449"/>
-        <source>&lt;div style=&quot;text-align: center&quot;&gt;&lt;h1&gt;%1&lt;/h1&gt;&lt;p&gt;Created by &lt;a href=https://github.com/ibra-kdbra style=color:#0097CF&gt;ibra-kdbra&lt;/a&gt;&lt;/p&gt;&lt;p&gt;This password generator provides customizable options for creating secure passwords. Feel free to use and share it under the GNU General Public License v3.0.&lt;/p&gt;&lt;/div&gt;</source>
-        <translation>&lt;div style=&quot;text-align: center&quot;&gt;&lt;h1&gt;%1&lt;/h1&gt;&lt;p&gt;Créé par &lt;a href=https://github.com/ibra-kdbra style=color:#0097CF&gt;ibra-kdbra&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Ce générateur de mots de passe offre des options personnalisables pour créer des mots de passe sécurisés. N'hésitez pas à l'utiliser et à le partager sous la licence publique générale GNU v3.0.&lt;/p&gt;&lt;/div&gt;</translation>
+        <source>&lt;div style=&quot;text-align: center&quot;&gt;&lt;h1&gt;%1&lt;/h1&gt;&lt;p&gt;Created by &lt;a href=https://github.com/ibra-kdbra style=color:#0097CF&gt;ibra-kdbra&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</source>
+        <translation>&lt;div style=&quot;text-align: center&quot;&gt;&lt;h1&gt;%1&lt;/h1&gt;&lt;p&gt;Créé par &lt;a href=https://github.com/ibra-kdbra style=color:#0097CF&gt;ibra-kdbra&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="458"/>
         <source>Credits</source>
         <translation>Crédits</translation>
     </message>

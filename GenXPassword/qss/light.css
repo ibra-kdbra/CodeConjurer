@@ -31,3 +31,26 @@ QToolTip {
     border: 1px solid black;
     padding: 5px;
 }
+
+QProgressBar {
+    background-color: #F1F3F4;
+    border: none;
+    border-radius: 3px;
+}
+
+QProgressBar::chunk {
+    background-color: #188038;
+    border-radius: 3px;
+}
+
+QProgressBar[strength="0"]::chunk {
+    background-color: #D93025;
+}
+
+QProgressBar[strength="1"]::chunk {
+    background-color: #E37400;
+}
+
+QLabel[error="true"] {
+    color: #D93025;
+}

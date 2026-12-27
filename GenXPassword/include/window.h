@@ -2,84 +2,94 @@
 #define WINDOW_H
 
 #include "framelesswindow.h"
+#include "settings.h"
 
 #include <QSystemTrayIcon>
 
 QT_BEGIN_NAMESPACE
-class QSettings;
+class QActionGroup;
 class QToolButton;
 class QLabel;
 QT_END_NAMESPACE
 
+// Title bar, menus, tray icon and settings file. What the program is for lives in PasswordGenerator.
 class Window: public FramelessWindow
 {
     Q_OBJECT
 public:
-    explicit Window(QWidget *const parent = nullptr);
+    // With a tray icon, closing the window only hides it.
+    explicit Window(const Settings &settings, const QString &settingsFileName, bool useTray,
+                    QWidget *const parent = nullptr);
     virtual ~Window() = default;
 
+    // Ends the program, whether or not there is a tray icon.
+    void quit();
+
 signals:
-    void themeChanged(bool);
+    void newPasswordRequested();
+    void cutPasswordRequested();
+    void copyPasswordRequested();
+    void newAndCopyPasswordRequested();
 
-    void newPasswordSignal();
-    void cutPasswordSignal(bool);
-
-    void saveSettingsSignal();
-
-    void newAndCopyPasswordSignal();
+    void themeChanged();
+    void aboutToSaveSettings();
+    void aboutToQuit();
 
 protected:
     virtual void closeEvent(QCloseEvent *const event) override;
+    virtual void changeEvent(QEvent *const event) override;
 
-    qsizetype getCurrentIndexTheme();
+    virtual void retranslateUi();
 
-    void updateIcons();
+    bool isThemeDark() const;
+    QWidget *getTitleWidget() const;
+    // New password, cut and copy.
+    QList<QAction *> passwordActions() const;
+    void notify(const QString &text);
 
-    QSettings *userSettings;
-    QSystemTrayIcon *myTrayIcon;
-    const QString appName, appVersion;
+    Settings settings;
 
 private:
-    void initializeMembers();
-
     void createTitleBar();
     void createMenus();
     void createActions();
-    void configurateActions();
-    void configurateMenus();
-    void configurateTitleBar();
-
     void createTrayIcon();
-    void configurateTrayIcon();
-    void iconActivated(QSystemTrayIcon::ActivationReason reason);
-
     void connectSignals();
 
-    void changeLanguage();
-    void restart();
+    void updateIcons();
+    void updateTexts();
+    void updateTitleBar();
+
+    void showWindow();
     void saveSettings();
-    void changeTheme();
+    void changeLanguage(int index);
+    void changeTheme(int index);
 
     void about();
     void credits();
 
-    qsizetype currentIndexLanguage, currentIndexTheme;
+    const QString settingsFileName;
+    bool quitting{ false }, sessionEnding{ false }, trayMessageShown{ false };
+    // False in a test that wants the tray icon without a tray.
+    bool startedWithTray{ false };
 
-    QWidget *titleBar;
+    QWidget *titleWidget;
     QToolButton *popUpButton, *minimizeButton, *closeButton;
     QLabel *appIcon, *appTitleName;
     QMenu *appMenu,
         *languagesMenu,
         *themesMenu,
         *shortCutsMenu,
+        *clipboardMenu,
         *helpMenu,
-        *myTrayIconMenu;
-    QList<QAction *> languageActionList, themeActionList;
+        *myTrayIconMenu{ nullptr };
+    QList<QAction *> languageActionList, themeActionList, clipboardActionList;
     QAction *generatePasswordAction, *cutPasswordAction, *copyPasswordAction,
         *customTitleBarAction,
         *aboutAction, *creditsAction, *aboutQtAction,
         *exitAction,
-        *showProgramAction, *newAndCopyPasswordAction;
+        *showProgramAction{ nullptr }, *newAndCopyPasswordAction{ nullptr }, *trayExitAction{ nullptr };
+    QSystemTrayIcon *myTrayIcon{ nullptr };
 };
 
 #endif // WINDOW_H

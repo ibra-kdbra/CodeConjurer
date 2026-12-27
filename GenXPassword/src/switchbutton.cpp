@@ -2,52 +2,31 @@
 
 #include <QPainter>
 #include <QPropertyAnimation>
+#include <QRadialGradient>
 
-QPixmap drawShadowEllipse(const qreal &radius, const qreal &elevation, const QColor &color)
-{
-    QPixmap px{ qRound(radius * 2), qRound(radius * 2) };
-    px.fill(Qt::transparent);
+namespace {
 
-    QPainter p{ &px };
+// Between the text and the edge of the widget.
+constexpr int TEXT_MARGIN{ 6 };
 
-    p.setBrush(color);
-    p.setPen(Qt::NoPen);
-    p.setRenderHint(QPainter::Antialiasing);
-    p.drawEllipse(QRectF(0, 0, px.size().width(), px.size().height()).center(),
-                  radius - elevation,
-                  radius - elevation);
-    p.end();
-
-    QImage tmp{ px.size(), QImage::Format_ARGB32_Premultiplied };
-    tmp.setDevicePixelRatio(px.devicePixelRatioF());
-    tmp.fill(0);
-    QImage blurred{ tmp };
-    p.begin(&tmp);
-    p.setCompositionMode(QPainter::CompositionMode_Source);
-    p.drawPixmap(QPointF(), px);
-    p.end();
-
-    p.begin(&blurred);
-    qt_blurImage(&p, tmp, elevation * 4, true, false);
-    p.end();
-
-    return QPixmap::fromImage(blurred);
-}
+} // namespace
 
 SwitchButton::SwitchButton(QWidget *const parent)
     : QAbstractButton{ parent },
     CORNER_RADIUS{ 8.0 }, THUMB_RADIUS{ 14.5 }, SHADOW_ELEVATION{ 2.0 },
-    height{ 36 }, indicatorMargin { 8, 8, 8, 8 },
+    indicatorHeight{ 36 }, indicatorMargin { 8, 8, 8, 8 },
 
     trackDisabledColor{ Qt::black }, thumbDisabledColor{ Qt::gray },
     trackDisabledOpacity{ 0.25 }, disabledTextOpacity { 0.25 },
 
     thumbPosAnimation{ new QPropertyAnimation(this, "thumbPosition", this) },
-    _thumbPosition{ isChecked()? (indicatorMargin.left() + indicatorMargin.right() + 2): 0 },
-    shadowPixmap{ drawShadowEllipse(THUMB_RADIUS, SHADOW_ELEVATION, QColor(0, 0, 0, 70)) }
+    _thumbPosition{ 0 },
+    lastState{ false }
 {
     setCursor(Qt::PointingHandCursor);
     setCheckable(true);
+    // The focus frame is for keyboard users, a click does not need it.
+    setFocusPolicy(Qt::TabFocus);
 
     thumbPosAnimation->setDuration(150);
     thumbPosAnimation->setEasingCurve(QEasingCurve::OutQuad);
@@ -83,38 +62,33 @@ void SwitchButton::setTrackColor(const QColor &trackOnColor, const QColor &track
 {
     this->trackOnColor = trackOnColor;
     this->trackOffColor = trackOffColor;
+    update();
 }
 
 void SwitchButton::setThumbColor(const QColor &thumbOnColor, const QColor &thumbOffColor)
 {
     this->thumbOnColor = thumbOnColor;
     this->thumbOffColor = thumbOffColor;
+    update();
 }
 
 QSize SwitchButton::sizeHint() const
 {
-    auto w{ indicatorMargin.left()
-           + height
-           + indicatorMargin.right()
-           + fontMetrics().horizontalAdvance(text()) };
-
-    return QSize{ w, height };
+    return QSize{ indicatorRect().width() + fontMetrics().horizontalAdvance(text()) + TEXT_MARGIN, indicatorHeight };
 }
 
-QRect SwitchButton::indicatorRect()
+QRect SwitchButton::indicatorRect() const
 {
     const auto w{ indicatorMargin.left()
-                 + height
+                 + indicatorHeight
                  + indicatorMargin.right() };
 
-    return isLeftToRight()? QRect(0, 0, w, height): QRect(width() - w, 0, w, height);
+    return QRect(isLeftToRight()? 0: width() - w, (height() - indicatorHeight) / 2, w, indicatorHeight);
 }
 
-QRect SwitchButton::textRect()
+QRect SwitchButton::textRect() const
 {
-    const auto w{ indicatorMargin.left()
-                 + height
-                 + indicatorMargin.right() };
+    const auto w{ indicatorRect().width() };
 
     return isLeftToRight()?
                rect().marginsRemoved(QMargins(w, 0, 0, 0)):
@@ -127,55 +101,42 @@ void SwitchButton::paintEvent(QPaintEvent *const)
     p.setPen(Qt::NoPen);
     p.setRenderHints(QPainter::Antialiasing | QPainter::TextAntialiasing);
 
-    QMargins trackMargin{ indicatorMargin };
-    trackMargin.setTop(trackMargin.top() + 2);
-    trackMargin.setBottom(trackMargin.bottom() + 2);
+    const QRectF trackRect{ indicatorRect().marginsRemoved(indicatorMargin + QMargins(0, 2, 0, 2)) };
+    const QPointF thumbCenter{ trackRect.center() + QPointF(thumbPosition() - thumbTravel() / 2.0, 0.0) };
+    const qreal thumbRadius{ THUMB_RADIUS - SHADOW_ELEVATION - 1.0 };
 
-    QRectF trackRect{ indicatorRect().marginsRemoved(trackMargin) };
+    /* DRAW TRACK */
+    p.setBrush(isEnabled()? (isChecked()? trackOnColor: trackOffColor): trackDisabledColor);
+    p.setOpacity(isEnabled()? 1.0: trackDisabledOpacity);
+    p.drawRoundedRect(trackRect, CORNER_RADIUS, CORNER_RADIUS);
+    p.setOpacity(1.0);
 
-    if (isEnabled()) {
-        /* DRAW TRACK */
-        p.setBrush(isChecked()? trackOnColor: trackOffColor);
-        p.drawRoundedRect(trackRect, CORNER_RADIUS, CORNER_RADIUS);
+    /* DRAW FOCUS */
+    if (hasFocus()) {
+        p.setPen(QPen(palette().color(QPalette::ButtonText), 1.0, Qt::DotLine));
+        p.setBrush(Qt::NoBrush);
+        p.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), CORNER_RADIUS, CORNER_RADIUS);
+        p.setPen(Qt::NoPen);
+    }
 
-        /*  DRAW THUMB */
-        trackRect.setX(trackRect.x() - trackMargin.left() - trackMargin.right() - 2
-                       + thumbPosAnimation->currentValue().toInt());
-        if (!shadowPixmap.isNull())
-            p.drawPixmap(trackRect.center() - QPointF(THUMB_RADIUS, THUMB_RADIUS - 1.0), shadowPixmap);
-        p.setBrush(isChecked()? thumbOnColor: thumbOffColor);
-        p.drawEllipse(trackRect.center(), THUMB_RADIUS - SHADOW_ELEVATION - 1.0, THUMB_RADIUS - SHADOW_ELEVATION - 1.0);
+    /* DRAW SHADOW */
+    const QPointF shadowCenter{ thumbCenter + QPointF(0.0, 1.0) };
+    QRadialGradient shadow{ shadowCenter, THUMB_RADIUS };
+    shadow.setColorAt(thumbRadius / THUMB_RADIUS - 0.1, QColor(0, 0, 0, 70));
+    shadow.setColorAt(1.0, Qt::transparent);
+    p.setBrush(shadow);
+    p.drawEllipse(shadowCenter, THUMB_RADIUS, THUMB_RADIUS);
 
-        /* DRAW TEXT */
-        if (!text().isEmpty()) {
-            p.setPen(palette().color(QPalette::Active, QPalette::ButtonText));
-            // Added Qt::TextHideMnemonic to prevent & from being interpreted as a mnemonic
-            p.drawText(textRect(), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextHideMnemonic, text());
-        }
-    } else {
-        /* DRAW TRACK */
-        p.setBrush(trackDisabledColor);
-        p.setOpacity(trackDisabledOpacity);
-        p.drawRoundedRect(trackRect, CORNER_RADIUS, CORNER_RADIUS);
+    /* DRAW THUMB */
+    p.setBrush(isEnabled()? (isChecked()? thumbOnColor: thumbOffColor): thumbDisabledColor);
+    p.drawEllipse(thumbCenter, thumbRadius, thumbRadius);
 
-        /* DRAW THUMB */
-        p.setOpacity(1.0);
-        if (isChecked())
-            trackRect.setX(trackRect.x() + trackMargin.left() + trackMargin.right() + 2);
-        else 
-            trackRect.setX(trackRect.x() - trackMargin.left() - trackMargin.right() - 2);
-        if (!shadowPixmap.isNull())
-            p.drawPixmap(trackRect.center() - QPointF(THUMB_RADIUS, THUMB_RADIUS - 1.0), shadowPixmap);
-        p.setBrush(thumbDisabledColor);
-        p.drawEllipse(trackRect.center(), THUMB_RADIUS - SHADOW_ELEVATION - 1.0, THUMB_RADIUS - SHADOW_ELEVATION - 1.0);
-
-        /* DRAW TEXT */
-        if (!text().isEmpty()) {
-            p.setOpacity(disabledTextOpacity);
-            p.setPen(palette().color(QPalette::Disabled, QPalette::ButtonText));
-            // Added Qt::TextHideMnemonic to prevent & from being interpreted as a mnemonic
-            p.drawText(textRect(), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextHideMnemonic, text());
-        }
+    /* DRAW TEXT */
+    if (!text().isEmpty()) {
+        p.setOpacity(isEnabled()? 1.0: disabledTextOpacity);
+        p.setPen(palette().color(isEnabled()? QPalette::Active: QPalette::Disabled, QPalette::ButtonText));
+        // Added Qt::TextHideMnemonic to prevent & from being interpreted as a mnemonic
+        p.drawText(textRect(), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextHideMnemonic, text());
     }
 }
 
@@ -187,18 +148,25 @@ void SwitchButton::nextCheckState()
 
 void SwitchButton::checkStateSet()
 {
-    const Qt::CheckState state{ isChecked()? Qt::Checked: Qt::Unchecked };
-    toggle(state);
-    emit stateChanged(state);
+    // Also called when setChecked() has not changed anything.
+    if (isChecked() == lastState)
+        return;
+    lastState = isChecked();
+
+    const int target{ lastState? thumbTravel(): 0 };
+    thumbPosAnimation->stop();
+    if (isVisible()) {
+        thumbPosAnimation->setEndValue(target);
+        thumbPosAnimation->start();
+    } else {
+        setThumbPosition(target);
+    }
+    emit stateChanged(lastState? Qt::Checked: Qt::Unchecked);
 }
 
-void SwitchButton::toggle(const Qt::CheckState &state)
+int SwitchButton::thumbTravel() const
 {
-    thumbPosAnimation->stop();
-    if (state == Qt::Unchecked)
-        thumbPosAnimation->setEndValue(0);
-    else thumbPosAnimation->setEndValue((indicatorMargin.left() + indicatorMargin.right() + 2) * 2);
-    thumbPosAnimation->start();
+    return indicatorMargin.left() + indicatorMargin.right() + 2;
 }
 
 void SwitchButton::setThumbPosition(const int &thumbPosition)
@@ -208,7 +176,7 @@ void SwitchButton::setThumbPosition(const int &thumbPosition)
     emit thumbPositionChanged();
 }
 
-int SwitchButton::thumbPosition()
+int SwitchButton::thumbPosition() const
 {
     return _thumbPosition;
 }

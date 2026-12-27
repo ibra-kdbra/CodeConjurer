@@ -1,86 +1,47 @@
-#include "passwordgenerator.h"
+#include "appearance.h"
 #include "icons.h"
+#include "passwordgenerator.h"
+#include "version.h"
 
 #include <QApplication>
-#include <QStyleFactory>
-#include <QFile>
 #include <QDir>
-#include <QSettings>
-#include <QTranslator>
+#include <QLockFile>
 #include <QMessageBox>
-#include <QSharedMemory>
+#include <QStandardPaths>
+#include <QStyleFactory>
 
 int main(int argc, char *argv[])
 {
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
+    QCoreApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
+#endif
     QApplication app{ argc, argv };
     app.setStyle(QStyleFactory::create("Fusion"));
     app.setApplicationName("GenXPassword");
-    app.setWindowIcon(APP_ICON_LIGHT);
-    app.setApplicationVersion("2.0.0");
+    app.setApplicationVersion(GENX_VERSION);
     app.setOrganizationName("ibra-kdbra");
-    app.setOrganizationDomain("https://github.com/ibra-kdbra/Cpp_Projects/tree/main/GenXPassword");
+    app.setWindowIcon(APP_LOGO_ICON);
+    app.setDesktopFileName("genxpassword");
 
-    if (!QFile::exists("config")) {
-        const QDir config{ app.applicationDirPath() };
-        config.mkdir("config");
+    const Settings settings{ Settings::loadDefault() };
+
+    // Unlike a shared memory segment, a lock file left behind by a crash is recognised as stale.
+    const QString dataFolder{ QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) };
+    QDir{ }.mkpath(dataFolder);
+    QLockFile onlyInstance{ dataFolder + "/GenXPassword.lock" };
+    onlyInstance.setStaleLockTime(0);
+    // Other errors, such as a read-only home, are no reason not to start.
+    if (!onlyInstance.tryLock(0) && onlyInstance.error() == QLockFile::LockFailedError) {
+        applyLanguage(settings.indexLanguage);
+        applyTheme(settings.indexTheme);
+        QMessageBox::warning(nullptr,
+                             QObject::tr("GenXPassword is now running"),
+                             QObject::tr("The application is already running.\nAnother instance cannot be started."));
+        return 1;
     }
 
-    QSettings settings{ app.applicationDirPath() + "/config/Settings.ini",
-                       QSettings::Format::IniFormat };
-    if (!QFile::exists(settings.fileName())) {
-        settings.setValue("Settings/IndexLanguage", 0);
-        settings.setValue("Settings/IndexTheme", 0);
-        settings.setValue("Settings/HidePassword", true);
-        settings.setValue("Settings/Length", 32);
-        settings.setValue("Settings/Numeric", false);
-        settings.setValue("Settings/Symbols", false);
-        settings.setValue("Settings/Lowercase", false);
-        settings.setValue("Settings/Uppercase", false);
-        settings.setValue("Settings/Add", "");
-        settings.setValue("Settings/Remove", "");
-    }
-
-    QTranslator translator;
-    const QStringList languages{ "en.qm", "es.qm", "fr.qm", "ja.qm", "ar.qm"};
-    int indexLanguage{ settings.value("Settings/IndexLanguage").toInt() };
-    if (indexLanguage >= 0 && indexLanguage < languages.size()) {
-        if (!indexLanguage);
-        else if (translator.load(":/i18n/" + languages[indexLanguage]))
-            app.installTranslator(&translator);
-        else QMessageBox::warning(nullptr, "Warning",
-                                 "Could not load translation file.",
-                                 QMessageBox::StandardButton::Close);
-    } else return QMessageBox::critical(nullptr, "Error",
-                                     "The language index specified in the "
-                                     "configuration file is invalid. \n"
-                                     "Please check the value and try again.",
-                                     QMessageBox::StandardButton::Abort);
-
-    QSharedMemory sharedMemory(app.applicationName());
-    if (!sharedMemory.create(1)) {
-        return QMessageBox::warning(nullptr,
-                                    QObject::tr("GenPassword is now running"),
-                                    QObject::tr("The application is already "
-                                                "running.\nAnother instance "
-                                                "cannot be started."),
-                                    QMessageBox::StandardButton::Abort);
-    }
-
-    const QStringList themes{ "light.css", "dark.css" };
-    int indexTheme{ settings.value("Settings/IndexTheme").toInt() };
-    if (indexTheme >= 0 && indexTheme < themes.size()) {
-        QFile styleSheetFile{ ":/qss/" + themes[indexTheme] };
-        styleSheetFile.open(QFile::ReadOnly);
-        app.setStyleSheet(styleSheetFile.readAll());
-    } else return QMessageBox::critical(nullptr, QObject::tr("Error"),
-                                     QObject::tr("The theme index specified "
-                                                 "in the configuration file "
-                                                 "is invalid. \nPlease check "
-                                                 "the value and try again."),
-                                     QMessageBox::StandardButton::Abort);
-
-    PasswordGenerator mainWindow;
-    mainWindow.setFixedHeight(mainWindow.sizeHint().height());
+    PasswordGenerator mainWindow{ settings, Settings::defaultFileName(), QSystemTrayIcon::isSystemTrayAvailable() };
     mainWindow.show();
 
     return app.exec();

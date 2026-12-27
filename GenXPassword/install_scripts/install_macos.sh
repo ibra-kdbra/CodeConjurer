@@ -2,116 +2,65 @@
 
 # install_macos.sh
 # Installation and Uninstallation script for GenXPassword on macOS
+# Usage: ./install_scripts/install_macos.sh [install|uninstall]
+#
+# Variables that can be set from outside:
+#   BUILD_DIR         where the program was built (default: "build" in the project folder)
+#   APPLICATIONS_DIR  where to put GenXPassword.app (default: /Applications)
 
-set -e  # Exit immediately if a command exits with a non-zero status
+set -euo pipefail
 
-# Variables
 APP_NAME="GenXPassword"
-VERSION="2.0.0"
-APP_DIR="/Applications/$APP_NAME.app"
-EXECUTABLE_NAME="$APP_NAME"
-EXECUTABLE_PATH="$APP_DIR/Contents/MacOS/$EXECUTABLE_NAME"
-RESOURCE_DIR="$APP_DIR/Contents/Resources"
-ICON_SRC_ICO="icons/appIcon.ico"
-ICON_SRC_PNG="icons/appIcon.png"  # Optional: Provide a PNG version for easier conversion
-ICON_DST_ICNS="$RESOURCE_DIR/genxpassword.icns"
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+BUILD_DIR="${BUILD_DIR:-$PROJECT_DIR/build}"
+APPLICATIONS_DIR="${APPLICATIONS_DIR:-/Applications}"
+VERSION="$(sed -n 's/^#define GENX_VERSION "\(.*\)"$/\1/p' "$PROJECT_DIR/core/version.h")"
 
-# Function to display usage
 usage() {
-    echo "Usage: sudo $0 [install|uninstall]"
+    echo "Usage: $0 [install|uninstall]" >&2
+    exit 2
+}
+
+fail() {
+    echo "Error: $1" >&2
     exit 1
 }
 
-# Function to check for root privileges
-check_root() {
-    if [ "$EUID" -ne 0 ]; then
-        echo "Error: This script must be run as root. Use sudo."
-        exit 1
+# Administrators may write to /Applications without root rights.
+check_rights() {
+    if [ ! -w "$APPLICATIONS_DIR" ]; then
+        fail "$APPLICATIONS_DIR is not writable. Use sudo, or set APPLICATIONS_DIR to a folder of your own."
     fi
 }
 
-# Function to install dependencies
-install_dependencies() {
-    echo "Checking for required dependencies..."
-
-    # Check for Qt6 (installed via Homebrew)
-    if ! brew list | grep -q qt@6; then
-        echo "Qt6 not found. Installing via Homebrew..."
-        brew install qt@6
-    else
-        echo "Qt6 is already installed."
-    fi
-
-    # Check for ImageMagick
-    if ! brew list | grep -q imagemagick; then
-        echo "ImageMagick not found. Installing via Homebrew..."
-        brew install imagemagick
-    else
-        echo "ImageMagick is already installed."
-    fi
-
-    echo "All dependencies are satisfied."
-}
-
-# Function to create .icns from .ico
-create_icns() {
-    echo "Converting appIcon.ico to genxpassword.icns..."
-
-    # Check if appIcon.png exists, else convert ico to png using ImageMagick
-    if [ -f "$ICON_SRC_PNG" ]; then
-        cp "$ICON_SRC_PNG" "$RESOURCE_DIR/genxpassword.png"
-    elif [ -f "$ICON_SRC_ICO" ]; then
-        magick convert "$ICON_SRC_ICO" "$RESOURCE_DIR/genxpassword.png"
-    else
-        echo "No appIcon.ico or appIcon.png found in icons/. Skipping icon conversion."
-        return
-    fi
-
-    # Create a temporary folder for the iconset
-    TEMP_ICONSET="temp.iconset"
-    mkdir -p "$TEMP_ICONSET"
-
-    # Resize the PNG to various sizes required for macOS icons
-    sips -z 16 16     "$RESOURCE_DIR/genxpassword.png" --out "$TEMP_ICONSET/icon_16x16.png"
-    sips -z 32 32     "$RESOURCE_DIR/genxpassword.png" --out "$TEMP_ICONSET/icon_16x16@2x.png"
-    sips -z 32 32     "$RESOURCE_DIR/genxpassword.png" --out "$TEMP_ICONSET/icon_32x32.png"
-    sips -z 64 64     "$RESOURCE_DIR/genxpassword.png" --out "$TEMP_ICONSET/icon_32x32@2x.png"
-    sips -z 128 128   "$RESOURCE_DIR/genxpassword.png" --out "$TEMP_ICONSET/icon_128x128.png"
-    sips -z 256 256   "$RESOURCE_DIR/genxpassword.png" --out "$TEMP_ICONSET/icon_128x128@2x.png"
-    sips -z 256 256   "$RESOURCE_DIR/genxpassword.png" --out "$TEMP_ICONSET/icon_256x256.png"
-    sips -z 512 512   "$RESOURCE_DIR/genxpassword.png" --out "$TEMP_ICONSET/icon_256x256@2x.png"
-    cp "$RESOURCE_DIR/genxpassword.png" "$TEMP_ICONSET/icon_512x512.png"
-    cp "$RESOURCE_DIR/genxpassword.png" "$TEMP_ICONSET/icon_512x512@2x.png"
-
-    # Create .icns file from the iconset
-    iconutil -c icns "$TEMP_ICONSET" -o "$ICON_DST_ICNS"
-
-    # Clean up temporary files
-    rm -rf "$TEMP_ICONSET" "$RESOURCE_DIR/genxpassword.png"
-
-    echo "Icon converted to genxpassword.icns and installed."
-}
-
-# Function to create .app bundle
+# Makes a bundle around the program found in the build folder. $1: folder to put it in
 create_app_bundle() {
-    echo "Creating application bundle..."
-
-    mkdir -p "$APP_DIR/Contents/MacOS"
-    mkdir -p "$RESOURCE_DIR"
-
-    # Copy executable
-    if [ ! -f "build/bin/$APP_NAME" ]; then
-        echo "Error: Executable not found at build/bin/$APP_NAME. Please build the project first."
-        exit 1
+    local bundle="$1/GenXPassword.app" executable
+    # qmake and CMake build a bundle on macOS. Only the program is taken from it.
+    executable="$BUILD_DIR/bin/$APP_NAME.app/Contents/MacOS/$APP_NAME"
+    if [ ! -f "$executable" ]; then
+        executable="$BUILD_DIR/bin/$APP_NAME"
     fi
-    cp "build/bin/$APP_NAME" "$EXECUTABLE_PATH"
-    chmod +x "$EXECUTABLE_PATH"
+    if [ ! -f "$executable" ]; then
+        fail "$APP_NAME not found in $BUILD_DIR/bin. Please build the project first."
+    fi
 
-    # Convert ICO to ICNS
-    create_icns
+    mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
+    cp "$executable" "$bundle/Contents/MacOS/$APP_NAME"
+    chmod 755 "$bundle/Contents/MacOS/$APP_NAME"
 
-    # Create Info.plist
-    cat <<EOL > "$APP_DIR/Contents/Info.plist"
+    local iconset="$1/genxpassword.iconset" size
+    mkdir "$iconset"
+    for size in 16 32 128 256; do
+        sips -z "$size" "$size" "$PROJECT_DIR/icons/genxpassword.png" \
+            --out "$iconset/icon_${size}x${size}.png" > /dev/null
+        sips -z "$((size * 2))" "$((size * 2))" "$PROJECT_DIR/icons/genxpassword.png" \
+            --out "$iconset/icon_${size}x${size}@2x.png" > /dev/null
+    done
+    cp "$PROJECT_DIR/icons/genxpassword.png" "$iconset/icon_512x512.png"
+    iconutil -c icns "$iconset" -o "$bundle/Contents/Resources/genxpassword.icns"
+
+    cat <<EOL > "$bundle/Contents/Info.plist"
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -121,11 +70,15 @@ create_app_bundle() {
     <key>CFBundleDisplayName</key>
     <string>$APP_NAME</string>
     <key>CFBundleIdentifier</key>
-    <string>com.yourdomain.$APP_NAME</string>
+    <string>io.github.ibra-kdbra.$APP_NAME</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$VERSION</string>
     <key>CFBundleVersion</key>
     <string>$VERSION</string>
     <key>CFBundleExecutable</key>
-    <string>$EXECUTABLE_NAME</string>
+    <string>$APP_NAME</string>
     <key>CFBundleIconFile</key>
     <string>genxpassword.icns</string>
     <key>NSHighResolutionCapable</key>
@@ -134,51 +87,52 @@ create_app_bundle() {
 </plist>
 EOL
 
-    echo "Info.plist created."
-    echo "Application bundle created at $APP_DIR."
+    # Copies Qt into the bundle, so that it goes on working when Qt is updated or removed.
+    if command -v macdeployqt > /dev/null; then
+        macdeployqt "$bundle"
+        # The changed libraries need a new signature, Apple silicon refuses to run them otherwise.
+        codesign --force --deep --sign - "$bundle"
+    else
+        echo "macdeployqt not found, $APP_NAME will need the Qt it was built with."
+    fi
 }
 
-# Function to install the application
+# "${NAME:?}" ends the script if the variable should ever be empty, instead of removing something else.
+remove_app() {
+    rm -rf "${APPLICATIONS_DIR:?}/GenXPassword.app"
+}
+
 install_app() {
-    echo "Installing $APP_NAME to $APP_DIR..."
-
-    # Create the app bundle
-    create_app_bundle
-
+    echo "Installing $APP_NAME to $APPLICATIONS_DIR..."
+    WORK_DIR="$(mktemp -d)"
+    trap 'rm -rf "${WORK_DIR:?}"' EXIT
+    create_app_bundle "$WORK_DIR"
+    # An existing installation is only replaced once the new one is complete.
+    remove_app
+    mv "$WORK_DIR/GenXPassword.app" "$APPLICATIONS_DIR/"
     echo "$APP_NAME installed successfully."
 }
 
-# Function to uninstall the application
 uninstall_app() {
     echo "Uninstalling $APP_NAME..."
-
-    # Remove the app bundle
-    rm -rf "$APP_DIR"
-
-    echo "$APP_NAME uninstalled successfully."
+    remove_app
+    echo "$APP_NAME uninstalled successfully. Settings in ~/Library/Preferences/ibra-kdbra stay."
 }
 
-# Main function
-main() {
-    if [ "$#" -ne 1 ]; then
+if [ "$#" -gt 1 ]; then
+    usage
+fi
+
+case "${1:-install}" in
+    install)
+        check_rights
+        install_app
+        ;;
+    uninstall)
+        check_rights
+        uninstall_app
+        ;;
+    *)
         usage
-    fi
-
-    case "$1" in
-        install)
-            check_root
-            install_dependencies
-            install_app
-            ;;
-        uninstall)
-            check_root
-            uninstall_app
-            ;;
-        *)
-            usage
-            ;;
-    esac
-}
-
-# Execute main function with all script arguments
-main "$@"
+        ;;
+esac

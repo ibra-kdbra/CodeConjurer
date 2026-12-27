@@ -1,27 +1,52 @@
 #include "passwordgenerator.h"
 #include "switchbutton.h"
 #include "icons.h"
+#include "passphrase.h"
 
-#include <QLineEdit>
-#include <QToolButton>
-#include <QSlider>
-#include <QSpinBox>
-#include <QSettings>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
-#include <QRandomGenerator>
-#include <QMessageBox>
-#include <QApplication>
-#include <QClipboard>
-#include <QTimer>
+#include <QLineEdit>
+#include <QLocale>
+#include <QProgressBar>
+#include <QSignalBlocker>
+#include <QSlider>
+#include <QSpinBox>
+#include <QStackedWidget>
+#include <QStyle>
+#include <QToolButton>
 
-PasswordGenerator::PasswordGenerator(QWidget *const parent)
-    : Window{ parent }
+#include <algorithm>
+#include <cmath>
+
+namespace {
+
+// The bar is full at 128 bits, the usual yardstick for "cannot be guessed".
+constexpr int FULL_BAR_BITS{ 128 };
+
+std::u32string toCharacters(const QString &text)
 {
+    std::u32string characters;
+    for (const uint codePoint: text.toUcs4())
+        characters.push_back(static_cast<char32_t>(codePoint));
+    return characters;
+}
+
+} // namespace
+
+PasswordGenerator::PasswordGenerator(const Settings &settings, const QString &settingsFileName, bool useTray,
+                                     QWidget *const parent)
+    : Window{ settings, settingsFileName, useTray, parent }
+{
+    messageTimer.setSingleShot(true);
+
     createWidgets();
     configureWidgets();
     createUi();
-    updateAllIcons(false);
+    updateTexts();
+    updateAllIcons();
+    updateMode();
+    updateHeight();
     connectSignals();
 }
 
@@ -32,261 +57,473 @@ void PasswordGenerator::createWidgets()
     showPasswordButton = new QToolButton;
     copyToClipBoardButton = new QToolButton;
 
+    strengthBar = new QProgressBar;
+    strengthLabel = new QLabel;
+
     passwordLengthSlider = new QSlider(Qt::Horizontal);
     passwordLengthSpinBox = new QSpinBox;
 
-    const qsizetype currentIndexTheme{ getCurrentIndexTheme() };
-    numericSwitch = new SwitchButton(QObject::tr("Numeric characters"), currentIndexTheme);
-    symbolsSwitch = new SwitchButton(QObject::tr("Symbols characters"), currentIndexTheme);
-    lowercaseSwitch = new SwitchButton(QObject::tr("Lowercase letters"), currentIndexTheme);
-    uppercaseSwitch = new SwitchButton(QObject::tr("Uppercase letters"), currentIndexTheme);
+    numericSwitch = new SwitchButton;
+    symbolsSwitch = new SwitchButton;
+    lowercaseSwitch = new SwitchButton;
+    uppercaseSwitch = new SwitchButton;
+    ambiguousSwitch = new SwitchButton;
+    passphraseSwitch = new SwitchButton;
 
-    qDebug() << QObject::tr("Numeric characters");
-    qDebug() << numericSwitch->text();
-
+    addLabel = new QLabel;
+    removeLabel = new QLabel;
     addCharsLineEdit = new QLineEdit;
     removeCharLineEdit = new QLineEdit;
+
+    separatorLabel = new QLabel;
+    separatorLineEdit = new QLineEdit;
+    wordListLabel = new QLabel;
+
+    optionPages = new QStackedWidget;
 }
 
 void PasswordGenerator::configureWidgets()
 {
+    passwordLineEdit->setObjectName("password");
     passwordLineEdit->setReadOnly(true);
     passwordLineEdit->setFocusPolicy(Qt::FocusPolicy::NoFocus);
-    passwordLineEdit->setPlaceholderText(QObject::tr("Your password will be generated here"));
+    // The menu that Qt offers for text fields would copy the password past the clipboard guard, and it would stay there.
+    passwordLineEdit->setContextMenuPolicy(Qt::ActionsContextMenu);
+    passwordLineEdit->addActions(passwordActions());
 
+    newPasswordButton->setObjectName("generate");
+    newPasswordButton->setAutoRaise(true);
+
+    showPasswordButton->setObjectName("show");
     showPasswordButton->setAutoRaise(true);
     showPasswordButton->setCheckable(true);
-    showPasswordButton->setChecked(userSettings->value("Settings/HidePassword").toBool());
-    onShowPasswordButtonClicked();
+    showPasswordButton->setChecked(settings.hidePassword);
 
-    newPasswordButton->setAutoRaise(true);
-    newPasswordButton->setToolTip(QObject::tr("Generate a new password"));
-
+    copyToClipBoardButton->setObjectName("copy");
     copyToClipBoardButton->setAutoRaise(true);
-    copyToClipBoardButton->setToolTip(QObject::tr("Copy the password to the clipboard"));
 
-    passwordLengthSlider->setRange(1, 512);
-    passwordLengthSlider->setValue(userSettings->value("Settings/Length").toInt());
-    passwordLengthSpinBox->setRange(1, 512);
-    passwordLengthSpinBox->setValue(userSettings->value("Settings/Length").toInt());
+    strengthBar->setObjectName("strengthBar");
+    strengthBar->setRange(0, FULL_BAR_BITS);
+    strengthBar->setTextVisible(false);
+    strengthBar->setFixedHeight(6);
+    strengthLabel->setObjectName("strength");
+    strengthLabel->setAlignment(Qt::AlignCenter);
+    strengthLabel->setWordWrap(true);
 
-    numericSwitch->setLayoutDirection(Qt::RightToLeft);
-    numericSwitch->setChecked(userSettings->value("Settings/Numeric").toBool());
-    numericSwitch->setToolTip(QObject::tr("Contain the numbers: 0-9"));
+    passwordLengthSlider->setObjectName("lengthSlider");
+    passwordLengthSpinBox->setObjectName("length");
 
-    symbolsSwitch->setLayoutDirection(Qt::RightToLeft);
-    symbolsSwitch->setChecked(userSettings->value("Settings/Symbols").toBool());
-    symbolsSwitch->setToolTip(QObject::tr("Contain special symbols:\n!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"));
+    numericSwitch->setObjectName("numeric");
+    numericSwitch->setChecked(settings.numeric);
+    symbolsSwitch->setObjectName("symbols");
+    symbolsSwitch->setChecked(settings.symbols);
+    lowercaseSwitch->setObjectName("lowercase");
+    lowercaseSwitch->setChecked(settings.lowercase);
+    uppercaseSwitch->setObjectName("uppercase");
+    uppercaseSwitch->setChecked(settings.uppercase);
+    ambiguousSwitch->setObjectName("avoidAmbiguous");
+    ambiguousSwitch->setChecked(settings.avoidAmbiguous);
+    passphraseSwitch->setObjectName("passphrase");
+    passphraseSwitch->setChecked(settings.passphrase);
+    for (SwitchButton *const button: { numericSwitch, symbolsSwitch, lowercaseSwitch, uppercaseSwitch,
+                                       ambiguousSwitch, passphraseSwitch })
+        button->setLayoutDirection(Qt::RightToLeft);
 
-    lowercaseSwitch->setLayoutDirection(Qt::RightToLeft);
-    lowercaseSwitch->setChecked(userSettings->value("Settings/Lowercase").toBool());
-    lowercaseSwitch->setToolTip(QObject::tr("Contain lowercase letters: a-z"));
+    addLabel->setAlignment(Qt::AlignCenter);
+    removeLabel->setAlignment(Qt::AlignCenter);
+    addCharsLineEdit->setObjectName("add");
+    addCharsLineEdit->setText(settings.add);
+    removeCharLineEdit->setObjectName("remove");
+    removeCharLineEdit->setText(settings.remove);
 
-    uppercaseSwitch->setLayoutDirection(Qt::RightToLeft);
-    uppercaseSwitch->setChecked(userSettings->value("Settings/Uppercase").toBool());
-    uppercaseSwitch->setToolTip(QObject::tr("Contain uppercase letters: A-Z"));
-
-    addCharsLineEdit->setPlaceholderText(QObject::tr("Characters to add"));
-    addCharsLineEdit->setText(userSettings->value("Settings/Add").toString());
-
-    removeCharLineEdit->setPlaceholderText(QObject::tr("Characters to remove"));
-    removeCharLineEdit->setText(userSettings->value("Settings/Remove").toString());
+    separatorLabel->setAlignment(Qt::AlignCenter);
+    separatorLineEdit->setObjectName("separator");
+    separatorLineEdit->setText(settings.separator);
+    separatorLineEdit->setMaxLength(static_cast<int>(genx::MAX_SEPARATOR_BYTES / 4));
+    wordListLabel->setAlignment(Qt::AlignCenter);
+    wordListLabel->setWordWrap(true);
 }
 
 void PasswordGenerator::createUi()
 {
-    std::array<QHBoxLayout *const, 6> horizontalLayout
-        {
-            new QHBoxLayout,
-            new QHBoxLayout,
-            new QHBoxLayout,
-            new QHBoxLayout,
-            new QHBoxLayout,
-            new QHBoxLayout
-        };
+    QHBoxLayout *const passwordRow{ new QHBoxLayout };
+    passwordRow->addWidget(passwordLineEdit);
+    passwordRow->addWidget(newPasswordButton);
+    passwordRow->addWidget(showPasswordButton);
+    passwordRow->addWidget(copyToClipBoardButton);
 
-    horizontalLayout[0]->addWidget(passwordLineEdit);
-    horizontalLayout[0]->addWidget(newPasswordButton);
-    horizontalLayout[0]->addWidget(showPasswordButton);
-    horizontalLayout[0]->addWidget(copyToClipBoardButton);
+    QHBoxLayout *const lengthRow{ new QHBoxLayout };
+    lengthRow->addWidget(passwordLengthSlider);
+    lengthRow->addWidget(passwordLengthSpinBox);
 
-    horizontalLayout[1]->addWidget(passwordLengthSlider);
-    horizontalLayout[1]->addWidget(passwordLengthSpinBox);
+    QWidget *const characterPage{ new QWidget };
+    QGridLayout *const characterLayout{ new QGridLayout{ characterPage } };
+    characterLayout->setContentsMargins(0, 0, 0, 0);
+    characterLayout->addWidget(numericSwitch, 0, 0, Qt::AlignCenter);
+    characterLayout->addWidget(symbolsSwitch, 0, 1, Qt::AlignCenter);
+    characterLayout->addWidget(lowercaseSwitch, 1, 0, Qt::AlignCenter);
+    characterLayout->addWidget(uppercaseSwitch, 1, 1, Qt::AlignCenter);
+    characterLayout->addWidget(ambiguousSwitch, 2, 0, 1, 2, Qt::AlignCenter);
+    characterLayout->addWidget(addLabel, 3, 0);
+    characterLayout->addWidget(removeLabel, 3, 1);
+    characterLayout->addWidget(addCharsLineEdit, 4, 0);
+    characterLayout->addWidget(removeCharLineEdit, 4, 1);
 
-    horizontalLayout[2]->addWidget(numericSwitch);
-    horizontalLayout[2]->addWidget(symbolsSwitch);
+    QWidget *const wordPage{ new QWidget };
+    QVBoxLayout *const wordLayout{ new QVBoxLayout{ wordPage } };
+    wordLayout->setContentsMargins(0, 0, 0, 0);
+    wordLayout->addWidget(separatorLabel);
+    wordLayout->addWidget(separatorLineEdit);
+    wordLayout->addWidget(wordListLabel);
+    wordLayout->addStretch();
 
-    horizontalLayout[3]->addWidget(lowercaseSwitch);
-    horizontalLayout[3]->addWidget(uppercaseSwitch);
-
-    horizontalLayout[4]->addWidget(new QLabel(QObject::tr("Add")), 0, Qt::AlignCenter);
-    horizontalLayout[4]->addWidget(new QLabel(QObject::tr("Remove")), 0, Qt::AlignCenter);
-
-    horizontalLayout[5]->addWidget(addCharsLineEdit);
-    horizontalLayout[5]->addWidget(removeCharLineEdit);
-
-    QGridLayout *const mainGridLayout{ new QGridLayout };
-    mainGridLayout->addWidget(getTitleBar());
-    mainGridLayout->addLayout(horizontalLayout[0], 1, 0);
-    mainGridLayout->addLayout(horizontalLayout[1], 2, 0);
-    mainGridLayout->addLayout(horizontalLayout[2], 3, 0, Qt::AlignCenter);
-    mainGridLayout->addLayout(horizontalLayout[3], 4, 0, Qt::AlignCenter);
-    mainGridLayout->addLayout(horizontalLayout[4], 5, 0);
-    mainGridLayout->addLayout(horizontalLayout[5], 6, 0);
+    optionPages->addWidget(characterPage);
+    optionPages->addWidget(wordPage);
 
     QWidget *const mainWidget{ new QWidget };
-    mainWidget->setLayout(mainGridLayout);
+    QVBoxLayout *const mainLayout{ new QVBoxLayout{ mainWidget } };
+    mainLayout->addWidget(getTitleWidget());
+    mainLayout->addLayout(passwordRow);
+    mainLayout->addWidget(strengthBar);
+    mainLayout->addWidget(strengthLabel);
+    mainLayout->addLayout(lengthRow);
+    mainLayout->addWidget(passphraseSwitch, 0, Qt::AlignCenter);
+    mainLayout->addWidget(optionPages);
     setCentralWidget(mainWidget);
+
+    // Not one of the text fields: they would take the shortcuts for cut and copy.
+    newPasswordButton->setFocusPolicy(Qt::StrongFocus);
+    newPasswordButton->setFocus();
 }
 
-void PasswordGenerator::updateAllIcons(bool allIcons)
+void PasswordGenerator::retranslateUi()
 {
-    const qsizetype currentIndexTheme{ getCurrentIndexTheme() };
-    if (currentIndexTheme) {
-        newPasswordButton->setIcon(REFRESH_ICON_LIGHT);
-        showPasswordButton->setIcon(showPasswordButton->isChecked()? VISIBILITYOFF_ICON_LIGHT: VISIBILITYON_ICON_LIGHT);
-        copyToClipBoardButton->setIcon(COPY_ICON_LIGHT);
-    } else {
-        newPasswordButton->setIcon(REFRESH_ICON_DARK);
-        showPasswordButton->setIcon(showPasswordButton->isChecked()? VISIBILITYOFF_ICON_DARK: VISIBILITYON_ICON_DARK);
-        copyToClipBoardButton->setIcon(COPY_ICON_DARK);
-    }
+    Window::retranslateUi();
+    updateTexts();
+    updateStrength();
+    updateHeight();
+}
 
-    if(allIcons) {
-        if (currentIndexTheme) {
-            numericSwitch->setThemeDark();
-            symbolsSwitch->setThemeDark();
-            lowercaseSwitch->setThemeDark();
-            uppercaseSwitch->setThemeDark();
-        } else {
-            numericSwitch->setThemeLight();
-            symbolsSwitch->setThemeLight();
-            lowercaseSwitch->setThemeLight();
-            uppercaseSwitch->setThemeLight();
-        }
+void PasswordGenerator::updateTexts()
+{
+    passwordLineEdit->setPlaceholderText(tr("Your password will be generated here"));
+    newPasswordButton->setToolTip(tr("Generate a new password"));
+    copyToClipBoardButton->setToolTip(tr("Copy the password to the clipboard"));
+    updateEchoMode();
 
-        Window::updateIcons();
+    numericSwitch->setText(tr("Numeric characters"));
+    numericSwitch->setToolTip(tr("Contain the numbers: 0-9"));
+    symbolsSwitch->setText(tr("Symbols characters"));
+    symbolsSwitch->setToolTip(tr("Contain special symbols:\n!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"));
+    lowercaseSwitch->setText(tr("Lowercase letters"));
+    lowercaseSwitch->setToolTip(tr("Contain lowercase letters: a-z"));
+    uppercaseSwitch->setText(tr("Uppercase letters"));
+    uppercaseSwitch->setToolTip(tr("Contain uppercase letters: A-Z"));
+    ambiguousSwitch->setText(tr("Avoid look-alikes"));
+    ambiguousSwitch->setToolTip(tr("Leave out characters that are easily confused:\n%1")
+                                    .arg("0Oo  1Il|  2Z  5S  8B  ' ` \""));
+    passphraseSwitch->setText(tr("Words instead of characters"));
+    passphraseSwitch->setToolTip(tr("Make a passphrase out of random English words"));
+
+    addLabel->setText(tr("Add"));
+    removeLabel->setText(tr("Remove"));
+    addCharsLineEdit->setPlaceholderText(tr("Characters to add"));
+    removeCharLineEdit->setPlaceholderText(tr("Characters to remove"));
+
+    separatorLabel->setText(tr("Between the words"));
+    separatorLineEdit->setPlaceholderText(tr("Nothing"));
+    wordListLabel->setText(tr("Picked from the %1 words of the built-in list")
+                               .arg(QLocale{ }.toString(static_cast<int>(genx::WordList::builtIn().size()))));
+
+    passwordLengthSpinBox->setToolTip(isPassphrase()? tr("Number of words"): tr("Number of characters"));
+    passwordLengthSlider->setToolTip(passwordLengthSpinBox->toolTip());
+}
+
+void PasswordGenerator::updateAllIcons()
+{
+    const bool dark{ isThemeDark() };
+    newPasswordButton->setIcon(themedIcon("refresh", dark));
+    showPasswordButton->setIcon(showPasswordButton->isChecked()? themedIcon("eye_closed", dark)
+                                                               : themedIcon("eye", dark));
+    copyToClipBoardButton->setIcon(justCopied? themedIcon("done", dark): themedIcon("copy", dark));
+
+    for (SwitchButton *const button: { numericSwitch, symbolsSwitch, lowercaseSwitch, uppercaseSwitch,
+                                       ambiguousSwitch, passphraseSwitch }) {
+        if (dark)
+            button->setThemeDark();
+        else
+            button->setThemeLight();
     }
 }
 
 void PasswordGenerator::connectSignals()
 {
     connect(this, &Window::themeChanged, this, &PasswordGenerator::updateAllIcons);
-    connect(this, &Window::newPasswordSignal, this, &PasswordGenerator::generatePassword);
-    connect(this, &Window::cutPasswordSignal, this, &PasswordGenerator::copyPasswordToClipboard);
-
-    connect(newPasswordButton, &QToolButton::clicked, this, &PasswordGenerator::generatePassword);
-    connect(showPasswordButton, &QToolButton::clicked, this, &PasswordGenerator::onShowPasswordButtonClicked);
-    connect(copyToClipBoardButton, &QToolButton::clicked, this, &PasswordGenerator::copyPasswordToClipboard);
-
-    connect(passwordLengthSlider, &QSlider::valueChanged,
-            this, [this] (int value) { passwordLengthSpinBox->setValue(value); });
-    connect(passwordLengthSpinBox, &QSpinBox::valueChanged,
-            this, [this] (int value) { passwordLengthSlider->setValue(value); });
-
-    connect(this, &Window::newAndCopyPasswordSignal,
-            this, [this] { generatePassword(); copyPasswordToClipboard(false); });
-
-    connect(this, &Window::saveSettingsSignal, this, [this] {
-        userSettings->setValue("Settings/HidePassword", showPasswordButton->isChecked());
-        userSettings->setValue("Settings/Length", passwordLengthSpinBox->value());
-        userSettings->setValue("Settings/Numeric", numericSwitch->isChecked());
-        userSettings->setValue("Settings/Symbols", symbolsSwitch->isChecked());
-        userSettings->setValue("Settings/Lowercase", lowercaseSwitch->isChecked());
-        userSettings->setValue("Settings/Uppercase", uppercaseSwitch->isChecked());
-        userSettings->setValue("Settings/Add", addCharsLineEdit->text());
-        userSettings->setValue("Settings/Remove", removeCharLineEdit->text());
+    connect(this, &Window::newPasswordRequested, this, [this] { generatePassword(); });
+    connect(this, &Window::copyPasswordRequested, this, [this] { copyPasswordToClipboard(); });
+    connect(this, &Window::cutPasswordRequested, this, &PasswordGenerator::cutPasswordToClipboard);
+    connect(this, &Window::newAndCopyPasswordRequested, this, [this] {
+        // On failure the old password must not be handed out as a new one.
+        if (generatePassword() && copyPasswordToClipboard())
+            notify(tr("A new password is on the clipboard."));
+        else
+            notify(strengthLabel->text());
     });
-}
+    connect(this, &Window::aboutToSaveSettings, this, &PasswordGenerator::storeSettings);
+    connect(this, &Window::aboutToQuit, &clipboardGuard, &ClipboardGuard::clearIfOurs);
 
-void PasswordGenerator::generatePassword()
-{
-    const std::array<bool, 4> selectedCharacters
-        {
-            numericSwitch->isChecked(),
-            symbolsSwitch->isChecked(),
-            lowercaseSwitch->isChecked(),
-            uppercaseSwitch->isChecked()
-        };
+    connect(newPasswordButton, &QToolButton::clicked, this, [this] { generatePassword(); });
+    connect(showPasswordButton, &QToolButton::clicked, this, &PasswordGenerator::updateEchoMode);
+    connect(copyToClipBoardButton, &QToolButton::clicked, this, [this] { copyPasswordToClipboard(); });
+    // On X11, text selected with the mouse goes to a second clipboard, the primary selection, at once. The clipboard
+    // guard does not know that one, so the password would stay there.
+    connect(passwordLineEdit, &QLineEdit::selectionChanged, passwordLineEdit, &QLineEdit::deselect);
+    connect(&messageTimer, &QTimer::timeout, this, [this] {
+        justCopied = false;
+        updateAllIcons();
+        updateStrength();
+    });
+    connect(&clipboardGuard, &ClipboardGuard::cleared, this, [this] {
+        showMessage(tr("The password has been removed from the clipboard."), false);
+        messageTimer.start(3000);
+    });
 
-    bool hasAnyCharactersSelected
-        {
-            std::any_of(selectedCharacters.begin(), selectedCharacters.end(),
-                        [] (bool valueSwitch) { return valueSwitch; })
-        }, hasAdditionalCharactersToInclude{ !addCharsLineEdit->text().isEmpty() };
-
-    if (hasAnyCharactersSelected || hasAdditionalCharactersToInclude) {
-        const static std::array<QString, 4> possibleCharacters
-            {
-                "0123456789",
-                "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~",
-                "abcdefghijklmnopqrstuvwxyz",
-                "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-            };
-
-        QString charactersToUse;
-        for(const QString &characters: possibleCharacters)
-            charactersToUse.append(characters);
-
-        for(size_t index{0}; index < selectedCharacters.size(); ++index)
-            if (!selectedCharacters[index])
-                charactersToUse.remove(possibleCharacters[index]);
-
-        for(QChar &c: addCharsLineEdit->text())
-            if (!charactersToUse.contains(c))
-                charactersToUse.append(c);
-
-        for(QChar &c: removeCharLineEdit->text())
-            if (charactersToUse.contains(c))
-                charactersToUse.remove(c);
-
-        QString password{ passwordLengthSpinBox->value(), ' ' };
-
-        bool hasCharactersToUse{ !charactersToUse.isEmpty() };
-        if (hasCharactersToUse) {
-            for(QChar &letter: password)
-                letter = charactersToUse[QRandomGenerator::
-                                         global()->bounded(0, charactersToUse.size())];
-            passwordLineEdit->setText(password);
-            return;
-        }
-    }
-    QMessageBox::information(this, QObject::tr("Information"),
-                             QObject::tr("No characters have been "
-                                         "selected for the password. "
-                                         "\nPlease select at least one character."));
-}
-
-void PasswordGenerator::onShowPasswordButtonClicked()
-{
-    if (showPasswordButton->isChecked()) {
-        showPasswordButton->setIcon(getCurrentIndexTheme()? VISIBILITYOFF_ICON_LIGHT: VISIBILITYOFF_ICON_DARK);
-        passwordLineEdit->setEchoMode(QLineEdit::Password);
-        showPasswordButton->setToolTip(QObject::tr("Hide Password"));
-    } else {
-        showPasswordButton->setIcon(getCurrentIndexTheme()? VISIBILITYON_ICON_LIGHT: VISIBILITYON_ICON_DARK);
-        passwordLineEdit->setEchoMode(QLineEdit::Normal);
-        showPasswordButton->setToolTip(QObject::tr("Show Password"));
-    }
-}
-
-void PasswordGenerator::copyPasswordToClipboard(bool isCutAction)
-{
-    QString password{ passwordLineEdit->text() };
-    if (!password.isEmpty()) {
-        if (isCutAction)
-            passwordLineEdit->clear();
-        QApplication::clipboard()->setText(password);
-        if (getCurrentIndexTheme()) {
-            copyToClipBoardButton->setIcon(DONE_ICON_LIGHT);
-            QTimer::singleShot(1000, this,  [this] {
-                copyToClipBoardButton->setIcon(COPY_ICON_LIGHT);
+    const auto settingChanged{ [this] {
+        shownBits = -1.0;
+        updateStrength();
+    } };
+    connect(passwordLengthSlider, &QSlider::valueChanged, passwordLengthSpinBox, &QSpinBox::setValue);
+    connect(passwordLengthSpinBox, QOverload<int>::of(&QSpinBox::valueChanged), this,
+            [this, settingChanged] (int value) {
+                passwordLengthSlider->setValue(value);
+                (isPassphrase()? settings.words: settings.length) = value;
+                settingChanged();
             });
+    connect(passphraseSwitch, &SwitchButton::stateChanged, this, [this] {
+        shownBits = -1.0;
+        updateMode();
+    });
+    for (const SwitchButton *const button: { numericSwitch, symbolsSwitch, lowercaseSwitch, uppercaseSwitch,
+                                             ambiguousSwitch })
+        connect(button, &SwitchButton::stateChanged, this, settingChanged);
+    for (const QLineEdit *const edit: { addCharsLineEdit, removeCharLineEdit, separatorLineEdit })
+        connect(edit, &QLineEdit::textChanged, this, settingChanged);
+}
+
+bool PasswordGenerator::isPassphrase() const
+{
+    return passphraseSwitch->isChecked();
+}
+
+void PasswordGenerator::updateMode()
+{
+    {
+        // The same controls hold the number of characters or of words, each with its own range.
+        const QSignalBlocker blockSlider{ passwordLengthSlider }, blockSpinBox{ passwordLengthSpinBox };
+        const int least{ isPassphrase()? 1: static_cast<int>(genx::MIN_LENGTH) };
+        const int most{ isPassphrase()? static_cast<int>(Settings::MAX_GUI_WORDS): static_cast<int>(genx::MAX_LENGTH) };
+        const int value{ isPassphrase()? settings.words: settings.length };
+        passwordLengthSlider->setRange(least, most);
+        passwordLengthSlider->setValue(value);
+        passwordLengthSpinBox->setRange(least, most);
+        passwordLengthSpinBox->setValue(value);
+    }
+    optionPages->setCurrentIndex(isPassphrase()? 1: 0);
+    updateTexts();
+    updateStrength();
+}
+
+void PasswordGenerator::updateHeight()
+{
+    // The window only grows sideways. Leaves room for two lines, so that a longer message does not move everything.
+    strengthLabel->setMinimumHeight(2 * strengthLabel->fontMetrics().lineSpacing());
+    setFixedHeight(sizeHint().height());
+}
+
+genx::PasswordPolicy PasswordGenerator::policy() const
+{
+    genx::PasswordPolicy policy;
+    policy.length = static_cast<std::size_t>(passwordLengthSpinBox->value());
+    policy[genx::CharClass::Digits] = numericSwitch->isChecked();
+    policy[genx::CharClass::Symbols] = symbolsSwitch->isChecked();
+    policy[genx::CharClass::Lowercase] = lowercaseSwitch->isChecked();
+    policy[genx::CharClass::Uppercase] = uppercaseSwitch->isChecked();
+    policy.avoidAmbiguous = ambiguousSwitch->isChecked();
+    policy.add = toCharacters(addCharsLineEdit->text());
+    policy.remove = toCharacters(removeCharLineEdit->text());
+    return policy;
+}
+
+QString PasswordGenerator::explain(const genx::PolicyError &error)
+{
+    using Reason = genx::PolicyError::Reason;
+    switch (error.reason) {
+    case Reason::NoCharacters:
+        return tr("No characters have been selected for the password. \nPlease select at least one character.");
+    case Reason::ClassEmptied:
+        switch (error.characterClass) {
+        case genx::CharClass::Digits:
+            return tr("All numbers are removed. Turn off \"%1\".").arg(tr("Numeric characters"));
+        case genx::CharClass::Symbols:
+            return tr("All symbols are removed. Turn off \"%1\".").arg(tr("Symbols characters"));
+        case genx::CharClass::Lowercase:
+            return tr("All lowercase letters are removed. Turn off \"%1\".").arg(tr("Lowercase letters"));
+        case genx::CharClass::Uppercase:
+            return tr("All uppercase letters are removed. Turn off \"%1\".").arg(tr("Uppercase letters"));
+        }
+        break;
+    case Reason::TooShortForClasses:
+        return tr("Too short to contain each of the %1 selected kinds of characters.").arg(error.amount);
+    case Reason::UnusableCharacter:
+        return tr("The character %1 is invisible or merges with its neighbour and cannot be added.")
+            .arg(QString::asprintf("U+%04X", static_cast<unsigned>(error.character)));
+    case Reason::BadSeparator:
+        return tr("The text between the words contains a character that cannot be used.");
+    case Reason::LengthOutOfRange:
+    case Reason::NoWords:
+    case Reason::WordCountOutOfRange:
+        // The controls do not allow these.
+        break;
+    }
+    return QString::fromUtf8(error.what());
+}
+
+void PasswordGenerator::updateStrength()
+{
+    if (shownBits >= 0.0) {
+        showStrength(shownBits, true);
+        return;
+    }
+    try {
+        if (isPassphrase()) {
+            const genx::PassphraseSampler sampler{ genx::WordList::builtIn(),
+                                                   { static_cast<std::size_t>(passwordLengthSpinBox->value()),
+                                                     separatorLineEdit->text().toStdString() } };
+            showStrength(sampler.entropyBits(), false);
         } else {
-            copyToClipBoardButton->setIcon(DONE_ICON_DARK);
-            QTimer::singleShot(1000, this,  [this] {
-                copyToClipBoardButton->setIcon(COPY_ICON_DARK);
-            });
+            showStrength(genx::PasswordSampler{ policy() }.entropyBits(), false);
         }
+    } catch (const genx::PolicyError &error) {
+        showMessage(explain(error), true);
+        strengthBar->setValue(0);
     }
+}
+
+void PasswordGenerator::showStrength(double bits, bool ofShownPassword)
+{
+    const genx::Strength strength{ genx::strengthOf(bits) };
+    const QString name{ strength == genx::Strength::Weak? tr("weak")
+                        : strength == genx::Strength::Fair? tr("fair")
+                        : strength == genx::Strength::Strong? tr("strong")
+                        : tr("very strong") };
+    // Rounded down, never promise more than there is.
+    const QString number{ QLocale{ }.toString(std::floor(bits * 10.0 + 1e-6) / 10.0, 'f', 1) };
+    showMessage((ofShownPassword? tr("This password: %1 bits, %2"): tr("Next password: %1 bits, %2"))
+                    .arg(number, name), false);
+
+    strengthBar->setValue(static_cast<int>(std::min(bits, static_cast<double>(FULL_BAR_BITS))));
+    // Read by the style sheets.
+    strengthBar->setProperty("strength", static_cast<int>(strength));
+    strengthBar->style()->unpolish(strengthBar);
+    strengthBar->style()->polish(strengthBar);
+}
+
+void PasswordGenerator::showMessage(const QString &text, bool isError)
+{
+    strengthLabel->setText(text);
+    if (strengthLabel->property("error").toBool() != isError) {
+        strengthLabel->setProperty("error", isError);
+        strengthLabel->style()->unpolish(strengthLabel);
+        strengthLabel->style()->polish(strengthLabel);
+    }
+}
+
+bool PasswordGenerator::generatePassword()
+{
+    try {
+        genx::SystemRandom system;
+        genx::UniformSampler random{ system };
+        genx::SecretString password;
+        double bits{ 0.0 };
+        if (isPassphrase()) {
+            const genx::PassphraseSampler sampler{ genx::WordList::builtIn(),
+                                                   { static_cast<std::size_t>(passwordLengthSpinBox->value()),
+                                                     separatorLineEdit->text().toStdString() } };
+            password = sampler.generate(random);
+            bits = sampler.entropyBits();
+        } else {
+            const genx::PasswordSampler sampler{ policy() };
+            password = sampler.generate(random);
+            bits = sampler.entropyBits();
+        }
+        passwordLineEdit->setText(QString::fromUtf8(password.view().data(), static_cast<int>(password.size())));
+        passwordLineEdit->setCursorPosition(0);
+        // A text field that keeps the focus would use Ctrl+C and Ctrl+X for its own text instead of the new password.
+        newPasswordButton->setFocus();
+        shownBits = bits;
+        messageTimer.stop();
+        justCopied = false;
+        updateAllIcons();
+        updateStrength();
+        return true;
+    } catch (const genx::PolicyError &error) {
+        showMessage(explain(error), true);
+    } catch (const genx::RandomError &error) {
+        // Without good randomness there is no password at all, not a worse one.
+        passwordLineEdit->clear();
+        shownBits = -1.0;
+        // Otherwise the end of a passing message would replace this one.
+        messageTimer.stop();
+        justCopied = false;
+        updateAllIcons();
+        showMessage(tr("No password could be generated: %1").arg(QString::fromUtf8(error.what())), true);
+    }
+    return false;
+}
+
+void PasswordGenerator::updateEchoMode()
+{
+    const bool hidden{ showPasswordButton->isChecked() };
+    passwordLineEdit->setEchoMode(hidden? QLineEdit::Password: QLineEdit::Normal);
+    // Says what a click does.
+    showPasswordButton->setToolTip(hidden? tr("Show Password"): tr("Hide Password"));
+    updateAllIcons();
+}
+
+bool PasswordGenerator::copyPasswordToClipboard()
+{
+    const QString password{ passwordLineEdit->text() };
+    if (password.isEmpty())
+        return false;
+    clipboardGuard.copy(password, settings.clipboardSeconds * 1000);
+    showMessage(settings.clipboardSeconds > 0
+                    ? tr("Copied. The clipboard will be cleared in %1 seconds.").arg(settings.clipboardSeconds)
+                    : tr("Copied."), false);
+    justCopied = true;
+    messageTimer.start(2000);
+    updateAllIcons();
+    return true;
+}
+
+void PasswordGenerator::cutPasswordToClipboard()
+{
+    if (copyPasswordToClipboard()) {
+        passwordLineEdit->clear();
+        shownBits = -1.0;
+    }
+}
+
+void PasswordGenerator::storeSettings()
+{
+    // The length and the number of words are kept up to date in settings.
+    settings.hidePassword = showPasswordButton->isChecked();
+    settings.numeric = numericSwitch->isChecked();
+    settings.symbols = symbolsSwitch->isChecked();
+    settings.lowercase = lowercaseSwitch->isChecked();
+    settings.uppercase = uppercaseSwitch->isChecked();
+    settings.avoidAmbiguous = ambiguousSwitch->isChecked();
+    settings.add = addCharsLineEdit->text();
+    settings.remove = removeCharLineEdit->text();
+    settings.passphrase = passphraseSwitch->isChecked();
+    settings.separator = separatorLineEdit->text();
 }

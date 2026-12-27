@@ -34,6 +34,24 @@
       "license": "MIT"
     },
     {
+      "dir": "GenXPassword",
+      "title": "GenXPassword",
+      "category": "security",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Password and passphrase generator with exact strength figures: a translated Qt program and the command genxpass.",
+      "tech": "C++17, Qt 6",
+      "apt_optional": [
+        "qt6-base-dev",
+        "libqt6svg6"
+      ],
+      "programs": [
+        "genxpass",
+        "GenXPassword"
+      ],
+      "license": "MIT"
+    },
+    {
       "dir": "Chess_Engine",
       "title": "Chess Engine",
       "category": "engines",

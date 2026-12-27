@@ -15,10 +15,7 @@
 
 QT_BEGIN_NAMESPACE
 class QPropertyAnimation;
-extern Q_DECL_IMPORT void qt_blurImage(QPainter *p, QImage &blurImage, qreal radius, bool quality, bool alphaOnly, int transposed = 0);
 QT_END_NAMESPACE
-
-QPixmap drawShadowEllipse(const qreal &radius, const qreal &elevation, const QColor &color);
 
 class SwitchButton final: public QAbstractButton
 {
@@ -43,21 +40,21 @@ signals:
     void thumbPositionChanged();
 
 protected:
-    QRect indicatorRect();
-    QRect textRect();
+    QRect indicatorRect() const;
+    QRect textRect() const;
 
     virtual void paintEvent(QPaintEvent *const) override;
     virtual void nextCheckState() override;
     virtual void checkStateSet() override;
 
-    void toggle(const Qt::CheckState &state);
-
 private:
+    // 0 for off, thumbTravel() for on, in between while the animation runs.
     void setThumbPosition(const int &thumbPosition);
-    int thumbPosition();
+    int thumbPosition() const;
+    int thumbTravel() const;
 
     const qreal CORNER_RADIUS, THUMB_RADIUS, SHADOW_ELEVATION;
-    int height;
+    int indicatorHeight;
     QMargins indicatorMargin;
 
     QColor trackOnColor, trackOffColor,
@@ -67,7 +64,7 @@ private:
 
     QPropertyAnimation *const thumbPosAnimation;
     int _thumbPosition;
-    QPixmap shadowPixmap;
+    bool lastState;
 };
 
 #endif
