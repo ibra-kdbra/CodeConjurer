@@ -1,0 +1,7 @@
+#pragma once
+
+namespace hailstone {
+
+inline constexpr const char* version = "@PROJECT_VERSION@";
+
+}  // namespace hailstone

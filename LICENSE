@@ -24,7 +24,7 @@ SOFTWARE.
 Scope. "The Software" above means:
 
   - the files in the main directory and in .github/, scripts/ and wiki/
-  - Chess_Engine/ and FileLockSocket/
+  - Chess_Engine/, Collatz/, FileLockSocket/ and NaiveCircuitSimulator/
   - the source code of GenXPassword/
 
 This repository also contains projects by other authors. Every other directory
