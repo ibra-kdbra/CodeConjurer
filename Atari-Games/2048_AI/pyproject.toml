@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61", "pybind11>=2.11"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai2048-players"
+version = "2.0.0"
+description = "Computer players for the game 2048"
+requires-python = ">=3.8"
+
+[project.optional-dependencies]
+browser = ["selenium>=4"]
+
+[project.scripts]
+ai2048-browser = "ai2048_browser:main"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+py-modules = ["ai2048_browser"]

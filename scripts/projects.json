@@ -189,6 +189,24 @@
       ]
     },
     {
+      "dir": "Atari-Games",
+      "title": "Atari games",
+      "category": "games",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Tetris for the terminal, Snake in a window, and 2048 with computer players and a network that learns the game.",
+      "tech": "C, C++17, SFML",
+      "apt_optional": [
+        "libsfml-dev"
+      ],
+      "license": "MIT",
+      "programs": [
+        "tetris",
+        "snake",
+        "ai2048"
+      ]
+    },
+    {
       "dir": "Hangman",
       "title": "Hangman",
       "category": "games",

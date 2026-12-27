@@ -1,0 +1,52 @@
+# Runs the program without a window and the installed program from another directory.
+# cmake -DPROGRAM=... -DBUILD=... -DPART=... -DWORK=... -P program_test.cmake
+file(REMOVE_RECURSE "${WORK}")
+file(MAKE_DIRECTORY "${WORK}/elsewhere")
+unset(ENV{DISPLAY})
+set(ENV{XDG_DATA_HOME} "${WORK}/data")
+
+# check(STATUS PATTERN PROGRAM ARGUMENTS...): the pattern is looked for in both outputs together.
+function(check status pattern program)
+  execute_process(COMMAND "${program}" ${ARGN} WORKING_DIRECTORY "${WORK}/elsewhere"
+    RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE errors)
+  if(NOT result STREQUAL status)
+    message(SEND_ERROR "${program} ${ARGN}: status ${result}, should be ${status}\n${output}${errors}")
+  endif()
+  if(NOT "${output}${errors}" MATCHES "${pattern}")
+    message(SEND_ERROR "${program} ${ARGN}: \"${pattern}\" is missing in\n${output}${errors}")
+  endif()
+  set(last "${output}" PARENT_SCOPE)
+endfunction()
+
+check(0 "Usage: snake" "${PROGRAM}" --help)
+check(0 "^snake [0-9.]+\n$" "${PROGRAM}" --version)
+check(2 "5x5 to 200x200" "${PROGRAM}" --size 4x4)
+check(2 "unknown argument" "${PROGRAM}" --wrong)
+check(1 "no display|without SFML" "${PROGRAM}")
+check(0 "game ended at the wall\nseed 7\n$" "${PROGRAM}" --size 9x7 --seed 7 --simulate "......")
+
+set(steps "..u...l....d..r....u..l.d...")
+check(0 "game running" "${PROGRAM}" --wrap --size 8x6 --seed 11 --simulate "${steps}")
+set(first "${last}")
+check(0 "game running" "${PROGRAM}" --wrap --size 8x6 --seed 11 --simulate "${steps}")
+if(NOT first STREQUAL last)
+  message(SEND_ERROR "the same seed and steps gave different results")
+endif()
+check(0 "seed" "${PROGRAM}" --simulate=)
+set(first "${last}")
+check(0 "seed" "${PROGRAM}" --simulate=)
+if(first STREQUAL last)
+  message(SEND_ERROR "without --seed two games are the same")
+endif()
+
+execute_process(COMMAND "${CMAKE_COMMAND}" --install "${PART}" --prefix "${WORK}/installed"
+  RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE output)
+if(NOT result EQUAL 0)
+  message(SEND_ERROR "the installation failed:\n${output}")
+endif()
+file(GLOB_RECURSE installed "${WORK}/installed/snake" "${WORK}/installed/*/snake" "${WORK}/installed/*/snake.exe")
+list(LENGTH installed count)
+if(NOT count EQUAL 1)
+  message(FATAL_ERROR "the program was not installed: ${installed}")
+endif()
+check(0 "points 0" "${installed}" --size 9x7 --seed 7 --simulate ".")

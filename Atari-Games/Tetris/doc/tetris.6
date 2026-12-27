@@ -1,0 +1,75 @@
+'\" t
+.TH TETRIS 6 "2026-12-27" "tetris 2.0.0" "Games"
+.SH NAME
+tetris \- falling blocks for the text terminal
+.SH SYNOPSIS
+.B tetris
+.RI [ options ]
+.SH DESCRIPTION
+Pieces of four cells fall into a board of ten columns and twenty rows.
+A completed row vanishes.
+The game is over when there is no room for the next piece.
+.PP
+The terminal needs 36 columns and 21 rows; with 80 columns and 24 rows
+there is a larger layout.
+.SH KEYS
+.TS
+l l.
+j a left	move left
+l d right	move right
+k z	turn left
+x up	turn right
+s down	one row down
+space	drop; a second time settles the piece
+c	hold
+p	pause
+? h	help
+q	end
+.TE
+.SH OPTIONS
+.TP
+.BI \-\-level " N"
+first level, 1 to 20
+.TP
+.BI \-\-seed " N"
+the same number gives the same order of pieces
+.TP
+.BI \-\-keys " STRING"
+six other keys for left, turn, right, drop, pause and end
+.TP
+.B \-\-ascii
+letters instead of colours; also chosen if
+.B NO_COLOR
+is set and not empty, or if
+.B TERM
+is empty or "dumb"
+.TP
+.BI \-\-name " NAME"
+name in the list of results
+.TP
+.BI \-\-scores " FILE"
+use this list of results
+.TP
+.B \-\-no\-scores
+neither read nor write a list
+.TP
+.B \-\-show\-scores
+print the list and end
+.TP
+.BI \-\-import\-scores " FILE"
+add the results of another list
+.TP
+.BI \-\-simulate " KEYS"
+play these keys without a terminal and print the board; a "." lets time
+pass until something happens
+.TP
+.BR \-\-help ", " \-\-version
+print a text and end
+.SH FILES
+.TP
+.I $XDG_DATA_HOME/tetris/scores
+the list of results; without this variable
+.I ~/.local/share/tetris/scores
+.SH EXIT STATUS
+0 normal end, 1 a result could not be stored or read, 2 wrong use or no
+terminal

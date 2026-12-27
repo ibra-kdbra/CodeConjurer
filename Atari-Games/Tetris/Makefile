@@ -1,43 +1,47 @@
-# Micro Tetris Makefile
-# Remember to update the VERSION before a new release.
-# -- " --  to set the DESTDIR env. variable when installing.
-#
-# Set CC and CFGLAGS in your local environment for a suitable
-# compiler (tcc?) and CFLAGS (-Os -W -Wall -Werror).
+# Needs nothing but a C compiler, make and a POSIX shell. CMakeLists.txt does the same for users of CMake.
+CC       ?= cc
+CFLAGS   ?= -O2
+INSTALL  ?= install
+PREFIX   ?= /usr/local
+BINDIR   ?= $(PREFIX)/bin
+MANDIR   ?= $(PREFIX)/share/man
+OUT      ?= out
 
-VERSION        = 1.4.0
-CFG_OPTS      ?= -DENABLE_SCORE -DENABLE_PREVIEW -DENABLE_HIGH_SCORE
-CC            ?= @gcc
-CPPFLAGS      += $(CFG_OPTS)
+FLAGS    := -std=c11 -Wall -Wextra -D_XOPEN_SOURCE=700 -D_DEFAULT_SOURCE -Isrc
+PARTS    := keys options picture play results rules screen terminal
+HEADERS  := $(wildcard src/*.h tests/*.h) Makefile
+OBJECTS  := $(PARTS:%=$(OUT)/%.o)
+TESTS    := rules_test keys_test picture_test results_test program_test terminal_test
 
-all: tetris
+.PHONY: all check install uninstall clean
 
-tetris.o: Makefile tetris.c
+all: $(OUT)/tetris
 
-clean:
-	-@$(RM) tetris tetris.o
+$(OUT)/tetris: $(OUT)/main.o $(OBJECTS)
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
-distclean: clean
-	-@$(RM) *.o *~
+$(OUT)/%.o: src/%.c $(HEADERS) | $(OUT)
+	$(CC) $(FLAGS) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
-install: all
-	@install -D -m 0755 tetris $(DESTDIR)/bin/tetris
-	@touch /tmp/tetris.scores
-	@install -D -m 0664 /tmp/tetris.scores $(DESTDIR)/var/games/tetris.scores
+$(OUT)/%_test: tests/%_test.c tests/check.c tests/session.c $(OBJECTS) $(HEADERS) | $(OUT)
+	$(CC) $(FLAGS) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -Itests -o $@ \
+		$< tests/check.c tests/session.c $(OBJECTS) $(LDLIBS)
+
+$(OUT):
+	mkdir -p $@
+
+check: $(OUT)/tetris $(TESTS:%=$(OUT)/%)
+	set -e; for test in $(TESTS); do $(OUT)/$$test $(OUT)/tetris; done
+	sh tests/install_test.sh "$(MAKE)" .
+
+# Installing touches these two files only, never a list of results.
+install: $(OUT)/tetris
+	$(INSTALL) -d "$(DESTDIR)$(BINDIR)" "$(DESTDIR)$(MANDIR)/man6"
+	$(INSTALL) -m 755 $(OUT)/tetris "$(DESTDIR)$(BINDIR)/tetris"
+	$(INSTALL) -m 644 doc/tetris.6 "$(DESTDIR)$(MANDIR)/man6/tetris.6"
 
 uninstall:
-	-@$(RM) $(DESTDIR)/bin/tetris
+	rm -f "$(DESTDIR)$(BINDIR)/tetris" "$(DESTDIR)$(MANDIR)/man6/tetris.6"
 
-dist:
-	@git archive --format=tar --prefix=tetris-$(VERSION)/ $(VERSION) | gzip >../tetris-$(VERSION).tar.gz
-	@(cd .. && md5sum    tetris-$(VERSION).tar.gz > tetris-$(VERSION).tar.gz.md5)
-	@(cd .. && sha256sum tetris-$(VERSION).tar.gz > tetris-$(VERSION).tar.gz.sha256)
-
-release: dist
-	@echo "Resulting release files in parent dir:"
-	@echo "=================================================================================================="
-	@for file in tetris-$(VERSION).tar.gz; do					\
-                printf "%-33s Distribution tarball\n" $$file;                           \
-                printf "%-33s " $$file.md5;    cat ../$$file.md5    | cut -f1 -d' ';    \
-                printf "%-33s " $$file.sha256; cat ../$$file.sha256 | cut -f1 -d' ';    \
-	done
+clean:
+	rm -rf $(OUT)

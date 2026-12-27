@@ -1,3 +1,5 @@
-.vscode
-build
-test
+# Directories of builds inside the source tree
+build/
+out/
+__pycache__/
+*.egg-info/
