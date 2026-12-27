@@ -1,32 +1,24 @@
-# Copyright [2023] ibra-kdbra
-BINARY          := pong
-SRCS            := $(wildcard src/*.cc)
-OBJS            := $(SRCS:.cc=.o)
+# A short way to the usual steps. CMake does the work, in the directory build.
+BUILD ?= build
+PREFIX ?= /usr/local
+CMAKE ?= cmake
 
-DEBUG           := -g
+.PHONY: all check install uninstall clean
 
-SDL_INCLUDE     := `sdl2-config --cflags`
-SDL_LIB         := `sdl2-config --libs` -lSDL2_ttf -lSDL2_mixer
+all:
+	$(CMAKE) -S . -B "$(BUILD)" -DBUILD_TESTING=OFF
+	$(CMAKE) --build "$(BUILD)"
 
-CPPFLAGS        += $(SDL_INCLUDE) -I.
-CXXFLAGS        += $(DEBUG) -Wall -std=c++11
-LDFLAGS         += $(SDL_LIB)
+check:
+	$(CMAKE) -S . -B "$(BUILD)" -DBUILD_TESTING=ON
+	$(CMAKE) --build "$(BUILD)"
+	cd "$(BUILD)" && ctest --output-on-failure
 
-.PHONY: all clean
+install: all
+	DESTDIR="$(DESTDIR)" $(CMAKE) --install "$(BUILD)" --prefix "$(PREFIX)"
 
-all: $(BINARY)
-
-$(BINARY): $(OBJS)
-	$(LINK.cc) $(OBJS) -o $(BINARY) $(LDFLAGS)
-
-.depend: $(SRCS)
-	@- $(RM) .depend
-	@- $(CXX) $(CPPFLAGS) $(CXXFLAGS) -MM $^ | sed -r 's|^([^ ])|src/\1|' > .depend;
-
--include .depend
+uninstall:
+	rm -f "$(DESTDIR)$(PREFIX)/bin/pong"
 
 clean:
-	@- $(RM) $(BINARY)
-	@- $(RM) $(OBJS)
-	@- $(RM) .depend
-
+	rm -rf "$(BUILD)"

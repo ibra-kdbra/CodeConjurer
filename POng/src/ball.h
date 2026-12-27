@@ -1,47 +1,42 @@
-// Copyright [2021] ibra-kdbra
+// The flight of the ball: walls, paddles and the edges of the field.
+#pragma once
 
-#ifndef SRC_BALL_H_
-#define SRC_BALL_H_
+#include "field.h"
 
-class Paddle;
+#include <optional>
 
-class Ball {
- public:
-        Ball(int x, int y);
-        ~Ball() {}
+namespace pong {
 
-        // Ball status
-        enum Status {READY, LAUNCH, LAUNCHED};
-        Status status;
+struct Ball {
+    double x = kFieldWidth / 2; // centre
+    double y = kMiddle;
+    double vx = 0; // units per second
+    double vy = 0;
+    bool missed = false; // behind the front of a paddle, where nothing can save it any more
 
-        // Ball dimensions
-        static const int LENGTH;
-
-        // Ball position
-        int x;
-        int y;
-
-        // Ball movement
-        int dx;  // Movement in pixels over the x-axis for
-                 // the next frame (speed on the x-axis).
-        int dy;  // Movement in pixels over the y-axis for
-                 // the next frame (speed on the y-axis).
-
-        bool bounce;  // True when next frame renders ball
-                      // after collision impact (ball has bounced).
-        int speed;  // ball speed = √(dx²+dy²).
-        float angle;  // Angle after collision with paddle.
-        int hits;  // Counts the number of hits of the ball with
-                   // the right paddle, increase speed after 3 hits.
-        int predicted_y;  // Predicted ball position on y-axis after
-                          // right paddle collision (used for paddle AI).
-
-        void launch_ball(Paddle *ai_paddle);
-        void update_speed();
-        bool wall_collision();
-        bool collides_with(Paddle *paddle);
-        void bounces_off(Paddle *paddle);
-        void reset();
+    double speed() const;
 };
 
-#endif  // SRC_BALL_H_
+// The centre of a paddle at the beginning and at the end of a step. Between them it moves evenly.
+struct PaddleWay {
+    double from = kMiddle;
+    double to = kMiddle;
+};
+
+struct FlightEvents {
+    int walls = 0;
+    int hits = 0;
+    std::optional<Side> out; // the side on which the ball has left the field completely
+};
+
+// Direction and speed after a hit. `offset` is the centre of the ball minus the centre of the paddle.
+void bounceOff(Ball& ball, Side paddle, double offset);
+
+// Moves the ball for `seconds`. It goes from one contact to the next, so neither its speed nor the length of the step
+// can carry it through a wall or a paddle. The flight ends early when the ball leaves the field.
+FlightEvents fly(Ball& ball, const PaddleWay& left, const PaddleWay& right, double seconds);
+
+// The height at which a ball will cross the vertical line at `x`, with all reflections on the way.
+double heightAt(const Ball& ball, double x);
+
+} // namespace pong

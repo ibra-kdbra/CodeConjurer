@@ -1,0 +1,4 @@
+# For LeakSanitizer: D-Bus and the OpenGL drivers behind SDL keep some memory until the end of a program. The tests of
+# the window run without this list and count the allocations of SDL.
+leak:libdbus-1.so
+leak:libSDL2-2.0.so

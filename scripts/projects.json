@@ -179,6 +179,22 @@
       ]
     },
     {
+      "dir": "POng",
+      "title": "Pong",
+      "category": "games",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Table tennis for one player against the computer or for two, with mouse, keyboard or controller.",
+      "tech": "C++17, SDL2",
+      "apt": [
+        "libsdl2-dev"
+      ],
+      "license": "MIT",
+      "programs": [
+        "pong"
+      ]
+    },
+    {
       "dir": "Matrix_ScreenSaver",
       "title": "Matrix Screen Saver",
       "category": "graphics",
