@@ -130,6 +130,19 @@
       "programs": [
         "matrix"
       ]
+    },
+    {
+      "dir": "Pipes_ScreenSaver",
+      "title": "Pipes Screen Saver",
+      "category": "graphics",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "pipes, growing pipes for the terminal, with options for number, style, crossings and colour and pictures that can be repeated.",
+      "tech": "C11",
+      "license": "MIT",
+      "programs": [
+        "pipes"
+      ]
     }
   ]
 }

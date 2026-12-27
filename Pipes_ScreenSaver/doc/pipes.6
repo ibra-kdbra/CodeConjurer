@@ -1,0 +1,210 @@
+.TH PIPES 6 2026-12-27 "pipes 1.0" "Games and screen savers"
+.SH NAME
+pipes \- pipes grow over the terminal
+.SH SYNOPSIS
+.B pipes
+.RI [ options ]
+.SH DESCRIPTION
+.B pipes
+lets one or more pipes grow over the terminal in straight pieces and bends.
+A pipe that leaves the window comes in again at the opposite side with a new
+colour.
+When most of the window is covered, everything begins again.
+The program runs until a key, a signal or a limit ends it, and then puts back
+the screen, the cursor and the modes of the terminal as they were.
+.PP
+With
+.B \-\-print
+it needs no terminal and writes a single picture as text.
+.SH OPTIONS
+A long option takes its value as
+.BI \-\-name " value"
+or
+.BI \-\-name= value\fR.
+If an option is repeated, the last one counts.
+.SS Pipes
+.TP
+.BR \-p ", " \-\-pipes " \fIN\fR"
+Number of pipes that grow at the same time, 1 to 1000.
+The default is 1.
+.TP
+.BR \-T ", " \-\-turn " \fIP\fR"
+Chance of a bend in percent, for each piece, 0 to 100.
+More means more bends.
+The default is 20.
+.TP
+.BR \-x ", " \-\-cross " \fIMODE\fR"
+What happens where a pipe meets another one or itself.
+With
+.B over
+(the default) the new piece hides the old one, with
+.B join
+the lines are connected.
+.TP
+.BR \-f ", " \-\-fill " \fIP\fR"
+Begin again when this part of the window is covered, in percent, 1 to 100.
+The full picture stays for about a second.
+100 never begins again.
+The default is 70.
+.TP
+.BR \-w ", " \-\-warmup " \fIN\fR"
+Calculate this many pictures before the first one is shown, 0 to 1000000.
+This happens only at the start of the program.
+The default is 0.
+.TP
+.BR \-S ", " \-\-style " \fINAME\fR"
+The characters:
+.BR heavy ,
+.BR light ,
+.BR round ,
+.B double
+(these four need a locale with UTF\-8),
+.B ascii
+or
+.BR auto .
+The last one is the default; it is
+.B heavy
+if the locale uses UTF\-8 and
+.B ascii
+if not.
+.SS Colours
+.TP
+.BR \-c ", " \-\-color " \fICOLOUR\fR"
+The basic colour:
+.BR black ,
+.BR red ,
+.BR green ,
+.BR yellow ,
+.BR blue ,
+.BR magenta ,
+.BR cyan ,
+.BR white ,
+six hexadecimal digits, or
+.B random
+for a strong colour of any hue.
+The default is
+.BR magenta ,
+which is 991999.
+.TP
+.BR \-v ", " \-\-variance " \fIN\fR"
+A pipe gets a new colour whenever it passes an edge of the window.
+Its red, green and blue parts differ from the basic colour by at most this
+number, 0 to 255.
+It has no effect on
+.BR "\-\-color random" .
+The default is 25.
+.TP
+.BR \-b ", " \-\-bold
+Bold characters.
+.TP
+.BR \-B ", " \-\-no\-bold
+Normal characters.
+This is the default.
+.TP
+.BR \-\-colors " \fIMODE\fR"
+What the terminal can show:
+.BR 24bit ,
+.BR 256 ,
+.BR 16 ,
+.B none
+or
+.B auto
+(the default), which decides by the environment.
+.SS Time
+.TP
+.BR \-d ", " \-\-delay " \fIMS\fR"
+Milliseconds between two pictures, 1 to 10000.
+The default is 15.
+.TP
+.BR \-t ", " \-\-time " \fISECONDS\fR"
+End after this time, at most 1000000000.
+Decimals are allowed.
+.TP
+.BR \-n ", " \-\-frames " \fIN\fR"
+End after this many pictures.
+.TP
+.B \-\-any\-key
+Every key ends the program.
+.SS Pictures that can be repeated
+.TP
+.BR \-s ", " \-\-seed " \fIN\fR"
+Start of the random numbers, 0 to 18446744073709551615.
+The same seed, options and size of the window give the same pictures.
+.TP
+.BR \-\-print " \fICOLUMNS\fRx\fIROWS\fR"
+Write the last picture as text to standard output, 1x1 to 1000x1000.
+Without
+.B \-\-frames
+this is picture 500.
+Colours are included only if
+.B \-\-colors
+names one of the three palettes.
+.SS Other
+.TP
+.BR \-h ", " \-\-help
+Show a list of the options.
+.TP
+.B \-\-version
+Show the version.
+.SH KEYS
+.TP
+.BR q ", " Escape ", " Ctrl\-C
+End the program.
+.TP
+.BR space ", " p
+Pause, and go on.
+.TP
+.BR + ", " \-
+Faster and slower.
+.TP
+.B c
+Begin again with an empty window.
+.TP
+.B Ctrl\-Z
+Stop the program until
+.BR fg .
+.SH EXIT STATUS
+.TP
+.B 0
+Ended by a key or a limit.
+.TP
+.B 1
+No terminal, not enough memory, a style that the locale cannot show,
+or writing failed.
+.TP
+.B 2
+Wrong command line.
+.PP
+After SIGHUP, SIGINT, SIGQUIT and SIGTERM the terminal is put back first.
+Then the program ends by the same signal.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+If it is set and not empty, there are no colours.
+.TP
+.B TERM
+.BR dumb " and " vt100
+mean no colours, a name with
+.B 256color
+means 256 colours.
+.TP
+.B COLORTERM
+.BR truecolor " and " 24bit
+mean that every colour is possible.
+.TP
+.BR COLUMNS ", " LINES
+Size of the window if the terminal does not know it.
+.TP
+.BR LC_ALL ", " LC_CTYPE ", " LANG
+The encoding of characters, which decides about
+.BR "\-\-style auto" .
+.SH EXAMPLES
+.TP
+.B pipes \-\-pipes 5 \-\-color random \-\-style round
+Five pipes in strong colours.
+.TP
+.B pipes \-\-time 30 \-\-seed 7
+The same half minute every time.
+.TP
+.B pipes \-\-print 80x24 \-\-cross join
+One picture as text.
