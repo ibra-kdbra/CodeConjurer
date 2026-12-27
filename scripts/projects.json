@@ -117,6 +117,19 @@
       "programs": [
         "hailstone"
       ]
+    },
+    {
+      "dir": "Matrix_ScreenSaver",
+      "title": "Matrix Screen Saver",
+      "category": "graphics",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "matrix, falling characters for the terminal, with options for colour, speed and characters and pictures that can be repeated.",
+      "tech": "C11",
+      "license": "MIT",
+      "programs": [
+        "matrix"
+      ]
     }
   ]
 }

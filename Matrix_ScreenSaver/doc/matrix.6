@@ -1,0 +1,183 @@
+.TH MATRIX 6 2026-12-27 "matrix 1.0" "Games and screen savers"
+.SH NAME
+matrix \- random characters fall down the terminal
+.SH SYNOPSIS
+.B matrix
+.RI [ options ]
+.SH DESCRIPTION
+.B matrix
+fills the terminal with lines of random characters that fall down its columns.
+It runs until a key, a signal or a limit ends it, and then puts back the screen,
+the cursor and the modes of the terminal as they were.
+.PP
+With
+.B \-\-print
+it needs no terminal and writes a single picture as text.
+.SH OPTIONS
+A long option takes its value as
+.BI \-\-name " value"
+or
+.BI \-\-name= value\fR.
+If an option is repeated, the last one counts.
+.SS Rain
+.TP
+.BR \-l ", " \-\-length " \fIMIN\fR\-\fIMAX\fR or " \-\-length " \fIN\fR"
+Length of the lines, both limits included, 1 to 1000.
+Every length between them is equally likely.
+The default is 5\-25.
+.TP
+.BR \-g ", " \-\-gap " \fIN\fR"
+Least number of free rows between two lines of one column, 0 to 1000.
+The default is 10.
+.TP
+.BR \-r ", " \-\-rate " \fIP\fR"
+Chance in percent that a free column starts a line, for each picture,
+0.1 to 100.
+The default is 7.
+.TP
+.BR \-C ", " \-\-chars " \fISET\fR"
+The characters:
+.BR ascii ,
+.BR digits ,
+.BR binary ,
+.B katakana
+(needs a locale with UTF\-8), or
+.B =
+followed by characters of your own.
+These have to be visible and one column wide.
+A character that is given twice comes twice as often.
+The default is
+.BR ascii .
+.SS Colours
+.TP
+.BR \-c ", " \-\-color " \fICOLOUR\fR"
+The basic colour:
+.BR black ,
+.BR red ,
+.BR green ,
+.BR yellow ,
+.BR blue ,
+.BR magenta ,
+.BR cyan ,
+.B white
+or six hexadecimal digits.
+The default is
+.BR green ,
+which is 199919.
+.TP
+.BR \-v ", " \-\-variance " \fIN\fR"
+Each line gets a colour of its own.
+Its red, green and blue parts differ from the basic colour by at most this
+number, 0 to 255.
+The default is 25.
+.TP
+.BR \-b ", " \-\-bold
+Bold characters.
+This is the default.
+.TP
+.BR \-B ", " \-\-no\-bold
+Normal characters.
+.TP
+.BR \-\-colors " \fIMODE\fR"
+What the terminal can show:
+.BR 24bit ,
+.BR 256 ,
+.BR 16 ,
+.B none
+or
+.B auto
+(the default), which decides by the environment.
+.SS Time
+.TP
+.BR \-d ", " \-\-delay " \fIMS\fR"
+Milliseconds between two pictures, 1 to 10000.
+The default is 50.
+.TP
+.BR \-t ", " \-\-time " \fISECONDS\fR"
+End after this time, at most 1000000000.
+Decimals are allowed.
+.TP
+.BR \-n ", " \-\-frames " \fIN\fR"
+End after this many pictures.
+.TP
+.B \-\-any\-key
+Every key ends the program.
+.SS Pictures that can be repeated
+.TP
+.BR \-s ", " \-\-seed " \fIN\fR"
+Start of the random numbers, 0 to 18446744073709551615.
+The same seed, options and size of the window give the same pictures.
+.TP
+.BR \-\-print " \fICOLUMNS\fRx\fIROWS\fR"
+Write the last picture as text to standard output, 1x1 to 1000x1000.
+Without
+.B \-\-frames
+this is picture 100.
+Colours are included only if
+.B \-\-colors
+names one of the three palettes.
+.SS Other
+.TP
+.BR \-h ", " \-\-help
+Show a list of the options.
+.TP
+.B \-\-version
+Show the version.
+.SH KEYS
+.TP
+.BR q ", " Escape ", " Ctrl\-C
+End the program.
+.TP
+.BR space ", " p
+Pause, and go on.
+.TP
+.BR + ", " \-
+Faster and slower.
+.TP
+.B Ctrl\-Z
+Stop the program until
+.BR fg .
+.SH EXIT STATUS
+.TP
+.B 0
+Ended by a key or a limit.
+.TP
+.B 1
+No terminal, not enough memory, a character set that the locale does not have,
+or writing failed.
+.TP
+.B 2
+Wrong command line.
+.PP
+After SIGHUP, SIGINT, SIGQUIT and SIGTERM the terminal is put back first.
+Then the program ends by the same signal.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+If it is set and not empty, there are no colours.
+.TP
+.B TERM
+.BR dumb " and " vt100
+mean no colours, a name with
+.B 256color
+means 256 colours.
+.TP
+.B COLORTERM
+.BR truecolor " and " 24bit
+mean that every colour is possible.
+.TP
+.BR COLUMNS ", " LINES
+Size of the window if the terminal does not know it.
+.TP
+.BR LC_ALL ", " LC_CTYPE ", " LANG
+The encoding of characters.
+.SH EXAMPLES
+.TP
+.B matrix \-\-color cyan \-\-chars binary
+Blue-green zeros and ones.
+.TP
+.B matrix \-\-time 30 \-\-seed 7
+The same half minute every time.
+.TP
+.B matrix \-\-print 80x24 \-\-frames 200
+One picture as text.
