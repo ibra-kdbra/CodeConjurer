@@ -1,0 +1,11 @@
+// Made by CMake from data/words.csv.
+#include "word_list.h"
+
+namespace hangman {
+
+std::string_view builtInWordListText() {
+    static constexpr char kText[] = R"words(@HANGMAN_WORDS_CSV@)words";
+    return std::string_view(kText, sizeof(kText) - 1);
+}
+
+} // namespace hangman

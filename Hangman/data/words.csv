@@ -1,0 +1,198 @@
+# The word list of the game: also the pattern for lists of your own.
+# One word per line. A hint with a comma stands in quotation marks because there is a third column.
+Word,Hint,Category
+badger,A striped night digger with a short tail,Animals
+beaver,It fells trees with its teeth and builds dams,Animals
+camel,Its hump helps it through the desert,Animals
+cheetah,No other runner on four legs is as fast,Animals
+crocodile,A long reptile that waits under the river surface,Animals
+dolphin,A clever swimmer that breathes air and whistles,Animals
+eagle,A large bird that spots its prey from very high up,Animals
+falcon,A hunting bird that dives faster than a racing car,Animals
+giraffe,It eats leaves that nobody else can reach,Animals
+hedgehog,A small garden visitor with thousands of spines,Animals
+kangaroo,The young one travels in a pouch,Animals
+lobster,It has two claws of different size and lives on the sea floor,Animals
+octopus,"Eight arms, three hearts, no bones",Animals
+ostrich,The largest bird of all cannot fly,Animals
+penguin,A black and white bird that swims better than it walks,Animals
+rabbit,"Long ears, soft fur, and a home under the ground",Animals
+salmon,It jumps up rivers to lay its eggs where it was born,Animals
+scorpion,It carries its poison at the end of a curved tail,Animals
+spider,"It has eight legs, and many kinds weave a net",Animals
+squirrel,It hides nuts for the winter and forgets half of them,Animals
+tortoise,Slow and safe inside its own house,Animals
+walrus,A heavy animal of the cold north with two long tusks,Animals
+woodpecker,You hear it hammering before you see it,Animals
+apron,It keeps your clothes clean while you cook,Kitchen
+butter,Cream becomes this after a lot of beating,Kitchen
+carrot,An orange root that is good raw or cooked,Kitchen
+cinnamon,A brown spice made from the bark of a tree,Kitchen
+colander,"Water runs through it, the noodles stay",Kitchen
+dough,It rests and rises before it goes into the oven,Kitchen
+garlic,A small white bulb with a very strong smell,Kitchen
+ginger,"A hot, knobbly root for tea and curry",Kitchen
+grater,It turns a block of cheese into thin threads,Kitchen
+honey,Thousands of flights are needed for one jar,Kitchen
+kettle,It whistles or clicks when the water boils,Kitchen
+ladle,A deep spoon with a long handle for soup,Kitchen
+mustard,Yellow and sharp beside a sausage,Kitchen
+noodle,A long strip in the soup that is hard to catch,Kitchen
+onion,Cutting it brings tears to your eyes,Kitchen
+pancake,"Flat, round, and turned in the air by brave cooks",Kitchen
+pepper,Its black grains are ground at the table,Kitchen
+pineapple,A tropical fruit that wears a crown of leaves,Kitchen
+recipe,It lists what you need and what to do with it,Kitchen
+saucepan,A deep pot with one long handle and a lid,Kitchen
+strawberry,A red summer fruit with its seeds on the outside,Kitchen
+toaster,Two slices go in pale and jump out brown,Kitchen
+vinegar,A sour liquid for salads and for cleaning,Kitchen
+whisk,A tool of wire loops that beats eggs,Kitchen
+avalanche,Snow that suddenly rushes down a mountain,Nature
+blossom,The white or pink dress of an apple tree in spring,Nature
+canyon,A deep valley that a river has cut into the rock,Nature
+cactus,A plant that saves water and defends it with needles,Nature
+cloud,It floats above us and may bring rain,Nature
+comet,A visitor from far away with a bright tail,Nature
+desert,Hot by day and cold by night with hardly any rain,Nature
+eclipse,The moon steps in front of the sun,Nature
+forest,Many trees together and all that lives among them,Nature
+geyser,Hot water shoots out of the ground here from time to time,Nature
+glacier,A river of ice that moves a little every day,Nature
+hurricane,A huge storm that turns around a calm eye,Nature
+iceberg,Most of it is hidden below the water,Nature
+island,Water on every side,Nature
+lightning,It is seen before its thunder is heard,Nature
+meadow,Grass and flowers where cows like to be,Nature
+mushroom,Not a plant and not an animal but it wears a hat,Nature
+pebble,A small stone made smooth by water,Nature
+planet,A world that travels around a star,Nature
+rainbow,You need sun and drops of water at once to see its bands,Nature
+sunrise,The first light over the horizon,Nature
+swamp,Soft wet ground where boots get stuck,Nature
+thunder,A loud roll that follows a flash,Nature
+volcano,A mountain with fire inside,Nature
+waterfall,The place where a river jumps,Nature
+bucket,It carries water or sand and has a handle,Tools
+candle,It gives light and gets shorter,Tools
+chisel,A sharp blade for carving wood or stone,Tools
+compass,Its needle always points the same way,Tools
+hammer,It drives nails into the wall and sometimes hits a thumb,Tools
+ladder,Two long sides and many steps to reach the roof,Tools
+lantern,A lamp that can be carried through the dark,Tools
+magnet,It holds notes on the door of the fridge,Tools
+needle,Thread goes through its only eye,Tools
+padlock,It hangs on a gate and opens with a key,Tools
+pliers,They grip a wire that fingers cannot hold,Tools
+pulley,A wheel and a rope that make lifting easier,Tools
+scissors,Two blades that work only as a pair,Tools
+screwdriver,Turn it to the right to fasten something,Tools
+shovel,The right thing for deep holes or deep snow,Tools
+spanner,It fits around a nut and turns it,Tools
+telescope,It brings the moon closer,Tools
+thermometer,It knows whether you have a fever,Tools
+umbrella,It opens when the first drops fall,Tools
+wheelbarrow,Pushed by two handles through the garden with a load of earth,Tools
+anchor,It keeps the ship where it is,Travel
+backpack,A bag that leaves both hands free,Travel
+bicycle,Two wheels that need no fuel but breakfast,Travel
+bridge,It takes the road over the river,Travel
+captain,The person who gives the orders on board,Travel
+caravan,A small home that is pulled by a car,Travel
+compartment,A small room with seats inside a train,Travel
+customs,An officer there may ask to look into your suitcase,Travel
+ferry,It carries cars and people across the water,Travel
+seaport,Ships are safe here when the storm comes,Travel
+helicopter,It can stand still in the air,Travel
+highway,Many lanes and no traffic lights,Travel
+journey,It begins with the first step,Travel
+lighthouse,Its beam warns sailors of the rocks,Travel
+luggage,Everything you packed for the trip,Travel
+passport,A small book with your photo that border guards like to see,Travel
+platform,You stand here until the train arrives,Travel
+postcard,A picture and a few lines for friends at home,Travel
+rocket,The fastest way to leave the earth,Travel
+rudder,It steers a boat and is under the water,Travel
+sailor,The sea is where this person works,Travel
+scooter,One foot stands on it and the other one pushes,Travel
+submarine,A ship that goes below the waves on purpose,Travel
+suitcase,It is always too small on the way back,Travel
+ticket,Show it to the inspector,Travel
+tunnel,The short way through a mountain,Travel
+alphabet,It begins with A and has a fixed order,School
+blackboard,Chalk is used to write on it,School
+calendar,Twelve pages for a whole year,School
+chemistry,A subject with glass tubes and strange smells,School
+dictionary,It explains words from A to Z,School
+eraser,It makes a pencil mistake disappear,School
+exam,Everybody is quiet and writes until time is up,School
+geography,A subject about countries and rivers and maps,School
+grammar,The rules that hold a language together,School
+history,A subject about people who lived before us,School
+homework,The dog is said to eat it,School
+knowledge,You can share it and still keep all of it,School
+library,Many books live here and may be borrowed,School
+mathematics,A subject that is full of numbers and proofs,School
+notebook,Its empty pages wait for your ideas,School
+pencil,It has a dark core and needs to be sharp,School
+question,It ends with a hook and a dot,School
+ruler,It draws straight lines and measures them,School
+sentence,It begins with a capital letter and ends with a full stop,School
+teacher,Someone who explains it again until you understand,School
+triangle,"Three sides, three corners",School
+accordion,An instrument that breathes between two hands,Music
+cello,It is larger than a violin and stands on the floor,Music
+chorus,The part of the song that everybody can sing,Music
+clarinet,A black wooden pipe with silver keys,Music
+composer,Somebody who invents melodies and writes them down,Music
+concert,An evening in a hall that ends with applause,Music
+conductor,A person who leads many players with a small stick,Music
+drum,It is beaten and nobody minds,Music
+guitar,Six strings and a hole in the middle,Music
+harp,An angel in a picture often plays it,Music
+melody,The part of a song that you whistle,Music
+orchestra,Strings and brass and drums on one stage,Music
+piano,It has 88 black and white keys,Music
+rhythm,Your foot taps it on the floor,Music
+trumpet,A bright brass voice with three valves,Music
+violin,Four strings under the chin,Music
+archer,Someone with a bow who aims at the middle,Sport
+badminton,A light feathered cork flies over a net,Sport
+boxing,Two people with thick gloves in a ring,Sport
+champion,The one who beats everybody else,Sport
+cricket,A flat bat and three wooden stumps,Sport
+fencing,A duel with masks and very thin blades,Sport
+goalkeeper,The only player who may use both hands,Sport
+hockey,Players chase a puck or a ball with curved sticks,Sport
+marathon,A run that takes even good athletes more than two hours,Sport
+medal,"Gold, silver, or bronze on a ribbon",Sport
+paddle,It moves a canoe,Sport
+referee,This person has the whistle and the last word,Sport
+rowing,The crew looks back while the boat goes forward,Sport
+skating,Dancing or racing on ice,Sport
+stadium,Thousands of people cheer in it,Sport
+surfing,Standing on a board in front of a wave,Sport
+trophy,A large shiny cup for the winner,Sport
+volleyball,Two teams hit it over a high net with their hands,Sport
+wrestling,Two people try to hold each other down on a mat,Sport
+ankle,The joint between the foot and the leg,Body and clothes
+button,It goes through a small hole to close a shirt,Body and clothes
+elbow,The bend in the middle of your arm,Body and clothes
+eyebrow,A small arch of hair that rises when you are surprised,Body and clothes
+finger,You have five of them on each hand,Body and clothes
+forehead,The place above your eyes where a fever is felt,Body and clothes
+glove,It keeps one hand warm,Body and clothes
+helmet,A hard hat for riders and builders,Body and clothes
+jacket,Shorter than a coat and with pockets,Body and clothes
+knuckle,It bends in your hand and can crack loudly,Body and clothes
+muscle,It grows when you train it,Body and clothes
+necklace,Pearls or gold around the throat,Body and clothes
+pocket,A small bag that is sewn into trousers,Body and clothes
+sandal,A summer shoe that shows the toes,Body and clothes
+scarf,Something long and warm for your neck,Body and clothes
+shoulder,A good place for a parrot or a friend's hand,Body and clothes
+skeleton,More than two hundred bones that hold you upright,Body and clothes
+stomach,It rumbles when it is empty,Body and clothes
+sweater,A warm knitted thing that is pulled over the head,Body and clothes
+thumb,The short strong one that stands apart from the others,Body and clothes
+zipper,Two rows of small teeth that close a jacket,Body and clothes

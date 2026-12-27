@@ -163,6 +163,22 @@
       ]
     },
     {
+      "dir": "Hangman",
+      "title": "Hangman",
+      "category": "games",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Hangman in a window or the terminal, with hints, statistics, 195 words and support for your own lists.",
+      "tech": "C++17, SFML",
+      "apt_optional": [
+        "libsfml-dev"
+      ],
+      "license": "MIT",
+      "programs": [
+        "hangman"
+      ]
+    },
+    {
       "dir": "Matrix_ScreenSaver",
       "title": "Matrix Screen Saver",
       "category": "graphics",
