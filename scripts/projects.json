@@ -176,6 +176,19 @@
       ]
     },
     {
+      "dir": "SystemMonitor",
+      "title": "System monitor",
+      "category": "tools",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "monitor, a process monitor for the terminal with sorting, a filter and signals, and one measurement as text or JSON for scripts.",
+      "tech": "C++17",
+      "license": "MIT",
+      "programs": [
+        "monitor"
+      ]
+    },
+    {
       "dir": "Hangman",
       "title": "Hangman",
       "category": "games",

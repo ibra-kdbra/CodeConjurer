@@ -1,0 +1,148 @@
+.TH MONITOR 1 2026-12-27 "monitor 1.0.0" "User Commands"
+.SH NAME
+monitor \- show how busy a Linux computer is and which processes are responsible
+.SH SYNOPSIS
+.B monitor
+.RI [ OPTIONS ]
+.SH DESCRIPTION
+Without options
+.B monitor
+fills the terminal with a picture that is renewed every second: the system, processor, memory and swap in the upper
+part, a table of processes below.
+With
+.B \-\-once
+or
+.B \-\-json
+it writes the same values to standard output and ends.
+The same happens, as text, if standard output is not a terminal.
+.PP
+No privileges are needed.
+Values that cannot be determined are shown as
+.B \-
+and are
+.B null
+in JSON.
+.SH OPTIONS
+.TP
+.BR \-d ", " \-\-interval " \fISECONDS\fR"
+Time between two pictures, 0.1 to 3600, with decimal places; the default is 1.
+For text and JSON it is also the time of the measurement before the first picture, which otherwise takes half a second.
+.TP
+.BR \-s ", " \-\-sort " \fICOLUMN\fR"
+.BR cpu ", " mem " (default), " time ", " age ", " pid ", " user " or " command .
+Large values come first, but names from A to Z and small numbers first.
+A hyphen before the name reverses the order.
+.TP
+.BR \-u ", " \-\-user " \fINAME\fR"
+Only processes of this user, given by name or number.
+.TP
+.BR \-f ", " \-\-filter " \fITEXT\fR"
+Only processes whose command line contains the text, without regard to case.
+.TP
+.BR \-n ", " \-\-lines " \fIN\fR"
+Highest number of processes in the output, 0 for all.
+The default is 10 for text and all for JSON.
+.TP
+.B \-\-once
+Write one picture as text.
+.TP
+.B \-\-json
+Write one picture as a JSON object in one line.
+.TP
+.BR \-\-count " \fIN\fR"
+End after N pictures.
+.TP
+.B \-\-per\-core
+One bar or line per core.
+.TP
+.BR \-\-irix ", " \-\-solaris
+CPU% of a process relative to one core, which is the default, or to all cores together.
+.TP
+.B \-\-ascii
+Frames and bars only from ASCII characters.
+.TP
+.B \-\-no\-color
+No colours.
+.TP
+.BR \-\-proc " \fIDIR\fR, " \-\-etc " \fIDIR\fR, " \-\-cgroup " \fIDIR\fR"
+Read these directories instead of
+.IR /proc ", " /etc " and " /sys/fs/cgroup ,
+for example to look at a saved state.
+.TP
+.BR \-h ", " \-\-help ", " \-\-version
+Show a help text or the version.
+.SH KEYS
+.TP
+.BR q ", " Esc ", " Ctrl-C
+End.
+.TP
+.BR Up ", " Down ", " k ", " j ", " PageUp ", " PageDown ", " Home ", " End
+Move the selection.
+It follows the process when the order changes.
+.B Up
+on the first line removes it.
+.TP
+.BR Left ", " Right
+Move long command lines.
+.TP
+.BR c ", " m ", " t ", " a ", " p ", " u
+Sort by processor use, memory, processor time, age, number or user.
+The same key again reverses the order.
+.TP
+.B /
+Filter while typing;
+.B Enter
+keeps the filter,
+.B Esc
+removes it.
+.TP
+.B 1
+One bar for all cores, or one per core.
+.TP
+.BR + ", " \-
+Shorter or longer interval.
+.TP
+.B Space
+Stop and continue the refresh.
+.TP
+.B x
+Send a signal to the selected process, after a question:
+.B y
+sends TERM,
+.B k
+sends KILL, every other key sends nothing.
+.TP
+.BR h ", " ?
+Help.
+.SH EXIT STATUS
+.TP
+.B 0
+Normal end, also by Ctrl-C and SIGTERM.
+.TP
+.B 1
+.I /proc
+cannot be read, the output cannot be written, or the terminal has disappeared.
+.TP
+.B 2
+Wrong use, or a terminal that cannot show the picture.
+.SH ENVIRONMENT
+.TP
+.B TERM
+The kind of terminal.
+.TP
+.B NO_COLOR
+If it is set and not empty, no colours are used.
+.TP
+.BR LC_ALL ", " LC_CTYPE ", " LANG
+Without UTF-8 everything outside ASCII is shown as a question mark.
+.SH EXAMPLES
+.TP
+.B monitor \-\-once \-\-sort cpu \-n 5
+The five processes that use the processor most.
+.TP
+.B monitor \-\-json \-\-count 60 \-d 60 >> load.jsonl
+One JSON object per minute for an hour.
+.SH SEE ALSO
+.BR proc (5),
+.BR ps (1),
+.BR top (1)

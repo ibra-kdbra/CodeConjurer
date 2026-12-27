@@ -1,0 +1,43 @@
+# Mistakes that are easy to make in a system monitor, and the tests that find them.
+# Form: mistake | Suite.Test Suite.Test ...     check_pitfalls.cmake makes sure that every test named here exists.
+
+## Values
+Load shown as the average since the start of the computer | ProcessorUse.IsTheShareOfTheDifferences TextReport.ShowsAllValues
+Guest time added although it is already part of the user time | ProcessorUse.StealCountsAsBusyAndGuestTimeIsNotAddedTwice
+Counters that run backwards lead to impossible percentages | ProcessorUse.CountersThatRunBackwardsCountAsZero Sampler.ProcessorTimeNeverRunsBackwards
+File cache counted as used memory | Sampler.MemoryWithoutTheFileCache Memory.AvailableMemoryIsEstimatedForOldKernels
+All processes since the start counted instead of the existing ones | Reader.ReadsAWholeSystem
+User and system time joined as text instead of added | Sampler.UserAndSystemTimeAreAddedAsNumbers
+Reserved memory shown instead of the used one | Reader.ReadsAWholeSystem Live.OnlyUsedMemoryCounts
+Infinite or undefined values for a process that has just started | Sampler.ANewProcessShowsItsAverageOnceItIsOldEnough
+Up time that begins again after 24 or 100 hours | Units.Durations
+A bar with one mark too many | View.BarsHaveTheRightLength View.HoldsTheRulesInEverySizeAndMode
+Wrong user name because of a number in a comment or an empty field | Users.ComeFromTheThirdField Reader.UnknownUsersKeepTheirNumber
+Another field shown as the name of the operating system | SystemName.FollowsTheRulesOfTheShell
+A process number that is used again continues the values of the old process | Sampler.AProcessNumberUsedAgainIsAnotherProcess Monitor.TheSameNumberWithAnotherStartIsAnotherProcess
+A saved state shown as if all its processes were idle | Sampler.InASavedStateTheAverageStays
+A limit of a quarter or a hundredth of a core rounded until it is wrong | Units.SmallCoreLimitsDoNotLookLikeNothing TextReport.CoresAndLimits
+Numbers of more than 64 bits | Numbers.FitIntoSixtyFourBitsOrHaveNoValue Damage.NumbersReplacedByHugeOnes
+
+## Text
+Process names with spaces and parentheses shift the fields behind them | ProcessStat.NameEndsAtTheLastParenthesis Live.AnUnusualName
+A process named like a field of the status file | ProcessStatus.FieldsAreRecognisedOnlyAtTheStartOfALine
+Arguments are missing or cannot be told apart | Arguments.AreSeparatedByZeroBytes Command.IsShownTheWayAShellNeedsIt Command.AShellReadsTheSameArguments
+Text of other programs used as a format or as a control sequence | View.TextFromProcessesIsOnlyText Terminal.HostileNamesReachTheTerminalOnlyAsText
+Old characters stay when a shorter text follows | Terminal.ShorterTextLeavesNothingOfTheLongerOne Painter.ChangesLeadToTheSamePictureAsACompleteOne
+Old characters stay because the terminal joins emoji to one | Painter.NothingOldRemainsWhereTheTerminalJoinsCharacters
+Columns run into each other | View.HoldsTheRulesInEverySizeAndMode View.EverySizeUpToThirtyByHundred
+Letters outside ASCII are unreadable or shift the line | Text.WidthIsCountedInColumns Text.WideCharactersAreNotCutInHalf Terminal.LocaleWithoutUtf8
+
+## Stability
+A computer with fewer processes than the table has lines | Arrangement.NoProcessAndOneProcess View.HoldsTheRulesInEverySizeAndMode Reader.NothingButTheDirectoryIsNecessary
+A process ends while it is read | Reader.AProcessWithoutItsFirstFileHasEnded Live.ProcessesThatEndWhileTheyAreRead
+Sorting by values that change in the meantime | Arrangement.EveryColumnInBothDirections
+A damaged picture after a change of size | Terminal.AfterAChangeOfSizeThePictureIsThatOfAFreshStart Terminal.SizeChangesWhileAQuestionOrAFilterIsOpen
+Bars longer than the window | View.EverySizeUpToThirtyByHundred
+The terminal is left in disorder | Terminal.EveryWayToEndRestoresTheTerminal Session.GivesTheTerminalBackAfterEveryKindOfEnd
+A signal does not end the program while nobody takes its output | Session.OneSignalIsEnoughIfTheTerminalTakesNothing CommandLine.OneSignalIsEnoughIfNobodyReads
+A stopped program stays stopped when the shell ends it | Session.EndsInTheBackgroundInsteadOfStoppingAgain
+The program runs on without a terminal | Terminal.AClosedTerminalEndsTheProgramWithinASecond
+A signal reaches a process that has got the number of another one | Live.SignalsReachOnlyTheSameProcess Monitor.TheQuestionKeepsItsProcess
+File handles or memory are used up | Endurance.TenThousandPicturesUseNothingUp Reader.UsesNoFileHandlesUp
