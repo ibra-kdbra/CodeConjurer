@@ -27,7 +27,7 @@ Scope. "The Software" above means:
   - Chess_Engine/, Collatz/, FileLockSocket/, GenXPassword/,
     JsonConverter/, KeyToValue/, Matrix_ScreenSaver/,
     NaiveCircuitSimulator/, Pipes_ScreenSaver/,
-    Regular_Expression_Convertors/ and Thread_Pool/
+    Regular_Expression_Convertors/, Thread_Pool/ and Tokenizer_tok/
 
 This repository also contains projects by other authors. Every other directory
 is covered only by the license file it contains, if any. Bundled libraries,

@@ -96,6 +96,19 @@
       "license": "MIT"
     },
     {
+      "dir": "Tokenizer_tok",
+      "title": "Tokenizer Tok",
+      "category": "languages",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Table-driven tokenizer library for C, C++, Python, JavaScript and your own languages, with the highlighter tok.",
+      "tech": "C11",
+      "license": "MIT",
+      "programs": [
+        "tok"
+      ]
+    },
+    {
       "dir": "JsonConverter",
       "title": "JSON Converter",
       "category": "libraries",
