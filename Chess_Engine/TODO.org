@@ -10,7 +10,9 @@
 ** DONE 50 move rule
 ** DONE Draw by repitition
 
-* TODO Add Tests
+* DONE Add Tests
 
 * Search & Eval
-** ??
+** DONE Alpha-beta search with transposition table
+** DONE Tapered evaluation
+** DONE UCI protocol

@@ -1,0 +1,16 @@
+uci
+setoption name Hash value 16
+isready
+ucinewgame
+position startpos moves e2e4 e7e5 g1f3
+go depth 6
+isready
+position fen kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1
+go mate 2
+position fen 8/8/8/8/8/8/8/8 w - - 0 1
+go depth 3
+position fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1
+go perft 2
+not a command
+position startpos
+go depth 4

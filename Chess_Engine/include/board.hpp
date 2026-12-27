@@ -6,224 +6,100 @@ I'm trying to build this with all programming languages I konw.
 
 #pragma once
 
-#include <array>
-#include <vector>
 #include <string>
+#include <vector>
 
-#include "./utils.hpp"
+#include "move_gen.hpp"
+#include "position.hpp"
+#include "utils.hpp"
 
-namespace Chess {
-
-using std::string;
-using std::array;
-using std::vector;
-
-// enum to access pieces' positions
-enum PieceBBIndex : size_t { WN, WB, WR, WQ, WK, WP, BN, BB, BR, BQ, BK, BP, invalid_index = 99999999999 };
-
-struct Board;
-struct Move {
-   Square from;
-   Square to;
-   PieceType pt;
-   Move(Square from, Square to, PieceType pt = Queen) : from{ from }, to{ to }, pt{ pt } {};
-   Move() : from{ NoSquare }, to{ NoSquare }, pt{ Queen } {};
-   int getval(const Board& b) const;
-   bool less_than(const Move& other, const Board& b) const;
-};
-
-struct PieceMoves {
-   Square pos;
-   Bitboard possible_moves;
-   PieceMoves() : pos{ NoSquare }, possible_moves{} {};
-   PieceMoves(Square sq, Bitboard bb) : pos{ sq }, possible_moves{ bb } {};
-};
-
-inline const string standard_chess = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+namespace Chess
+{
 
 enum BoardState { None, Playing, Draw, Checkmate };
 enum BoardErr { NoErr, InvalidMove, NoMoveToUnmake, GameOver };
+enum DrawReason { NoDraw, Stalemate, FiftyMoveRule, Repetition, InsufficientMaterial };
 
-struct Board {
-public:
-   BoardState state = None;
-   // A list of bitboards, one for each color-piece combination
-   array<Bitboard, 12> piecesBB;
-   // A list of previously played moves
-   vector<MoveData> move_history;
-   // The list of moves each piece (with color to play) can make
-   vector<PieceMoves> movelist;
-   // Save en passant target square if it exists
-   Square enpassant_square = NoSquare;
-   // The color of the pieces to play
-   PieceColor color_to_play = White;
-   // Castling rights
-   CastlingRights cr = 0;
-   // A bitboard containing the squares attacked by the enemy
-   Bitboard attacked_by_enemy = 0;
-   // A bitboard containing the pieces putting the king in check
-   Bitboard checkers = 0;
-   // Used to restrict movement of pieces when in check
-   Bitboard possible_moves = ~0;
-   // 50 move rule counter
-   size_t fifty_move_counter = 0;
-   // Zobrist
-   vector<Key> zobrist;
-   // To optimize checking for draw by repetition
-   int last_irreversible_move = 0;
+/*
+  A game of chess: a position, the legal moves, and whether the game is over.
+  Unlike `Position`, it checks everything it's asked to do, which makes it the
+  one to use from an interface.
+*/
+class Board {
 public:
    /*!
-     Default constructor.
-     @param FEN: a FEN notation string.
-
-     WARNING: the string MUST be a valid FEN notation, otherwise the engine aborts.
+     Load a FEN string and generate legal moves.
+     @throw FenError if the string can't be used, see `Position`.
    */
-   Board(const string &FEN);
+   explicit Board(const std::string& FEN = standard_chess);
 
-   /*!
-     Load a FEN string into a board and generate legal moves.
-   */
-   void load_fen(const string& FEN);
+   //! Same as above, the board is left untouched if an exception is thrown.
+   void load_fen(const std::string& FEN);
+   std::string fen() const { return pos_.fen(); }
 
-   /*!
-     Return the state of the board.
-   */
-   BoardState get_state() const;
+   BoardState get_state() const { return state_; }
+   DrawReason get_draw_reason() const { return draw_reason_; }
+   PieceColor side_to_move() const { return pos_.side_to_move(); }
+   const Position& position() const { return pos_; }
 
-   /*!
-     Returns a Bitboard containing all white pieces.
-   */
-   Bitboard white_pieces() const;
+   Bitboard white_pieces() const { return pos_.pieces(White); }
+   Bitboard black_pieces() const { return pos_.pieces(Black); }
+   Bitboard all_pieces() const { return pos_.pieces(); }
+   //! If the type is `NoType`, all the pieces of the color are returned.
+   Bitboard get_pieces(PieceColor c, PieceType pt = NoType) const;
 
-   /*!
-     Returns a Bitboard containing all black pieces.
-   */
-   Bitboard black_pieces() const;
+   //! `NoType` if the square is empty.
+   PieceType get_piece_type(Square sq) const { return type_of(get_pieceBB_index(sq)); }
+   //! `NoColor` if the square is empty.
+   PieceColor get_piece_color(Square sq) const { return color_of(get_pieceBB_index(sq)); }
+   //! `invalid_index` if the square is empty.
+   PieceBBIndex get_pieceBB_index(Square sq) const { return is_ok(sq) ? pos_.piece_on(sq) : invalid_index; }
+   bool is_square_occupied(Square sq) const { return get_pieceBB_index(sq) != invalid_index; }
 
-   /*!
-     Returns a Bitboard containing all pieces.
-   */
-   Bitboard all_pieces() const;
+   //! Is the king of the side to move in check?
+   bool in_check() const { return pos_.in_check(); }
 
-   /*
-      TODO
-   */
-   Bitboard get_pieces(const PieceColor c, const PieceType pt = NoType) const;
+   //! All the legal moves, there are none when the game is over.
+   const MoveList& get_moves() const { return moves_; }
+   //! The squares that a piece can legally reach.
+   std::vector<Square> get_possible_moves(Square sq) const;
+   bool is_valid_move(Square from, Square to) const { return bool(find_move(from, to, Queen)); }
 
-   /*!
-      Get the type of a piece.
-      If the square is empty, `NoType` is returned.
-   */
-   PieceType get_piece_type(const Square sq) const;
-
-   /*!
-      Return the index of the bitboard containing the piece if it exists.
-   */
-   PieceBBIndex get_pieceBB_index(const Square sq) const;
-   PieceBBIndex get_pieceBB_index(const PieceType pt, const PieceColor c) const;
-
-   /*!
-      Get color of a piece given its positions.
-      If the square is empty, `NoColor` is returned.
-   */
-   PieceColor get_piece_color(const Square sq) const;
-
-   /*!
-     Check if a square is occupied.
-   */
-   bool is_square_occupied(const Square sq) const;
-
-   /*!
-      TODO
-   */
-   bool is_capture(const Square to) const;
-   bool is_castle(const Square from, const Square to) const;
-   bool is_promotion(const Square from, const Square to) const;
-
-   /*!
-      TODO
-   */
-   vector<Square> get_possible_moves(const Square sq) const;
-
-   /*
-     Check if king to play is in check.
-   */
-   bool in_check() const;
-
-   //! Remove a piece from the board.
-   void remove_piece_at(const Square sq);
-
-   /*!
-      Generate all possible moves of a piece.
-      It is just a wrapper for `gen_knight_moves()` and other similar functions.
-   */
-   Bitboard gen_piece_moves(const Square sq, const Bitboard occ, const Bitboard mypieces) const;
-
-   /*
-      TODO
-   */
-   void limit_moves_of_pinned_pieces();
-
-   /*!
-      Generate all legal moves at a given position, the result is stored
-      in `Board::movelist`.
-   */
-   void gen_board_legal_moves();
-
-   /*
-      Check if a move is valid.
-   */
-   bool is_valid_move(const Square from, const Square to) const;
-
-   /*
-      TODO
-   */
-   vector<Move> get_moves() const;
-
-   /*!
-      TODO
-   */
-   MoveData gen_move_data(const Square from, const Square to, const PieceType promote_to) const;
-
-   /*!
-      Gets attackers of a square.
-   */
-   Bitboard attackers_of(const Square sq) const;
-
-   /*
-      Change position of a piece, no checks are made and pieces
-      from enemy are not taken.
-   */
-   void change_piece_pos(Square from, Square to);
-
-   /*!
-     Handle castling rights changes.
-   */
-   void handle_castling_rights_changes(const Square from, const Square to);
+   // These only make sense for valid moves
+   bool is_capture(Square from, Square to) const;
+   bool is_castle(Square from, Square to) const;
+   bool is_promotion(Square from, Square to) const;
 
    /*!
       Make a move.
-      @return `InvalidMove` if move is invalid, `GameOver` if the game ends,
-      otherwise `NoErr`.
+      @param promote_to: ignored if the move isn't a promotion.
+      @return `GameOver` if the game has already ended, `InvalidMove` if the
+      move isn't legal, otherwise `NoErr`.
    */
-   BoardErr make_move(const Square from, const Square to, const PieceType promote_to = Queen);
+   BoardErr make_move(Square from, Square to, PieceType promote_to = Queen);
+   BoardErr make_move(Move m);
 
-   /*
-      Unmake a move.
-      @return `NoMoveToUnmake` if there is no move to unmake, `NoErr` otherwise.
+   /*!
+      Take back the last move.
+      @return `NoMoveToUnmake` if there is none, `NoErr` otherwise.
    */
    BoardErr unmake_move();
 
-   /*
-      Calculate Zobrist key of the current position.
-   */
-   Key calc_zobrist_key();
+   //! The moves played since the FEN string was loaded.
+   const std::vector<Move>& move_history() const { return history_; }
 
-   /*
-      Check if draw by repetition.
-   */
-   bool is_draw_by_repetition() const;
+   //! Did the position appear three times?
+   bool is_draw_by_repetition() const { return pos_.count_repetitions() >= 2; }
 
+private:
+   Move find_move(Square from, Square to, PieceType promote_to) const;
+   void update();
+
+   Position pos_;
+   MoveList moves_;
+   std::vector<Move> history_;
+   BoardState state_ = None;
+   DrawReason draw_reason_ = NoDraw;
 };
 
-} // namesapce Chess
+} // namespace Chess
