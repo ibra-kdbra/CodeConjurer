@@ -176,6 +176,19 @@
       ]
     },
     {
+      "dir": "staticpagegen",
+      "title": "Static page generator",
+      "category": "tools",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "staticpagegen makes a web page and a Gopher menu for every directory of a tree and updates only what has changed.",
+      "tech": "C11",
+      "license": "MIT",
+      "programs": [
+        "staticpagegen"
+      ]
+    },
+    {
       "dir": "SystemMonitor",
       "title": "System monitor",
       "category": "tools",

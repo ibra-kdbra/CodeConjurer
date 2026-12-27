@@ -1,0 +1,4 @@
+Templates / (staticpagegen 1.0.0)
+1 directories, 1 files at gopher.example:7070
+[1|dir 2001-02-03T04:05:06Z |/dir/|gopher.example|7070]
+[I|picture.png 2001-02-03T04:05:06Z 3|/picture.png|gopher.example|7070]

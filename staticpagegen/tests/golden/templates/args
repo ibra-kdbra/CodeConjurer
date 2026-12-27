@@ -1,0 +1,11 @@
+--html-template
+web.template
+--gopher-template
+gopher.template
+--gopher-port
+7070
+-U
+gopher.example
+-T
+Templates
+in

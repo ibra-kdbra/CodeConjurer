@@ -1,0 +1,5 @@
+staticpagegen: in/both/index.xhtml: used as the page of its directory in xhtml/
+staticpagegen: in/web/index.xhtml: used as the page of its directory in xhtml/
+staticpagegen: in/both/index.gph: used as the page of its directory in gopher/
+staticpagegen: in/gopher/index.gph: used as the page of its directory in gopher/
+exit code 0

@@ -1,0 +1,35 @@
+{{! Every placeholder that exists for web pages. }}
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>{{title}} - {{path}}</title></head>
+<body>
+<p>by {{ generator }}, <a href="{{root_url}}">top</a></p>
+{{#parent}}
+<p><a href="{{parent_url}}">up</a></p>
+{{/parent}}
+{{^parent}}
+<p>This is the top{{parent_url}}.</p>
+{{/parent}}
+<p>{{dir_count}} directories, {{file_count}} files</p>
+{{#has_dirs}}
+<p>Directories:</p>
+{{#dirs}}
+<p><a href="{{url}}">{{name}}</a> {{modified}}{{size}}</p>
+{{/dirs}}
+{{/has_dirs}}
+{{^dirs}}
+<p>No directories.</p>
+{{/dirs}}
+{{#has_files}}
+<p>Files:</p>
+{{#files}}
+<p><a href="{{url}}">{{name}}</a> {{size}} bytes, {{modified}}</p>
+{{/files}}
+{{/has_files}}
+{{#has_entries}}
+<p>All: {{#entries}}{{name}}{{#is_dir}}/{{/is_dir}}{{^is_dir}}*{{/is_dir}} {{/entries}}</p>
+{{/has_entries}}
+{{^entries}}
+<p>Nothing here.</p>
+{{/entries}}
+</body>
+</html>

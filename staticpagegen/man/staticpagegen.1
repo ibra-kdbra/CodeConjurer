@@ -1,0 +1,263 @@
+.Dd December 27, 2026
+.Dt STATICPAGEGEN 1
+.Os
+.Sh NAME
+.Nm staticpagegen
+.Nd publish a directory tree as static pages
+.Sh SYNOPSIS
+.Nm
+.Op Fl aghPv
+.Op Fl G Ar name
+.Op Fl H Ar name
+.Op Fl o Ar dir
+.Op Fl T Ar text
+.Op Fl U Ar host
+.Op Fl Fl allow-outside-links
+.Op Fl Fl force
+.Op Fl Fl gopher-port Ar number
+.Op Fl Fl gopher-template Ar file
+.Op Fl Fl html-template Ar file
+.Ar directory
+.Nm
+.Fl Fl print-template Ar kind
+.Nm
+.Fl V
+.Nm
+.Fl Fl help
+.Sh DESCRIPTION
+.Nm
+makes a page for
+.Ar directory
+and for every directory below it.
+A page links to the subdirectories, the files and the parent directory.
+The files themselves are copied next to the pages, so the output can be served
+as it is.
+Copies and new directories have the permissions of the source, limited by the
+umask, so a private file stays private.
+The source is never changed.
+.Pp
+There are two kinds of output: web pages in the directory
+.Pa xhtml ,
+which any web server or a browser without a server can show, and menus for the
+Gopher server geomyidae in the
+directory
+.Pa gopher .
+Both are made if neither
+.Fl g
+nor
+.Fl h
+is given.
+.Pp
+A second run updates the output.
+Only what differs is written, and what an earlier run has made is removed when
+it is gone from the source, unless somebody has changed it.
+Files in the output that
+.Nm
+did not make are never replaced or removed.
+.Pp
+The options are as follows:
+.Bl -tag -width Ds
+.It Fl a , Fl Fl all
+Publish entries whose name starts with a dot, too.
+They are skipped otherwise.
+.It Fl Fl allow-outside-links
+Follow symbolic links that lead out of
+.Ar directory .
+Otherwise such a link is a problem and is left out.
+.It Fl Fl force
+Write all files again, even if they are up to date.
+.It Fl G Ar name
+Gopher server that the menus are made for.
+The only
+.Ar name
+is
+.Cm geomyidae .
+.It Fl g
+Make Gopher menus.
+.It Fl Fl gopher-port Ar number
+Port in the links of Gopher menus, from 1 to 65535.
+The default is the word
+.Cm port ,
+which geomyidae replaces with its own port.
+.It Fl Fl gopher-template Ar file
+Use
+.Ar file
+as the template for Gopher menus.
+.It Fl H Ar name
+Standard that the web pages follow.
+The only
+.Ar name
+is
+.Cm xhtml_basic_1-0 .
+.It Fl h
+Make web pages.
+.It Fl Fl help
+Print a summary of the options.
+.It Fl Fl html-template Ar file
+Use
+.Ar file
+as the template for web pages.
+.It Fl o Ar dir , Fl Fl output Ar dir
+Place
+.Pa xhtml
+and
+.Pa gopher
+in
+.Ar dir
+instead of the working directory.
+It is created if only its last component is missing.
+.It Fl P
+Ignore symbolic links inside of
+.Ar directory .
+.It Fl Fl print-template Ar kind
+Print the built-in template,
+.Cm html
+or
+.Cm gopher .
+.It Fl T Ar text
+Title and heading of the pages.
+The default is
+.Dq Page .
+.It Fl U Ar host
+Host name in the links of Gopher menus.
+The default is the word
+.Cm server ,
+which geomyidae replaces with its own name.
+.It Fl V
+Print the version.
+.It Fl v
+Say what is done.
+Given twice, also say what is not done and why.
+.El
+.Ss Symbolic links
+A link to a file is published as a file and a link to a directory as a
+directory.
+The output never contains symbolic links.
+Links that lead nowhere, out of
+.Ar directory ,
+or to a directory that contains them are reported and left out.
+.Ss Pages from the source
+If a directory of the source contains a file
+.Pa index.xhtml ,
+this is its page in
+.Pa xhtml ,
+and none is generated.
+The same goes for
+.Pa index.gph
+in
+.Pa gopher .
+.Ss Templates
+A template is text with tags in double braces.
+.Bl -tag -width Ds
+.It Li {{name}}
+Inserts a value, escaped for the kind of page.
+.It Li {{#name}} No ... Li {{/name}}
+Repeats what is in between for each item of a list, or shows it if a condition
+is true.
+.It Li {{^name}} No ... Li {{/name}}
+Shows what is in between if the list is empty or the condition is false.
+.It Li {{! text }}
+Is a comment.
+.El
+.Pp
+A line that holds nothing but one section tag or comment does not appear on
+the page.
+Sections can be nested 64 levels deep, but a list cannot be inside of another
+list.
+There is no way to write two opening braces in a row.
+.Pp
+These values are known everywhere:
+.Cm title ,
+.Cm path
+.Pq of the directory, with a slash at both ends ,
+.Cm root_url ,
+.Cm parent_url
+.Pq empty on the root page ,
+.Cm generator
+.Pq name and version of the program ,
+.Cm dir_count
+and
+.Cm file_count .
+In Gopher templates there are also
+.Cm host
+and
+.Cm port .
+.Pp
+The conditions are
+.Cm parent
+.Pq false on the root page ,
+.Cm has_dirs ,
+.Cm has_files
+and
+.Cm has_entries .
+.Pp
+The lists are
+.Cm dirs ,
+.Cm files
+and
+.Cm entries ,
+which holds the directories and then the files.
+Inside of a list there are the values
+.Cm name ,
+.Cm url ,
+.Cm size
+.Pq in bytes, empty for directories ,
+.Cm modified
+.Pq in UTC, like 2001-02-03T04:05:06Z
+and in Gopher templates
+.Cm type ,
+as well as the condition
+.Cm is_dir .
+.Sh FILES
+All of them are beside the output directories and are never published.
+.Bl -tag -width Ds
+.It Pa .staticpagegen.state
+What the output directories contain.
+Without this file
+.Nm
+does not touch an output directory that is not empty.
+.It Pa .staticpagegen.state.new
+The next version of the state while it is being written.
+.It Pa .staticpagegen.lock
+Keeps a second run away from the same output.
+It can stay behind when a run is killed, but does not disturb the next one.
+.El
+.Sh EXIT STATUS
+.Bl -tag -width Ds
+.It 0
+Everything that was asked for is there and up to date.
+.It 1
+Something failed.
+The messages on standard error say what.
+Every file in the output is complete.
+.It 2
+The command line is wrong.
+Nothing was written.
+.El
+.Sh EXAMPLES
+Make both kinds of pages from
+.Pa docs
+in the directory
+.Pa /srv/site :
+.Pp
+.Dl $ staticpagegen -T Documents -o /srv/site docs
+.Pp
+Change the look of the web pages:
+.Bd -literal -offset indent
+$ staticpagegen --print-template html > my.template
+$ staticpagegen -h --html-template my.template docs
+.Ed
+.Sh STANDARDS
+The web pages follow XHTML Basic 1.0.
+The links in them are escaped as described in RFC 3986.
+.Sh CAVEATS
+If a file changes each time it is being copied, the program gives up after
+three attempts: an older copy stays, and without one the file is left out.
+.Pp
+Every change needs some free space, also if files are only removed, because
+new pages are written before old ones go.
+.Pp
+A Gopher menu cannot link to names that contain a tab, a line feed or a
+carriage return, or to files whose name ends
+with a backslash.
+They are copied and reported, but not listed.

@@ -1,0 +1,11 @@
+{{title}} {{path}} ({{generator}})
+{{dir_count}} directories, {{file_count}} files at {{host}}:{{port}}
+{{#parent}}
+[1|up|{{parent_url}}|{{host}}|{{port}}]
+{{/parent}}
+{{#entries}}
+[{{type}}|{{name}} {{modified}} {{size}}|{{url}}|{{host}}|{{port}}]
+{{/entries}}
+{{^entries}}
+Nothing here. Back to the [1|top|{{root_url}}|{{host}}|{{port}}]
+{{/entries}}

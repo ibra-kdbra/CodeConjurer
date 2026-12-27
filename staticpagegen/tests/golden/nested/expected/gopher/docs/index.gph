@@ -1,0 +1,7 @@
+[1|Page|/|server|port]
+[1|../|/|server|port]
+[1|deep/|/docs/deep/|server|port]
+[9|data|/docs/data|server|port]
+[0|main.c|/docs/main.c|server|port]
+[0|nothing|/docs/nothing|server|port]
+[0|table.csv|/docs/table.csv|server|port]

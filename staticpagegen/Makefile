@@ -1,58 +1,49 @@
-VERSION = 0.1.1
-PREFIX = /usr/local
-MANPREFIX = ${PREFIX}/share/man
-DOCPREFIX = ${PREFIX}/share/doc
+# For systems without CMake. Everything is compiled in one step into $(BUILD).
 
-# On GNU+Linux, the compilation will fail. This is due to glibc wrongfully
-# defining getopt() in getopt.h instead of unistd.h. Either;
-# (a) remove -std=89 from CFLAGS and remove LDFLAGS from the Makefile, or
-# (b) wrongfully include getopt.h instead of unistd.h in main.c and remove
-#	LDFLAGS from the Makefile, or
-# (c) use a proper standard library by installing musl, setting CC to musl-gcc.
-#
-# option (c) is recommended (for a better world).
-CC = cc
+CC ?= cc
+CFLAGS ?= -O2
+PREFIX ?= /usr/local
+BINDIR ?= $(PREFIX)/bin
+MANDIR ?= $(PREFIX)/share/man
+BUILD ?= build/make
+PYTHON ?= python3
 
-SRC = xhtmlbasic1-0.c staticpagegen.c main.c
-OBJ = ${SRC:.c=.o}
+LANGUAGE = -std=c11 -Wall -Wextra -Wpedantic
+CORE = src/files.c src/mem.c src/options.c src/publish.c src/report.c src/source.c src/state.c src/template.c src/text.c
+HEADERS = src/files.h src/mem.h src/options.h src/platform.h src/publish.h src/report.h src/source.h src/state.h \
+	src/template.h src/text.h
+COMPILE = $(CC) $(LANGUAGE) -Isrc $(CPPFLAGS) $(CFLAGS)
 
-CFLAGS = -std=c89 -pedantic -Wall -Wextra -Werror -O2 -pipe
-LDFLAGS = -static -static-pie
+all: $(BUILD)/staticpagegen
 
-all: staticpagegen
+$(BUILD)/staticpagegen: src/main.c $(CORE) $(HEADERS) Makefile
+	mkdir -p $(BUILD)
+	$(COMPILE) -o $@ src/main.c $(CORE) $(LDFLAGS) $(LDLIBS)
 
-main.o: main.c
-	sed -i "s/^#define STATICPAGEGEN_VERSION\ .*$$/\
-#define STATICPAGEGEN_VERSION\ \"${VERSION}\"/" staticpagegen.h
-	${CC} -c main.c ${CFLAGS}
+$(BUILD)/unit: tests/unit.c $(CORE) $(HEADERS) Makefile
+	mkdir -p $(BUILD)
+	$(COMPILE) -o $@ tests/unit.c $(CORE) $(LDFLAGS) $(LDLIBS)
 
-.c.o:
-	${CC} -c $< ${CFLAGS}
+check: $(BUILD)/staticpagegen $(BUILD)/unit
+	$(BUILD)/unit
+	@if command -v $(PYTHON) >/dev/null 2>&1; then \
+		$(PYTHON) -B tests/run.py $(BUILD)/staticpagegen; \
+	else \
+		echo "$(PYTHON) was not found: the tests of the finished program are left out"; \
+	fi
 
-staticpagegen: ${OBJ}
-	${CC} ${OBJ} -o $@ ${LDFLAGS}
+install: $(BUILD)/staticpagegen
+	mkdir -p "$(DESTDIR)$(BINDIR)" "$(DESTDIR)$(MANDIR)/man1"
+	cp $(BUILD)/staticpagegen "$(DESTDIR)$(BINDIR)/staticpagegen"
+	chmod 755 "$(DESTDIR)$(BINDIR)/staticpagegen"
+	cp man/staticpagegen.1 "$(DESTDIR)$(MANDIR)/man1/staticpagegen.1"
+	chmod 644 "$(DESTDIR)$(MANDIR)/man1/staticpagegen.1"
 
-install: all
-	mkdir -p ${DESTDIR}${PREFIX}/bin
-	mkdir -p ${DESTDIR}${MANPREFIX}/man1
-	mkdir -p ${DESTDIR}${DOCPREFIX}/staticpagegen
-	install -m 755 staticpagegen ${DESTDIR}${PREFIX}/bin
-	install -m 644 staticpagegen.1 ${DESTDIR}${MANPREFIX}/man1
-	install -m 644 README COPYING ${DESTDIR}${DOCPREFIX}/staticpagegen
+uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/staticpagegen" "$(DESTDIR)$(MANDIR)/man1/staticpagegen.1"
 
-uninstall: all
-	rm -f ${DESTDIR}${PREFIX}/bin/staticpagegen \
-	    ${DESTDIR}${MANPREFIX}/man1/staticpagegen.1
-	rm -rf ${DESTDIR}${DOCPREFIX}/staticpagegen
-
-dist: clean
-	mkdir -p staticpagegen-${VERSION}
-	cp Makefile ${SRC} staticpagegen.1 staticpagegen.h \
-	    xhtmlbasic1-0.h COPYING README staticpagegen-${VERSION}
-	tar -cf - staticpagegen-${VERSION} | bzip2 -9 > \
-	    staticpagegen-${VERSION}.tar.bz2
-	rm -rf staticpagegen-${VERSION}
-	@echo "Make sure all header files and man pages are also distributed."
-	
 clean:
-	rm -f ${OBJ} staticpagegen
+	rm -f $(BUILD)/staticpagegen $(BUILD)/unit
+	@rmdir -p $(BUILD) 2>/dev/null || true
+
+.PHONY: all check install uninstall clean

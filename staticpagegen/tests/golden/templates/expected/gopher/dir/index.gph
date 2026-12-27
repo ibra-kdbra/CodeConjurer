@@ -1,0 +1,5 @@
+Templates /dir/ (staticpagegen 1.0.0)
+1 directories, 1 files at gopher.example:7070
+[1|up|/|gopher.example|7070]
+[1|inner 2001-02-03T04:05:06Z |/dir/inner/|gopher.example|7070]
+[0|file.txt 2001-02-03T04:05:06Z 12|/dir/file.txt|gopher.example|7070]

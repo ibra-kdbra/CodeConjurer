@@ -1,0 +1,6 @@
+[1|Page|/|server|port]
+[1|docs/|/docs/|server|port]
+[1|nowhere/|/nowhere/|server|port]
+[1|pictures/|/pictures/|server|port]
+[0|README|/README|server|port]
+[0|notes.md|/notes.md|server|port]
