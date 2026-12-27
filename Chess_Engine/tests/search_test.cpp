@@ -128,6 +128,7 @@ TEST(Search, FindsTactics) {
       // The saavedra position: promoting to a queen is stalemate after Rc4+
       { "8/2P5/8/8/3r4/8/2K5/k7 w - - 0 1", 10, "c7c8r" },
       // The same with checkmate after the promotion
+      { "K7/2k5/8/8/8/8/6p1/8 b - - 0 1", 1, "g2g1r" },
       { "K7/2k5/8/8/8/8/6p1/8 b - - 0 1", 2, "g2g1r" },
       // Perpetual check is the only way not to lose
       { "6k1/6p1/6Q1/8/8/1r6/qr6/7K w - - 0 1", 8, "g6e8" },

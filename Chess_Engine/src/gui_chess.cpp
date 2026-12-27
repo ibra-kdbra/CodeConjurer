@@ -104,8 +104,12 @@ public:
       thinking_ = false;
    }
    void new_game() {
-      cancel();
+      forget();
       engine_.clear();
+   }
+   // The score belongs to a position that isn't on the board anymore
+   void forget() {
+      cancel();
       score_.clear();
    }
 
@@ -337,7 +341,7 @@ void Gui::try_move(Chess::Square from, Chess::Square to) {
 
 // Go back to the previous choice of the human
 void Gui::take_back() {
-   opponent.cancel();
+   opponent.forget();
    from = promotion_from = promotion_to = Chess::NoSquare;
    dragging = false;
    do {

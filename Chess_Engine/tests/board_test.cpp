@@ -68,7 +68,11 @@ TEST(Board, Promotion) {
       EXPECT_EQ(b.unmake_move(), NoErr);
       EXPECT_EQ(b.fen(), fen);
    }
-   for (auto type: { King, Pawn, NoType }) EXPECT_EQ(b.make_move(B7, B8, type), InvalidMove);
+   for (auto type: { King, Pawn, NoType }) {
+      EXPECT_EQ(b.make_move(B7, B8, type), InvalidMove);
+      EXPECT_EQ(b.make_move(Move{ B7, B8, Promotion, type }), InvalidMove);
+      EXPECT_EQ(b.fen(), fen);
+   }
    // The type is ignored by the other moves
    EXPECT_EQ(b.make_move(E2, E3, King), NoErr);
 }

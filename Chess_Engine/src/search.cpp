@@ -327,6 +327,13 @@ int Engine::Worker::quiescence(int alpha, int beta, int ply) {
    if (is_draw(ply)) return 0;
    const bool in_check = pos.in_check();
    if (ply >= max_ply - 1) return in_check ? 0 : evaluator.evaluate(pos);
+   // Too expensive for every position, but the move that is played must not give
+   // stalemate only because the search ended one move too early
+   if (ply == 1 && !in_check) {
+      frame.moves.clear();
+      generate_legal_moves<AllMoves>(pos, frame.moves);
+      if (frame.moves.empty()) return 0;
+   }
 
    TTData entry;
    const bool found = engine.table_.probe(pos.key(), ply, entry);

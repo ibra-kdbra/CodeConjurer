@@ -107,13 +107,14 @@ enum MoveType {
      bit 14-15: special move flag: promotion (1), en passant (2), castling (3)
 
   Castling is encoded as the king moving two squares. The default constructed
-  move (A1 to A1) is never legal and is used as "no move".
+  move (A1 to A1) is never legal and is used as "no move". Asking for the
+  promotion to a king or a pawn gives "no move" too.
 */
 class Move {
 public:
    constexpr Move() = default;
    constexpr Move(Square from, Square to, MoveType mt = Normal, PieceType promotion = Knight)
-      : data_{ uint16_t(from | to << 6 | promotion << 12 | mt << 14) } {}
+      : data_{ uint16_t(mt == Promotion && promotion > Queen ? 0 : from | to << 6 | (promotion & 3) << 12 | mt << 14) } {}
    static constexpr Move from_raw(uint16_t raw) { Move m; m.data_ = raw; return m; }
 
    constexpr Square from() const { return Square(data_ & 63); }

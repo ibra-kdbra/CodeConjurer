@@ -66,7 +66,8 @@ bestmove g1f3 ponder g8f6
 
 `go` understands `depth`, `nodes`, `movetime`, `wtime`, `btime`, `winc`, `binc`, `movestogo`, `mate`, `searchmoves`, `ponder`,
 `infinite` and `perft`. An infinite search only ends with `stop`, even if the game is already over. The last `info` line is always
-about the move that is played. There are also `d` (show the board), `eval`, `bench` and `help`. A command can also be given as arguments:
+about the move that is played; with `MultiPV` above 1 it is the last one with `multipv 1`. There are also `d` (show the board),
+`eval`, `bench` and `help`. A command can also be given as arguments:
 
 ```
 $ build/chess_uci bench
