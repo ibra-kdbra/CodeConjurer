@@ -1,0 +1,3 @@
+add_executable(jsonconverter_benchmark benchmark.cpp)
+target_link_libraries(jsonconverter_benchmark PRIVATE JsonConverter::JsonConverter)
+jsonconverter_warnings(jsonconverter_benchmark)

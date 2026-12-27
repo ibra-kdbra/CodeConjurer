@@ -78,6 +78,19 @@
       "license": "MIT"
     },
     {
+      "dir": "JsonConverter",
+      "title": "JSON Converter",
+      "category": "libraries",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Strict JSON library and the tool jsonconv: check, format, query, change, compare, and convert to JSON Lines and CSV.",
+      "tech": "C++17",
+      "programs": [
+        "jsonconv"
+      ],
+      "license": "MIT"
+    },
+    {
       "dir": "Thread_Pool",
       "title": "Thread Pool",
       "category": "libraries",

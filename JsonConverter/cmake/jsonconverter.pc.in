@@ -1,0 +1,9 @@
+prefix=@JSONCONVERTER_PC_PREFIX@
+libdir=@JSONCONVERTER_PC_LIBDIR@
+includedir=@JSONCONVERTER_PC_INCLUDEDIR@
+
+Name: JsonConverter
+Description: @PROJECT_DESCRIPTION@
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -ljsonconverter
+Cflags: -I${includedir}@JSONCONVERTER_PC_CFLAGS@

@@ -1,0 +1,17 @@
+add_executable(jsonconv arguments.cpp commands.cpp main.cpp standard_streams.cpp)
+target_link_libraries(jsonconv PRIVATE JsonConverter::JsonConverter)
+set_target_properties(jsonconv PROPERTIES CXX_EXTENSIONS OFF)
+jsonconverter_warnings(jsonconv)
+
+if(JSONCONVERTER_INSTALL)
+  # The installed tool finds the shared library by its own place, wherever the two are installed.
+  if(NOT WIN32 AND NOT IS_ABSOLUTE "${CMAKE_INSTALL_LIBDIR}" AND NOT IS_ABSOLUTE "${CMAKE_INSTALL_BINDIR}")
+    file(RELATIVE_PATH bin_to_lib "/${CMAKE_INSTALL_BINDIR}" "/${CMAKE_INSTALL_LIBDIR}")
+    if(APPLE)
+      set_target_properties(jsonconv PROPERTIES INSTALL_RPATH "@loader_path/${bin_to_lib}")
+    else()
+      set_target_properties(jsonconv PROPERTIES INSTALL_RPATH "$ORIGIN/${bin_to_lib}")
+    endif()
+  endif()
+  install(TARGETS jsonconv RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+endif()

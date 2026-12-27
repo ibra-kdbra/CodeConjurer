@@ -1,0 +1,41 @@
+# A small program outside the library, used by ../package.cmake.
+#   -D WAY=package        with find_package
+#   -D WAY=version        only to see whether find_package accepts the version in -D REQUEST="..."
+#   -D WAY=subdirectory   with add_subdirectory(${LIBRARY_SOURCE})
+cmake_minimum_required(VERSION 3.16...3.28)
+if(WAY STREQUAL "version")
+  project(Consumer LANGUAGES NONE)
+  separate_arguments(REQUEST)
+  find_package(JsonConverter ${REQUEST} REQUIRED)
+  return()
+endif()
+project(Consumer LANGUAGES CXX)
+
+if(WAY STREQUAL "subdirectory")
+  get_cmake_property(cache_before CACHE_VARIABLES)
+  add_subdirectory(${LIBRARY_SOURCE} library)
+  get_cmake_property(added CACHE_VARIABLES)
+  list(REMOVE_ITEM added ${cache_before})
+  list(FILTER added EXCLUDE REGEX "^(JSONCONVERTER_|JsonConverter_|CMAKE_PROJECT_|CMAKE_INSTALL_|_GNUInstallDirs_)")
+  if(added)
+    message(FATAL_ERROR "the library changed settings that are not its own: ${added}")
+  endif()
+  get_property(tests DIRECTORY ${LIBRARY_SOURCE} PROPERTY TESTS)
+  get_property(targets DIRECTORY ${LIBRARY_SOURCE} PROPERTY BUILDSYSTEM_TARGETS)
+  if(tests OR NOT targets STREQUAL "JsonConverter" OR DEFINED CACHE{BUILD_TESTING} OR CMAKE_BUILD_TYPE)
+    message(FATAL_ERROR "the library added more than itself: tests '${tests}', targets '${targets}', "
+                        "build type '${CMAKE_BUILD_TYPE}'")
+  endif()
+  get_directory_property(options COMPILE_OPTIONS)
+  if(options)
+    message(FATAL_ERROR "the library changed the compiler options: ${options}")
+  endif()
+else()
+  find_package(JsonConverter REQUIRED)
+endif()
+
+add_executable(consumer consumer.cpp)
+target_link_libraries(consumer PRIVATE JsonConverter::JsonConverter)
+# The static library must be fit for a shared one as well.
+add_library(plugin MODULE plugin.cpp)
+target_link_libraries(plugin PRIVATE JsonConverter::JsonConverter)

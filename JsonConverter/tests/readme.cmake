@@ -1,0 +1,43 @@
+# Turns the C++ examples of the README into programs and tests. Each block marked ```cpp is a whole
+# program, and the block marked ```text that follows it is what the program prints.
+set(readme ${PROJECT_SOURCE_DIR}/README.md)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${readme})
+file(READ ${readme} rest)
+
+# Takes the next block with this mark out of `rest`.
+macro(next_block mark result)
+  string(FIND "${rest}" "\n```${mark}\n" start)
+  if(start EQUAL -1)
+    set(${result} "")
+  else()
+    string(LENGTH "\n```${mark}\n" length)
+    math(EXPR start "${start} + ${length}")
+    string(SUBSTRING "${rest}" ${start} -1 rest)
+    string(FIND "${rest}" "```\n" end)
+    string(SUBSTRING "${rest}" 0 ${end} ${result})
+    string(SUBSTRING "${rest}" ${end} -1 rest)
+  endif()
+endmacro()
+
+set(number 0)
+while(TRUE)
+  next_block(cpp program)
+  if(program STREQUAL "")
+    break()
+  endif()
+  next_block(text output)
+  math(EXPR number "${number} + 1")
+  set(name readme_program_${number})
+  file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/${name}.new "${program}")
+  configure_file(${CMAKE_CURRENT_BINARY_DIR}/${name}.new ${CMAKE_CURRENT_BINARY_DIR}/${name}.cpp COPYONLY)
+  file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/${name}.txt "${output}")
+  add_executable(${name} ${CMAKE_CURRENT_BINARY_DIR}/${name}.cpp)
+  target_link_libraries(${name} PRIVATE JsonConverter::JsonConverter)
+  jsonconverter_warnings(${name})
+  add_test(NAME ${name}
+    COMMAND ${CMAKE_COMMAND} -D PROGRAM=$<TARGET_FILE:${name}> -D EXPECTED=${CMAKE_CURRENT_BINARY_DIR}/${name}.txt
+            -D WORK=${CMAKE_CURRENT_BINARY_DIR}/${name}.work -P ${CMAKE_CURRENT_SOURCE_DIR}/compare_output.cmake)
+endwhile()
+if(number LESS 3)
+  message(FATAL_ERROR "only ${number} programs were found in ${readme}")
+endif()
