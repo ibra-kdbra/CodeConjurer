@@ -17,6 +17,14 @@ Unicode true
 !ifndef OUT_FILE
     !define OUT_FILE "GenXPasswordInstaller.exe"
 !endif
+; -DWITHOUT_QT_CHECK is for a program that has Qt inside.
+!ifndef WITHOUT_QT_CHECK
+    !if ! /FileExists "${APP_FILES}\Qt6Core.dll"
+        !if ! /FileExists "${APP_FILES}\Qt5Core.dll"
+            !error "The Qt libraries are missing in ${APP_FILES}. Run windeployqt first, see README.md."
+        !endif
+    !endif
+!endif
 !searchparse /file "..\core\version.h" '#define GENX_VERSION "' VERSION '"'
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\GenXPassword"
 

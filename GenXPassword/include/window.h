@@ -5,6 +5,7 @@
 #include "settings.h"
 
 #include <QSystemTrayIcon>
+#include <QTimer>
 
 QT_BEGIN_NAMESPACE
 class QActionGroup;
@@ -61,7 +62,8 @@ private:
     void updateTitleBar();
 
     void showWindow();
-    void saveSettings();
+    bool saveSettings();
+    void showIfTrayIsLost();
     void changeLanguage(int index);
     void changeTheme(int index);
 
@@ -90,6 +92,9 @@ private:
         *exitAction,
         *showProgramAction{ nullptr }, *newAndCopyPasswordAction{ nullptr }, *trayExitAction{ nullptr };
     QSystemTrayIcon *myTrayIcon{ nullptr };
+    // Runs while the window is hidden in the tray.
+    QTimer trayWatch;
+    bool trayWasMissing{ false };
 };
 
 #endif // WINDOW_H

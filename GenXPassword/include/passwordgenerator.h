@@ -26,6 +26,7 @@ public:
 
 protected:
     virtual void retranslateUi() override;
+    virtual bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     void createWidgets();

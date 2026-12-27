@@ -294,6 +294,10 @@ Une autre instance ne peut pas être démarrée.</translation>
         <translation>Avertissement</translation>
     </message>
     <message>
+        <source>The settings could not be saved to %1.</source>
+        <translation>Les paramètres n&apos;ont pas pu être enregistrés dans %1.</translation>
+    </message>
+    <message>
         <source>Could not load translation file.</source>
         <translation>Impossible de charger le fichier de traduction.</translation>
     </message>

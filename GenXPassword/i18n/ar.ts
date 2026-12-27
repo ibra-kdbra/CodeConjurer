@@ -259,7 +259,7 @@ Another instance cannot be started.</source>
     </message>
     <message>
         <source>&amp;Custom Title Bar</source>
-        <translation>شريط عنوان م&amp;خصص</translation>
+        <translation>&amp;شريط عنوان مخصص</translation>
     </message>
     <message>
         <source>&amp;About %1</source>
@@ -292,6 +292,10 @@ Another instance cannot be started.</source>
     <message>
         <source>Warning</source>
         <translation>تحذير</translation>
+    </message>
+    <message>
+        <source>The settings could not be saved to %1.</source>
+        <translation>تعذر حفظ الإعدادات في %1.</translation>
     </message>
     <message>
         <source>Could not load translation file.</source>

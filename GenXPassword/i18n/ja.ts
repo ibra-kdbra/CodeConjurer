@@ -294,6 +294,10 @@ Another instance cannot be started.</source>
         <translation>警告</translation>
     </message>
     <message>
+        <source>The settings could not be saved to %1.</source>
+        <translation>設定を %1 に保存できませんでした。</translation>
+    </message>
+    <message>
         <source>Could not load translation file.</source>
         <translation>翻訳ファイルを読み込めませんでした。</translation>
     </message>

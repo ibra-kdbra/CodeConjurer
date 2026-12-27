@@ -23,7 +23,7 @@ bool FramelessWindow::event(QEvent *const event)
                 windowHandle()->startSystemMove();
             break;
         case QEvent::MouseButtonRelease:
-            // Takes the focus out of the text fields, so that the shortcuts reach the window again.
+            // A click beside the controls takes the focus out of the text fields.
             setFocus();
             break;
         case QEvent::HoverMove: {

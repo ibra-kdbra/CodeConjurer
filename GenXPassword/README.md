@@ -108,8 +108,10 @@ that the passphrase can be typed the way it looks.
 | Ctrl+X | Copy it and empty the field |
 | Ctrl+Q | Quit |
 
+In a text field with selected text, Ctrl+C and Ctrl+X take that text, as everywhere.
+
 If the desktop has a system tray, closing the window only hides it, and the menu of the tray icon has
-"New+Copy Password".
+"New+Copy Password". Should the tray go away, the window comes back.
 
 The password can only be copied as a whole, with the button, the shortcuts or the menus. Selecting it with the mouse is
 switched off, because Linux desktops copy selected text to a second clipboard, and nothing would clear that one.

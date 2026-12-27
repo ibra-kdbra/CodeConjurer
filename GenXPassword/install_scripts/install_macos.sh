@@ -33,6 +33,19 @@ check_rights() {
     fi
 }
 
+# macdeployqt leaves out the translations of Qt itself. $1: folder to put them in
+copy_qt_translations() {
+    local qmake source language
+    qmake="$(command -v qmake6 || command -v qmake || true)"
+    source="$([ -z "$qmake" ] || "$qmake" -query QT_INSTALL_TRANSLATIONS)"
+    mkdir -p "$1"
+    for language in es fr ja ar; do
+        if [ -f "$source/qtbase_$language.qm" ]; then
+            cp "$source/qtbase_$language.qm" "$1/"
+        fi
+    done
+}
+
 # Makes a bundle around the program found in the build folder. $1: folder to put it in
 create_app_bundle() {
     local bundle="$1/GenXPassword.app" executable
@@ -90,6 +103,7 @@ EOL
     # Copies Qt into the bundle, so that it goes on working when Qt is updated or removed.
     if command -v macdeployqt > /dev/null; then
         macdeployqt "$bundle"
+        copy_qt_translations "$bundle/Contents/Resources/translations"
         # The changed libraries need a new signature, Apple silicon refuses to run them otherwise.
         codesign --force --deep --sign - "$bundle"
     else

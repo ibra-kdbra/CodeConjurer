@@ -33,6 +33,14 @@ int themeCount()
     return static_cast<int>(THEMES.size());
 }
 
+bool loadTextsOfQt(QTranslator &translator, const QString &language, const QString &folder)
+{
+    for (const char *const name: { "qtbase_", "qt_" })
+        if (translator.load(QLatin1String(name) + language, folder))
+            return true;
+    return false;
+}
+
 bool applyLanguage(int index)
 {
     static const char *const OURS{ "GenXPasswordTranslator" };
@@ -51,7 +59,9 @@ bool applyLanguage(int index)
     // Standard buttons such as "OK". Not every system has them installed.
     QTranslator *const ofQt{ new QTranslator{ qApp } };
     ofQt->setObjectName(OURS);
-    if (ofQt->load("qtbase_" + language, qtTranslationsPath()))
+    if (loadTextsOfQt(*ofQt, language, qtTranslationsPath())
+            // In a bundle on macOS, filled by install_macos.sh.
+            || loadTextsOfQt(*ofQt, language, QCoreApplication::applicationDirPath() + "/../Resources/translations"))
         QCoreApplication::installTranslator(ofQt);
 
     QTranslator *const ofProgram{ new QTranslator{ qApp } };

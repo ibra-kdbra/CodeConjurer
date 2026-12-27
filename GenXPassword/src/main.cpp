@@ -10,6 +10,23 @@
 #include <QStandardPaths>
 #include <QStyleFactory>
 
+namespace {
+
+bool isTaken(QLockFile &file)
+{
+    // Other errors, such as a read-only home, are no reason not to start.
+    const auto failed{ [&file] { return !file.tryLock(0) && file.error() == QLockFile::LockFailedError; } };
+    if (!failed())
+        return false;
+    // Without a readable owner the file never counts as left behind, for example an empty one after a power failure.
+    // It is only removed if no running program holds it.
+    qint64 process{ 0 };
+    QString host, program;
+    return file.getLockInfo(&process, &host, &program) || !file.removeStaleLockFile() || failed();
+}
+
+} // namespace
+
 int main(int argc, char *argv[])
 {
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -31,8 +48,7 @@ int main(int argc, char *argv[])
     QDir{ }.mkpath(dataFolder);
     QLockFile onlyInstance{ dataFolder + "/GenXPassword.lock" };
     onlyInstance.setStaleLockTime(0);
-    // Other errors, such as a read-only home, are no reason not to start.
-    if (!onlyInstance.tryLock(0) && onlyInstance.error() == QLockFile::LockFailedError) {
+    if (isTaken(onlyInstance)) {
         applyLanguage(settings.indexLanguage);
         applyTheme(settings.indexTheme);
         QMessageBox::warning(nullptr,

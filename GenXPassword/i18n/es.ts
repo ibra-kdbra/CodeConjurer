@@ -294,6 +294,10 @@ No se puede iniciar otra instancia.</translation>
         <translation>Advertencia</translation>
     </message>
     <message>
+        <source>The settings could not be saved to %1.</source>
+        <translation>No se pudo guardar la configuración en %1.</translation>
+    </message>
+    <message>
         <source>Could not load translation file.</source>
         <translation>No se pudo cargar el archivo de traducción.</translation>
     </message>

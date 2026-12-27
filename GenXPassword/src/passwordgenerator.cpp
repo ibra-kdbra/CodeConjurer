@@ -5,6 +5,7 @@
 
 #include <QGridLayout>
 #include <QHBoxLayout>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QLocale>
@@ -142,6 +143,28 @@ void PasswordGenerator::configureWidgets()
     separatorLineEdit->setMaxLength(static_cast<int>(genx::MAX_SEPARATOR_BYTES / 4));
     wordListLabel->setAlignment(Qt::AlignCenter);
     wordListLabel->setWordWrap(true);
+
+    for (QLineEdit *const edit: { addCharsLineEdit, removeCharLineEdit, separatorLineEdit })
+        edit->installEventFilter(this);
+    passwordLengthSpinBox->installEventFilter(this);
+}
+
+// A text field takes Ctrl+C and Ctrl+X for itself even if nothing is selected in it, and then nothing would happen.
+// Without a selection they mean the password, as everywhere else in the window.
+bool PasswordGenerator::eventFilter(QObject *const watched, QEvent *const event)
+{
+    if (event->type() == QEvent::ShortcutOverride) {
+        const QKeyEvent *const key{ static_cast<QKeyEvent *>(event) };
+        const QLineEdit *edit{ qobject_cast<QLineEdit *>(watched) };
+        if (edit == nullptr)
+            edit = watched->findChild<QLineEdit *>();
+        if ((key->matches(QKeySequence::Copy) || key->matches(QKeySequence::Cut))
+                && edit != nullptr && !edit->hasSelectedText()) {
+            event->ignore();
+            return true;
+        }
+    }
+    return Window::eventFilter(watched, event);
 }
 
 void PasswordGenerator::createUi()

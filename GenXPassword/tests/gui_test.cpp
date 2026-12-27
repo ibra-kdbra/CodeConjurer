@@ -10,9 +10,11 @@
 #include <QContextMenuEvent>
 #include <QFile>
 #include <QLabel>
+#include <QLibraryInfo>
 #include <QLineEdit>
 #include <QLocale>
 #include <QMenu>
+#include <QMessageBox>
 #include <QProgressBar>
 #include <QSettings>
 #include <QSignalSpy>
@@ -278,6 +280,93 @@ TEST_F(Gui, ShortcutsWorkAfterTypingInAField)
 }
 
 // The menu that Qt offers for a text field copies on its own, and nothing would clear the clipboard afterwards.
+// With other text on the clipboard and without a new password in between.
+TEST_F(Gui, CopyInAFieldWithoutASelectionMeansThePassword)
+{
+    click("generate");
+    const QString made{ password() };
+    for (const char *const name: { "add", "remove", "length" }) {
+        SCOPED_TRACE(name);
+        QWidget *const field{ child<QWidget>(name) };
+        field->setFocus();
+        QTest::keyClicks(field, "2");
+        QApplication::clipboard()->setText("other");
+        QTest::keyClick(field, Qt::Key_C, Qt::ControlModifier);
+        EXPECT_EQ(clipboardText(), made);
+    }
+    // Selected text of a field is still copied and cut as usual.
+    QLineEdit *const edit{ child<QLineEdit>("add") };
+    edit->setText("xyz");
+    edit->setFocus();
+    edit->selectAll();
+    QTest::keyClick(edit, Qt::Key_X, Qt::ControlModifier);
+    EXPECT_EQ(clipboardText(), "xyz");
+    EXPECT_EQ(edit->text(), "");
+    EXPECT_EQ(password(), made);
+    QTest::keyClick(edit, Qt::Key_X, Qt::ControlModifier);
+    EXPECT_EQ(clipboardText(), made);
+    EXPECT_EQ(password(), "");
+}
+
+TEST_F(Gui, SaysThatTheSettingsCannotBeSaved)
+{
+    QFile file{ folder.filePath("file") };
+    ASSERT_TRUE(file.open(QFile::WriteOnly));
+    fileName = folder.filePath("file/Settings.ini");
+    open(Settings{ });
+    QString shown;
+    QTimer::singleShot(0, [&shown] {
+        if (QMessageBox *const box{ qobject_cast<QMessageBox *>(QApplication::activeModalWidget()) }) {
+            shown = box->text();
+            box->close();
+        }
+    });
+    window->close();
+    EXPECT_TRUE(shown.contains("could not be saved")) << qPrintable(shown);
+    EXPECT_FALSE(window->isVisible());
+}
+
+// Two entries with the same underlined letter: the key would only mark them, one after the other.
+TEST_F(Gui, UnderlinedLettersOfAMenuAreUnique)
+{
+    for (int language{ 0 }; language < languageCount(); ++language) {
+        SCOPED_TRACE(language);
+        Settings settings;
+        settings.indexLanguage = language;
+        open(settings);
+        for (const QMenu *const menu: window->findChildren<QMenu *>()) {
+            QStringList letters;
+            for (const QAction *const action: menu->actions()) {
+                const QString letter{ QKeySequence::mnemonic(action->text()).toString() };
+                if (!letter.isEmpty()) {
+                    EXPECT_FALSE(letters.contains(letter)) << qPrintable(action->text());
+                    letters.append(letter);
+                }
+            }
+        }
+    }
+}
+
+TEST_F(Gui, FindsTheTextsOfQtUnderBothNames)
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    const QString source{ QLibraryInfo::path(QLibraryInfo::TranslationsPath) + "/qtbase_fr.qm" };
+#else
+    const QString source{ QLibraryInfo::location(QLibraryInfo::TranslationsPath) + "/qtbase_fr.qm" };
+#endif
+    if (!QFile::exists(source))
+        GTEST_SKIP() << "the translations of Qt are not installed";
+    for (const char *const name: { "qtbase_fr.qm", "qt_fr.qm" }) {
+        SCOPED_TRACE(name);
+        const QTemporaryDir texts;
+        QTranslator translator;
+        EXPECT_FALSE(loadTextsOfQt(translator, "fr", texts.path()));
+        ASSERT_TRUE(QFile::copy(source, texts.filePath(name)));
+        EXPECT_TRUE(loadTextsOfQt(translator, "fr", texts.path()));
+        EXPECT_EQ(translator.translate("QWidgetTextControl", "Select All"), QString::fromUtf8("Tout sélectionner"));
+    }
+}
+
 TEST_F(Gui, ContextMenuOfThePasswordUsesTheClipboardGuard)
 {
     click("show");

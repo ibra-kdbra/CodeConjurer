@@ -5,6 +5,7 @@
 #include <QActionGroup>
 #include <QApplication>
 #include <QCloseEvent>
+#include <QDir>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMenu>
@@ -15,6 +16,8 @@ namespace {
 
 // 0: never
 constexpr int CLIPBOARD_SECONDS[]{ 10, 30, 60, 0 };
+
+constexpr int TRAY_WATCH_MS{ 3000 };
 
 } // namespace
 
@@ -49,6 +52,8 @@ void Window::closeEvent(QCloseEvent *const event)
         saveSettings();
         hide();
         event->ignore();
+        trayWasMissing = false;
+        trayWatch.start(TRAY_WATCH_MS);
         if (!trayMessageShown)
             notify(tr("%1 keeps running in the tray. To quit it, right-click the tray icon and select \"Quit\".")
                        .arg(QApplication::applicationName()));
@@ -71,8 +76,11 @@ void Window::quit()
 {
     // Since Qt 6, QApplication::quit() closes the windows first and gives up if one of them refuses.
     quitting = true;
-    saveSettings();
+    const bool saved{ saveSettings() };
     emit aboutToQuit();
+    if (!saved && !sessionEnding)
+        QMessageBox::warning(this, tr("Warning"), tr("The settings could not be saved to %1.")
+                                                      .arg(QDir::toNativeSeparators(settingsFileName)));
     QApplication::quit();
 }
 
@@ -336,6 +344,7 @@ void Window::connectSignals()
     });
 
     if (myTrayIcon != nullptr) {
+        connect(&trayWatch, &QTimer::timeout, this, &Window::showIfTrayIsLost);
         connect(myTrayIcon, &QSystemTrayIcon::activated, this, [this] (QSystemTrayIcon::ActivationReason reason) {
             if (reason == QSystemTrayIcon::Trigger)
                 showWindow();
@@ -353,11 +362,28 @@ void Window::showWindow()
     activateWindow();
 }
 
-void Window::saveSettings()
+void Window::showIfTrayIsLost()
+{
+    if (isVisible() || !startedWithTray) {
+        trayWatch.stop();
+        return;
+    }
+    // One look may fall into the moment in which the desktop starts its panel anew.
+    const bool missing{ !QSystemTrayIcon::isSystemTrayAvailable() };
+    if (missing && trayWasMissing) {
+        trayWatch.stop();
+        showWindow();
+    }
+    trayWasMissing = missing;
+}
+
+bool Window::saveSettings()
 {
     emit aboutToSaveSettings();
-    if (!settings.save(settingsFileName))
-        qWarning("GenXPassword: cannot save the settings to %s", qUtf8Printable(settingsFileName));
+    if (settings.save(settingsFileName))
+        return true;
+    qWarning("GenXPassword: cannot save the settings to %s", qUtf8Printable(settingsFileName));
+    return false;
 }
 
 void Window::changeLanguage(int index)
