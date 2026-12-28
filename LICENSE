@@ -29,7 +29,7 @@ Scope. "The Software" above means:
     Kalman-Filtering-Simulation/, KeyToValue/, Matrix_ScreenSaver/,
     NaiveCircuitSimulator/, Pipes_ScreenSaver/, POng/,
     Regular_Expression_Convertors/, staticpagegen/, SystemMonitor/,
-    Thread_Pool/ and Tokenizer_tok/
+    Terminal_File_Manager/, Thread_Pool/ and Tokenizer_tok/
 
 This repository also contains projects by other authors. Every other directory
 is covered only by the license file it contains, if any. Bundled libraries,

@@ -1,0 +1,72 @@
+# Mistakes that are easy to make in a file manager, and the tests that find them.
+# Form: mistake | Suite.Test Suite.Test ...     check_pitfalls.cmake makes sure that every test named here exists.
+
+## The selection
+A command in an empty directory reads outside of the list | RmCommand.InAnEmptyDirectoryIsAMessage Situation.RmInAnEmptyDirectory
+Nothing is selected after the last entry was deleted | RmCommand.TheLastEntryOfTheListSelectsTheOneBefore Situation.TheLastEntryOfTheListIsDeleted
+Down in an empty directory leaves the list | Browsing.MovingStopsAtTheEnds
+After a rename the next command meets another file | RenameCommand.ThenTheNextCommandMeansTheSameEntry Situation.AfterARenameTheNextCommandMeansTheSameEntry
+A change by another program moves the selection to another entry | Selection.StaysOnItsEntryWhenTheListChanges
+A command works on what is selected when it runs instead of what was visible when it was typed | RmCommand.WorksOnTheEntryThatWasVisibleWhenItWasEntered
+Invisible entries stay marked and are deleted with the others | Selection.HiddenEntriesComeAndGo
+A directory that cannot be read for a moment loses the selection and the marks | Selection.SurvivesAMomentWithoutTheList
+An action that ends in the background changes the marks of another directory | Work.MarksInAnotherDirectoryStay
+The selected entry is outside of the window, also after a change of size | Scrolling.KeepsANeighbourOnBothSidesVisible Situation.ASmallerTerminalStillShowsTheSelection
+
+## Data
+Renaming replaces an existing file without a question | Rename.OntoAnExistingEntry RenameCommand.DoesNotReplaceWithoutAQuestion Situation.RenameToAnExistingName
+Another program creates the target between the check and the action | Move.ATargetThatAppearsMeanwhileStays
+A name is cut at the first space | RenameCommand.EveryCharacterCounts Situation.ANameWithSpaces
+Some characters are ignored while typing | RenameCommand.EveryCharacterCounts Situation.EveryCharacterOfANameArrives
+Deleting a link deletes what it leads to | Remove.WholeTreesButNotWhatLinksLeadTo TrashCan.LinksAreThrownAwayAsLinks
+A directory is copied into itself until the disk is full | IntoItself.IsRefusedAndNothingIsCreated Copy.ATargetThatIsInsideTheSourceEndsIt
+What is deleted has only the name of the entry that was seen | DeleteCommand.SparesWhatHasTakenThePlace
+Half of a directory is deleted before something in it prevents the rest | Remove.WhatCanBeForeseenPreventsIt Remove.ADirectoryThatMayNotBeChangedPreventsIt
+A directory that is mounted inside of the deleted one is emptied as well | Remove.StopsBeforeAnotherFileSystem Remove.StopsBeforeADirectoryThatIsMountedTwice
+A move to another file system loses the original although the copy failed | Move.EveryStepMayFailOnce Move.ACopyThatDiffersIsNoticed FullDisk.NothingIsLostAndNothingIsLeft
+The original is removed before the copy is on the disk | Move.TheCopyIsOnTheDiskBeforeTheOriginalGoes
+An error that is reported only when a file is closed is ignored | Copy.AnErrorWhenClosingIsAnError
+What was added during a move disappears with the original | Move.WhatIsAddedWhileCopyingIsNotLost
+What another program writes into a new copy is removed with it when the move fails | Move.WhatOthersWriteIntoTheCopyIsNotLost
+Without the system call for it, renaming replaces what appears at the same moment | Move.WithoutTheSpecialCallNothingOfOthersIsLost
+Attributes and access control lists are lost without a word | Copy.KeepsExtendedAttributes Copy.WhatAFileSystemDoesNotKnowIsNamed
+A cancelled copy leaves half a file under the final name | Cancel.LeavesTheOriginalAndNoHalfCopy Work.IsCancelledByEscape
+The end of the program leaves half a copy | Ending.AnActionThatIsInterruptedLeavesTheOriginal Ending.AClosedTerminalLeavesNoHalfCopy
+A limit for the size of files ends the program in the middle of a copy | Situation.AFileThatWouldBecomeTooLarge
+Changing only the case fails or replaces the file on file systems that ignore case | Rename.OnlyTheCase
+Taking back replaces what has the old name now | TakingBack.IfThePlaceIsTaken
+A change can never be taken back because its place was missing once | TakingBack.IfTheOldDirectoryIsMissing
+After a move to another file system the changes before it cannot be taken back | UndoKey.StepsBeforeAMoveToAnotherFileSystem
+A key that was meant for the list answers a question that has just appeared | Work.AQuestionThatAppearsSuddenlyIsNotAnsweredByAccident Work.AQuestionThatWasWaitingIsNotAnsweredByTheNextKey
+The answer to one question deletes something, because another question has taken its place | Work.TheQuestionBeforeDeletingWaitsForItsTurn Work.TheQuestionBeforeDeletingDoesNotInterruptASearch
+Pasted text is taken for commands | Keys.EndTheProgram Typing.AThousandPastedCharacters Keys.APasteWithAPauseStaysAPaste
+
+## Reasons and unusual files
+One reason for all errors | Rename.ReasonsAreThoseOfTheSystem Situation.RenameAFileToTheNameOfADirectory
+A directory without the permission to read or to enter ends the program | Situation.ADirectoryThatMayBeEnteredButNotRead Situation.AParentThatMayNotBeEntered Refresh.WithoutPermissionToListOrToEnter
+A directory that may be read but not entered is a trap without a way back | Browsing.NoWayLeadsToADirectoryThatMayNotBeEntered Refresh.DoesNotLeadToADirectoryThatMayNotBeEntered Start.NotInADirectoryThatMayNotBeEntered Situation.AStartThatMayNotBeEntered TakingBack.IfADirectoryMayNotBeEntered
+A link is called broken although only a permission is missing | LinksThatCannotBeFollowed.ShowTheReasonEverywhere EntryDetails.WhyALinkCannotBeFollowed Refresh.FindsWhyALinkCannotBeFollowed Situation.ALinkIntoADirectoryThatMayNotBeEntered
+Too few file handles end the program or leave half a copy | Situation.FewFileHandles Trees.DeeperThanTheNumberOfOpenFiles
+A long name pushes the reason or the consequence off the line | Picture.LongNamesDoNotPushAwayTheReasonOrTheConsequence
+The current directory disappears | Refresh.TheDirectoryDisappears Situation.TheCurrentDirectoryIsDeletedByAnotherProgram
+One link that points to itself makes a directory unreadable | Situation.ALinkThatPointsToItself EntryDetails.KindsSignsAndPermissions
+Links look like ordinary files | Situation.LinksCanBeRecognised
+A pipe or a device is opened for the preview and blocks | PreviewOf.PipesSocketsAndDevicesAreNeverOpened PreviewOf.AFileThatHasBecomeAPipeDoesNotBlock
+A huge file is read completely for the preview | PreviewOf.AHugeFileCostsNothing Situation.FilesOfAHundredGigabytes
+Two names that look the same cannot be told apart by a command | OtherCommands.NamesThatLookTheSame
+
+## The terminal
+Letters outside ASCII are unreadable | Situation.LettersOutsideAscii Typing.LettersOutsideAsciiInSinglePieces
+Control characters in names or files reach the terminal | Picture.LongNamesStayInTheirLineAndKeepTheEnding Picture.PreviewOfText
+Long names use several lines | Situation.LongNamesUseOneLine Rules.HoldInEverySize
+A change of size is ignored during a command | Situation.ANewSizeWhileTypingACommand
+A long command line shows something else than what is executed | TypedLine.WhatIsShownIsWhatIsExecuted Situation.ACommandLongerThanTheLine
+Endless loop when the input ends | Situation.TheInputIsNoTerminalOrEnds
+A shell that was killed keeps the terminal, and no key arrives any more | OtherPrograms.AKilledShellDoesNotKeepTheTerminal
+The terminal stays in disorder after a signal | Ending.EveryWayGivesTheTerminalBack Session.GivesTheTerminalBackBeforeASignalEndsTheProgram
+A signal does not end the program while the terminal takes nothing | Session.OneSignalIsEnoughIfTheTerminalTakesNothing
+A stopped program stays stopped when the shell ends it | Session.EndsInTheBackgroundInsteadOfStoppingAgain
+Old characters stay because the terminal joins emoji to one | Painter.NothingOldRemainsWhereTheTerminalJoinsCharacters
+Ctrl-C, Ctrl-\ or Ctrl-Z in an editor also ends or stops the file manager later | OtherPrograms.SignalsFromTheKeyboardEndOnlyThem OtherPrograms.StoppedTogetherAndContinued
+A file name is taken for an option or a shell command by the editor | OtherPrograms.TheEditorGetsTheRightFile OtherCommands.Programs
+A file name is taken for an address by the desktop | OtherCommands.OpenTakesANameForNothingElse

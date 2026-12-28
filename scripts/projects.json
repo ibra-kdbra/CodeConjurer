@@ -220,6 +220,18 @@
       ]
     },
     {
+      "dir": "Terminal_File_Manager",
+      "title": "Terminal File Manager",
+      "category": "tools",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "tfm: three columns, preview, copying in the background, trash and undo. Needs only the C++ standard library.",
+      "tech": "C++17",
+      "programs": [
+        "tfm"
+      ]
+    },
+    {
       "dir": "Atari-Games",
       "title": "Atari games",
       "category": "games",

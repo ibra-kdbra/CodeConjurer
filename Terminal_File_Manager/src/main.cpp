@@ -1,183 +1,140 @@
-#include <filesystem>
-#include <fstream>
-#include <locale>
-#include <ncurses.h>
+#include <fcntl.h>
+#include <pwd.h>
+#include <signal.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
-#include "./cmd_loop.hpp"
-#include "./file_manager.hpp"
-#include "./fs_utils.hpp"
-#include "./ncurses_app.hpp"
+#include <cerrno>
+#include <cstdlib>
+#include <cstring>
+#include <exception>
+#include <iostream>
+#include <memory>
+#include <string>
+#include <string_view>
+#include <system_error>
+#include <vector>
 
-namespace fs = std::filesystem;
+#include "interactive.hpp"
+#include "options.hpp"
+#include "start.hpp"
+#include "term/terminal_type.hpp"
+#include "term/text.hpp"
 
-int main()
-{
-   setlocale(LC_ALL, "");
+namespace {
 
-   NcursesApp app{};
-   start_color();
-   init_pair(1, COLOR_CYAN, 0);  // color for directories
-   init_pair(2, COLOR_GREEN, 0); // color for links
-   init_pair(3, COLOR_RED, 0);   // color for errors
+constexpr int status_failure = 1;
+constexpr int status_wrong_use = 2;
 
-   FileManager fm{ stdscr };
-   // Vectors to hold the content of the previous, current and selected directory
-   vector<FileItem> prev_dir_files{};
-   vector<FileItem> dir_files{};
-   vector<FileItem> selected_dir_files{};
+int complain(const std::string& message, int status) {
+    std::cerr << "tfm: " << message << "\n";
+    return status;
+}
 
-   int selected = 0;
-   int begin    = 0;
+std::string variable(const char* name) {
+    const char* value = std::getenv(name);
+    return value ? value : "";
+}
 
-   while (true)
-   {
-      // Get content of previous directory
-      Err prev_dir_e = get_dir_content(prev_dir_files, "..");
-      if (prev_dir_e == Err::PermissionDenied)
-         wprintw(fm.prev_win.getwin(), "Permission denied");
-      else
-         print_dir_content(prev_dir_files, fm.prev_win.getwin());
+int write_output(std::string_view text) {
+    while (!text.empty()) {
+        const ssize_t written = write(STDOUT_FILENO, text.data(), text.size());
+        if (written < 0 && errno == EINTR) continue;
+        if (written < 0) return complain(std::string("writing the output: ") + std::strerror(errno), status_failure);
+        text.remove_prefix(static_cast<std::size_t>(written));
+    }
+    return 0;
+}
 
-      // Get content of current directory
-      Err err = get_dir_content(dir_files);
-      if (err == Err::PermissionDenied)
-         wprintw(fm.cwd_win.getwin(), "Permission denied");
-      else
-         print_dir_content(dir_files, fm.cwd_win.getwin(), selected, begin);
+std::string home_directory() {
+    std::string home = variable("HOME");
+    if (home.empty() || home[0] != '/') {
+        const passwd* user = getpwuid(getuid());
+        home = user && user->pw_dir ? user->pw_dir : "";
+    }
+    return home.empty() || home[0] != '/' ? std::string() : files::normalized(home);
+}
 
-      // Get content of selected directory or file
-      if (dir_files.size() == 0)
-      {
-         wattron(fm.cwd_win.getwin(), COLOR_PAIR(3));
-         wprintw(fm.cwd_win.getwin(), "Empty");
-         wattroff(fm.cwd_win.getwin(), COLOR_PAIR(3));
-      }
-      else if (dir_files[size_t(selected)].type == FileType::Directory)
-      {
-         Err selected_err = get_dir_content(selected_dir_files, dir_files[size_t(selected)].name);
-         if (selected_err == Err::PermissionDenied)
-         {
-            wattron(fm.content_win.getwin(), COLOR_PAIR(3));
-            wprintw(fm.content_win.getwin(), "Permission denied");
-            wattroff(fm.content_win.getwin(), COLOR_PAIR(3));
-         }
-         else if (selected_dir_files.size() == 0)
-         {
-            wattron(fm.content_win.getwin(), COLOR_PAIR(3));
-            wprintw(fm.content_win.getwin(), "Empty");
-            wattroff(fm.content_win.getwin(), COLOR_PAIR(3));
-         }
-         else
-            print_dir_content(selected_dir_files, fm.content_win.getwin());
-      }
-      else if (dir_files[size_t(selected)].type == FileType::RegularFile)
-      {
-         std::ifstream file{ dir_files[size_t(selected)].name };
-         if (file.rdstate() == std::ios_base::failbit)
-            fm.display_err("Couldn't read the file");
-         else if (file.peek() == std::ifstream::traits_type::eof())
-         {
-            wattron(fm.content_win.getwin(), COLOR_PAIR(3));
-            wprintw(fm.content_win.getwin(), "Empty");
-            wattroff(fm.content_win.getwin(), COLOR_PAIR(3));
-         }
-         else
-         {
-            string line{};
-            while (std::getline(file, line))
-               wprintw(fm.content_win.getwin(), "%s\n", line.c_str());
-         }
-      }
+ui::Settings settings_from(const app::Options& options) {
+    ui::Settings settings;
+    settings.order = options.order;
+    settings.show_hidden = options.show_hidden;
+    settings.read_only = options.read_only;
+    settings.is_root = geteuid() == 0;
+    settings.home = home_directory();
+    // As the specification of the base directories says, a relative path does not count.
+    std::string data = variable("XDG_DATA_HOME");
+    if (data.empty() || data[0] != '/') data = settings.home.empty() ? "" : files::join(settings.home, ".local/share");
+    if (!data.empty()) settings.trash = files::join(data, "Trash");
+    settings.visual = variable("VISUAL");
+    settings.editor = variable("EDITOR");
+    if (const std::string shell = variable("SHELL"); !shell.empty()) settings.shell = shell;
+    settings.mask = umask(0);
+    umask(settings.mask);
+    return settings;
+}
 
-      refresh();
-      fm.refresh_fm();
+int run(const std::vector<std::string>& arguments) {
+    const app::ParsedOptions parsed = app::parse_options(arguments);
+    if (!parsed.error.empty()) return complain(parsed.error + "\nTry \"tfm --help\".", status_wrong_use);
+    const app::Options& options = parsed.options;
+    if (options.help) return write_output(app::help_text());
+    if (options.version) return write_output("tfm " TFM_VERSION "\n");
 
-      const int input = getch();
-      if (input == 'q')
-         break;
-      else if (input == ':')
-      {
-         // Erase anything that might be in the cmd_win
-         werase(fm.cmd_win.getwin());
-         // Display the prompt
-         wprintw(fm.cmd_win.getwin(), ": ");
-         wrefresh(fm.cmd_win.getwin());
-         // Get input
-         std::string cmd_str = cmd_loop(fm.cmd_win.getwin());
-         // Execute
-         Command cmd = exec_cmd(cmd_str, dir_files[size_t(selected)].name);
-         fm.erase_fm();
-         // Display err if necessary
-         if (cmd == Command::Quit)
-            break;
-         else if (cmd == Command::MissingArgs)
-            fm.display_err("Missing arguments");
-         else if (cmd == Command::PermissionDenied)
-            fm.display_err("Permission Denied");
-         else if (cmd == Command::Unknown)
-            fm.display_err("Unknown command");
-      }
-      else if (input == KEY_RESIZE)
-         fm.resize(stdscr);
-      // Trying to open when no directory exists in current location
-      // separated to reduce nesting
-      else if (input == KEY_RIGHT && dir_files.size() == 0)
-      {
-         fm.erase_fm();
-         fm.display_err("No directory to open");
-      }
-      else if (input == KEY_RIGHT)
-      {
-         fm.erase_fm();
-         if (dir_files[size_t(selected)].type == FileType::Directory)
-         {
-            try
-            {
-               fs::current_path(dir_files[size_t(selected)].name);
-               selected = 0;
-               begin    = 0;
-            }
-            catch (fs::filesystem_error& e)
-            {
-               fm.display_err("Error: Permission denied");
-            }
-         }
-         else
-         {
-            fm.display_err("Error: Not a directory");
-         }
-      }
-      else if (input == KEY_LEFT)
-      {
-         fm.erase_fm();
-         fs::current_path("..");
-         selected = 0;
-         begin    = 0;
-      }
-      else if (input == KEY_DOWN)
-      {
-         fm.erase_fm();
-         if (size_t(selected) < dir_files.size() - 1)
-         {
-            int maxy = getmaxy(fm.cwd_win.getwin());
-            ++selected;
-            if (selected - begin >= maxy)
-               ++begin;
-         }
-      }
-      else if (input == KEY_UP)
-      {
-         fm.erase_fm();
-         if (size_t(selected) > 0)
-         {
-            --selected;
-            if (selected - begin < 0)
-               --begin;
-         }
-      }
-      else
-      {
-         fm.erase_fm();
-      }
-   }
+    if (!isatty(STDIN_FILENO)) return complain("standard input is not a terminal", status_wrong_use);
+    if (!isatty(STDOUT_FILENO)) return complain("standard output is not a terminal", status_wrong_use);
+    term::TerminalType terminal = term::examine_terminal(variable("TERM"), term::terminfo_directories());
+    if (!terminal.usable) return complain(terminal.problem, status_wrong_use);
+    if (options.no_color || !variable("NO_COLOR").empty()) terminal.colors = term::ColorDepth::none;
+
+    const auto os = std::make_shared<files::Os>();
+    app::Start start;
+    try {
+        start = app::find_start(*os, options.path, variable("PWD"));
+    } catch (const files::Failure& failure) {
+        return complain("\"" + term::visible(failure.entry) + "\": " + failure.reason(), status_wrong_use);
+    }
+
+    // Opened now, so that a mistake is noticed at the start. The path may be relative, and what it contains stays until
+    // there is something to write.
+    files::Handle cwd_file;
+    if (!options.cwd_file.empty()) {
+        cwd_file = files::Handle(os->open_at(AT_FDCWD, options.cwd_file, O_WRONLY | O_CREAT | O_NOCTTY, 0600));
+        if (!cwd_file) {
+            const std::string reason = std::strerror(errno);
+            return complain("\"" + term::visible(options.cwd_file) + "\": " + reason, status_wrong_use);
+        }
+    }
+
+    const app::End end = app::run_interactive(os, settings_from(options), std::move(start), terminal.colors);
+    if (cwd_file) {
+        const bool emptied = os->set_size(cwd_file.get(), 0) == 0 || errno == EINVAL;  // not possible for a pipe
+        const std::string& path = end.directory;
+        std::size_t written = 0;
+        while (emptied && written < path.size()) {
+            const ssize_t count = os->write_some(cwd_file.get(), path.data() + written, path.size() - written);
+            if (count <= 0) break;
+            written += static_cast<std::size_t>(count);
+        }
+        if (!emptied || written < path.size()) {
+            const std::string reason = std::strerror(errno);
+            return complain("\"" + term::visible(options.cwd_file) + "\": " + reason, status_failure);
+        }
+    }
+    return end.status;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    signal(SIGPIPE, SIG_IGN);
+    try {
+        return run(std::vector<std::string>(argv + 1, argv + argc));
+    } catch (const files::Failure& failure) {
+        return complain("\"" + term::visible(failure.entry) + "\": " + failure.reason(), status_failure);
+    } catch (const std::system_error& error) {
+        return complain(error.what(), status_failure);  // the system refuses something necessary, for example a pipe
+    } catch (const std::exception& error) {
+        return complain(std::string("internal error: ") + error.what(), status_failure);
+    }
 }

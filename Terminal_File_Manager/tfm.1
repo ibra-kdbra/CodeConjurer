@@ -1,0 +1,204 @@
+.TH TFM 1 2026-12-27 "tfm 1.0.0" "User Commands"
+.SH NAME
+tfm \- file manager for the terminal with three columns
+.SH SYNOPSIS
+.B tfm
+.RI [ OPTIONS ]
+.RI [ PATH ]
+.SH DESCRIPTION
+.B tfm
+shows the parent directory, the current directory with a selected entry,
+and what is behind this entry: the beginning of a file or the content of a
+directory.
+The arrow keys walk through the tree, and short commands rename, copy,
+move and delete.
+.PP
+.I PATH
+is a directory, or a file that is then selected in its directory.
+Without it, the current directory is shown.
+.PP
+Nothing is replaced or removed for good without a question.
+The command
+.B rm
+moves to the trash, and the key
+.B u
+takes changes back.
+.SH OPTIONS
+.TP
+.BR \-a ", " \-\-all
+Show entries that begin with a dot.
+This is the default.
+.TP
+.B \-\-no\-hidden
+Hide them.
+.TP
+.BI \-\-sort " KEY"
+.BR name " (default), " size ", " time ", " type " or " bytes .
+The largest and the newest entries come first.
+.TP
+.B \-\-reverse
+Reverse the order.
+.TP
+.BI \-\-cwd\-file " FILE"
+Write the last directory to
+.I FILE
+at the end, so that a shell function can change to it.
+.TP
+.B \-\-no\-color
+Use no colours.
+.TP
+.B \-\-read\-only
+Switch off everything that changes something or starts an editor, a shell
+or the program of the desktop.
+Files are shown with
+.BR less .
+.TP
+.BR \-h ", " \-\-help
+Show the options.
+.TP
+.B \-\-version
+Show the version.
+.SH KEYS
+.TP
+.BR Up ", " Down ", " k ", " j ", " PageUp ", " PageDown ", " Home ", " End ", " g ", " G
+Select an entry.
+.TP
+.BR Right ", " Enter ", " l
+Open a directory, or a file with the editor.
+.TP
+.BR Left ", " Backspace ", " h
+Go to the parent directory.
+.TP
+.BR ~ ", " \-
+Go to the home directory, or to the directory before.
+.TP
+.B .
+Show or hide entries that begin with a dot.
+.TP
+.BR / ", " n ", " N
+Search, next match, previous match.
+.TP
+.B f
+Show only entries that contain a text.
+.B Esc
+ends this.
+.TP
+.B Space
+Mark an entry.
+The next command works on all marked entries.
+.TP
+.B s
+Change the order.
+.TP
+.B u
+Take the last change back.
+.TP
+.BR r ", " F5
+Read the directory again.
+.TP
+.B :
+Open the command line.
+.TP
+.B Esc
+Cancel a running action, end the filter, remove the marks.
+.TP
+.BR ? ", " F1
+Show the help.
+.TP
+.BR q ", " Ctrl\-C
+End.
+.SH COMMANDS
+Everything after the command and one space is the argument, exactly as typed.
+Quotation marks around the whole allow spaces at its beginning and end.
+.TP
+.BR rm ", " remove
+Move the selected or marked entries to the trash.
+.TP
+.B delete
+Remove them for good, after a question.
+.TP
+.BI rename " NAME"
+Give the entry a new name in the same directory.
+.TP
+.BI mkdir " NAME" "\fR, \fPtouch" " NAME"
+Create a directory or an empty file.
+.TP
+.BI cp " TARGET" "\fR, \fPmv" " TARGET"
+Copy or move the selected or marked entries, into
+.I TARGET
+if that is a directory.
+.TP
+.BR cd " [\fIPATH\fR]"
+Go to another directory.
+.TP
+.BI chmod " MODE"
+Set the permissions, given as
+.B 644
+or
+.BR u+x,go\-w .
+.TP
+.BR sort " \fIKEY\fR [" reverse ]
+Set the order.
+.TP
+.BI set " SETTING..."
+.BR hidden ", " dirsfirst " or " bytes ,
+with
+.B no
+in front to switch off.
+.TP
+.BR edit ", " open ", " shell
+Run the editor, the default program of the desktop, or a shell.
+.TP
+.BR undo ", " messages ", " help ", " quit
+Take back, show earlier messages, show the help, end.
+.SH EXIT STATUS
+.TP
+.B 0
+Normal end.
+.TP
+.B 1
+The program could not go on, for example because the terminal has disappeared.
+.TP
+.B 2
+Wrong use,
+.I PATH
+cannot be opened, or there is no terminal.
+.SH ENVIRONMENT
+.TP
+.BR VISUAL ", " EDITOR
+The editor, with arguments if necessary.
+Without them
+.B less
+is used.
+.TP
+.B SHELL
+The program for the command
+.BR shell .
+.TP
+.B XDG_DATA_HOME
+Contains the trash; the default is
+.IR ~/.local/share .
+.TP
+.B NO_COLOR
+If it is not empty, no colours are used.
+.SH FILES
+.TP
+.I ~/.local/share/Trash
+Deleted entries, as described by the trash specification of freedesktop.org.
+.TP
+.IR .Trash /\fINUMBER\fR ", " .Trash\-\fINUMBER\fR
+The same at the top of other file systems, with the number of the user.
+.TP
+.I .tfm\-*
+A copy that is not finished yet.
+If it stays behind after a power failure, it may be deleted.
+.SH EXAMPLES
+.TP
+.B tfm \-\-sort time ~/Downloads
+Show the newest files first.
+.TP
+.B tfm \-\-read\-only /var/log
+Look at log files without the risk to change something.
+.SH SEE ALSO
+.BR ls (1),
+.BR less (1)
