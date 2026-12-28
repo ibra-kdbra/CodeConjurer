@@ -322,11 +322,26 @@ best 3 of 4d6
 
 #
 
-### [Dump C](./Dump_c%2B%2B)
+### [Dump C++](./Dump_c%2B%2B)
 
-*Dump C++ Itanium [ABI](https://en.wikipedia.org/wiki/Application_binary_interface) from [ELF](https://en.wikipedia.org/wiki/Executable_and_Linkable_Format) objects.*
+`abidump` shows what a compiled C++ library still knows about its source code: symbols, virtual tables with the function in every slot, and classes with their base classes. `diff` compares two versions of a library and tells which changes break the programs that use it. It reads ELF files, also those built for other machines, and never runs them.
 
-A tool used to inspect C++ binaries for debug symbols ([Learn more](https://en.wikipedia.org/wiki/Debug_symbol)) and virtual function tables ([Learn more](https://en.wikipedia.org/wiki/Virtual_method_table)) information.
+For `struct Car : Vehicle, Radio` in a library, `abidump libfleet.so vtables Car --ids` prints:
+
+```text
+VTable for Car:
+    [0] Car::~Car() [complete]
+    [1] Car::~Car() [deleting]
+    [2] Car::wheels() const
+    [3] Vehicle::name() const
+    [4] Car::tune(double)
+    [5] Car::open(int, bool)
+  Part for Radio, 16 bytes behind the start of the object:
+    [0] non-virtual thunk to Car::~Car() [complete]
+    [1] non-virtual thunk to Car::~Car() [deleting]
+    [2] non-virtual thunk to Car::tune(double)
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
