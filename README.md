@@ -303,12 +303,18 @@ std::cout << 6 *gcd* 4;       // 2
 
 ### [Design Patterns](./Design-Patterns)
 
-Implementation of the Design Patterns from the _book_:
+The 23 classic design patterns as small programs to build, run and take apart. `patterns` explains each one, when to use it and when not, shows a run with your own input, and names the shorter way that modern C++ offers. The header library `patternkit` contains tested parts for your own programs.
 
-"Design Patterns: Elements of Reusable Object-Oriented Software".
-
-All the design patterns are implemented in C++17.
-
+```console
+$ ./conjure run Design-Patterns patterns run strategy --amount 6 --till 4x2,3x4,1x5
+greedy  4 1 1        3 coins
+fewest  3 3          2 coins
+most    1 1 1 3      4 coins
+$ ./conjure run Design-Patterns patterns run interpreter --throw 'best 3 of 4d6' --at-least 15
+best 3 of 4d6
+  lowest 3, highest 18, mean 12.2446 (15869/1296)
+  at least 15: 300 of 1296, 23.15 %
+```
 
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
@@ -665,19 +671,26 @@ equivalent
 
 #
 
-### [Sfml Multithread Verlet](./SFML_Multithread_verlet/)
+### [SFML Multithread Verlet](./SFML_Multithread_verlet)
 
-Demonstrates a **multithreaded particle simulation** using the **Verlet integration** method for calculating particle motion, with optimized **collision detection** and interaction. It leverages [**SFML**](https://en.wikipedia.org/wiki/Simple_and_Fast_Multimedia_Library) for rendering and handling the GUI.
+Thousands of discs fall into a box, collide and pile up. Several threads share the work, and the result is the same down to the last bit for any number of them. The physics is a library without a window; around it there are a command line program, a benchmark and a live view (`./conjure run SFML_Multithread_verlet verlet-view`).
 
-**Key Features**:
-- Multithreading
-- Verlet Integration
-- Optimized Collision Detection
-- SFML (Simple and Fast Multimedia Library)
+<div align="center">
+<img alt="Thousands of coloured discs swash through a box and pile up at its walls" width="520" src="./SFML_Multithread_verlet/doc/jet.png">
+</div>
 
-&emsp; **Preview:**
-
-&emsp; <img src="./SFML_Multithread_verlet/images/image.png" width="400">
+```console
+$ ./conjure run SFML_Multithread_verlet verlet-run --discs 1500 --seconds 3
+scene            jet, seed 1, box 120 x 80, disc radius 0.5
+discs            1500 of 1500, 12.3 % of the box
+simulated time   3.000 s in 1440 steps
+threads          4
+kinetic energy   1988648.045
+potential energy 826709.035
+overlap          largest 0.01616, average 0.00160 diameters in 430 pairs
+largest speed    67.749
+checksum         238e17a64eb5f6ef
+```
 
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
