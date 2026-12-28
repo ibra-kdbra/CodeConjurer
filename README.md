@@ -770,11 +770,29 @@ A small POSIX shell script for generating C/C++ code structures, build system fi
 
 ### [Terminal File Manager](./Terminal_File_Manager)
 
-A terminal file manager implemented in C++20 using the [ncurses](https://www.gnu.org/software/ncurses/) library.
+`tfm` shows the directory, its parent and a preview side by side, and copies, moves, renames and deletes in the background while you go on working. Deleted files go to the trash of the desktop, almost everything can be undone, and an interrupted move never leaves you without a complete file.
 
-&emsp; **Preview:**
+```
+~/trip  5/10
+ music/                      │ 2 days.csv                  │ Train to Innsbruck  9:12, pl…
+ trip/                       │ 10 things to do before ….txt│ Hut booked until Sunday
+ .profile                    │ backup.sh*                  │
+                             │ map.pdf@!                   │ Bring:
+                             │ notes.txt                   │         - map 1:25000
+                             │ photos/                     │         - head lamp
+                             │ route.bin                   │         - größe Jacke, 2 Paa…
+                             │ songs@                      │
+                             │ tickets/                    │
+                             │ .settings                   │
+                             │                             │
+                             │                             │
+-rw-r--r-- anna users 129 2026-05-17 14:03
+```
 
-&emsp; <img alt="preview" src="./Terminal_File_Manager/screenshot/1.png" width="400"> 
+```bash
+./conjure run Terminal_File_Manager tfm ~/Documents
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
