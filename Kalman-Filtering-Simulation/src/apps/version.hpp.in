@@ -1,0 +1,7 @@
+#pragma once
+
+namespace kfs::apps {
+
+constexpr const char* version = "@PROJECT_VERSION@";
+
+}  // namespace kfs::apps

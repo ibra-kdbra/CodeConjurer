@@ -79,6 +79,25 @@
       ]
     },
     {
+      "dir": "Kalman-Filtering-Simulation",
+      "title": "Kalman Filtering Simulation",
+      "category": "engines",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Position and heading of a vehicle from GPS, gyroscope and beacons: linear, extended and unscented Kalman filters, compared with the truth over many runs.",
+      "tech": "C++17, Eigen, SDL2 (viewer)",
+      "apt": [
+        "libeigen3-dev"
+      ],
+      "apt_optional": [
+        "libsdl2-dev"
+      ],
+      "programs": [
+        "kfsim",
+        "kfview"
+      ]
+    },
+    {
       "dir": "JS-compiler",
       "title": "JavaScript compiler",
       "category": "languages",
