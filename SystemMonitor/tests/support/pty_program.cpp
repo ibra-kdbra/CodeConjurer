@@ -90,7 +90,10 @@ PtyProgram::PtyProgram(const ProgramSetup& setup)
         for (int target = 0; target < 3; ++target) close(target);
         int raw = 0;
         while (waitpid(program, &raw, setup.shell_takes_over ? WUNTRACED : 0) < 0 || WIFSTOPPED(raw)) {
-            if (!WIFSTOPPED(raw)) continue;
+            if (!WIFSTOPPED(raw)) {
+                if (errno == EINTR) continue;
+                _exit(124);  // never wait for ever, nobody would notice
+            }
             const int own = open("/dev/tty", O_RDWR);
             tcsetpgrp(own, getpgrp());
             close(own);
