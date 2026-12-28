@@ -1,0 +1,8 @@
+The first prime numbers, 1000 rows
+Powers of 3, 39 rows
+Triangular numbers, 1000 rows
+3 tables, 0 calculated
+primes, row 10: 29
+3 tables, 1 calculated
+a copy, written and read: 3 tables, 0 calculated
+guarded: you have no permission to read values in "Triangular numbers"

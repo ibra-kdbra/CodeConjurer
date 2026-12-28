@@ -1,175 +1,257 @@
-Design Patterns - Elements of Reusable Object-Oriented Software
-===
+# Design patterns in C++
 
-<!-- 
+The 23 classic object-oriented design patterns as small programs that you can build, run, change and take apart. There are three ways to use this project:
 
-this file should answer the following questions:
-1. Overview (explains what this specific project does)
+- **to learn**: `patterns` explains each pattern and runs an example of it with your own input;
+- **to teach**: every example prints the same bytes on each run, and each pattern has tests that notice when somebody breaks the code;
+- **to build**: the library [patternkit](kit/README.md) contains tested parts for your own programs, seven blocks for nine of the patterns.
 
-while the following questions seem to be common knowledge, it's better to include a brief explanation of them, to keep the reader on our page, and not lose them to the sea of wide internet...
-
-2. What are design patterns? [x]
-3. Why design patterns? [x]
-4. Who set them? [x]
-
-5. Contents of the folders?
-6. Requirements and build (dependencies)
-
-Due 2025, February 4th
- -->
-# Overview
-
-> _UNDER CONSTRUCTION_
-
-<img src="https://wiki.archiveteam.org/images/8/8b/Underconstruction.gif" width="200" alt="under constructon sign">
-
-- [Design Patterns - Elements of Reusable Object-Oriented Software](#design-patterns---elements-of-reusable-object-oriented-software)
-- [Overview](#overview)
-- [What, Why, and Who?](#what-why-and-who)
-  - [What are Design Patterns?](#what-are-design-patterns)
-  - [Why Design Patterns?](#why-design-patterns)
-  - [Who came up with Design Patterns?](#who-came-up-with-design-patterns)
-  - [References](#references)
-  - [Book Implemented](#book-implemented)
-- [What's inside](#whats-inside)
-- [Requirements and Build](#requirements-and-build)
-  - [How to build](#how-to-build)
-
-
-# What, Why, and Who?
-
-## What are Design Patterns?
-
-Design patterns are typical solutions to commonly occurring problems in software design. They are like pre-made blueprints that you can customize to solve a recurring design problem in your code.
-
-All patterns can be categorized by their _intent_, or purpose, for further reading please refer to [this](#references) section.
-
-## Why Design Patterns?
-
-Because design patterns are a toolkit of tried and tested solutions to common problems in software design.
-They're like learning color blends instead of just trying out every pair of colors to get a desired color (solution).
-
-## Who came up with Design Patterns?
-
- A history lesson here, 
- 
-**Short answer;** Erich Gamma, John Vlissides, Ralph Johnson, and Richard Helm, back in 1994.
-
-**Better answer:** 
- 
-Design patterns gained popularity in computer science after the book _Design Patterns: Elements of Reusable Object-Oriented Software_ was published in 1994 by the so-called "Gang of Four" (Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides), which is frequently abbreviated as "GoF".
-
-## References
-Learn more on design patterns at <a href="https://refactoring.guru/design-patterns">Refactoring.Guru</a> and <a href="https://en.wikipedia.org/wiki/Software_design_pattern">Wikipedia</a>.
-
-## Book Implemented
-This is my implementation of the Design Patterns from the book
-
-```text
-'Design Patterns: Elements of Reusable Object-Oriented Software'
-Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides
-ISBN 0-201-63361-2
-Copyright 1995
-21th Printing, November 2000
+```console
+$ patterns run strategy --amount 6 --till 4x2,3x4,1x5
+greedy  4 1 1        3 coins
+fewest  3 3          2 coins
+most    1 1 1 3      4 coins
+$ patterns run observer --stock 6 --book -2,+20 --trace
+~ the display is created
+~ the ledger is created
+~ the buyer is created
+~ the shelf tells listener 1 of 3 about -2
+stock 4
+~ the shelf tells listener 2 of 3 about -2
+~   the ledger notes booking 1
+~ the shelf tells listener 3 of 3 about -2
+order 16, fewer than 5 are left
+~   the buyer logs off until the delivery comes
+~ the buyer logs on again
+~ the shelf tells listener 1 of 3 about 20
+stock 24
+~ the shelf tells listener 2 of 3 about 20
+~   the ledger notes booking 2
+~ the shelf tells listener 3 of 3 about 20
+2 bookings: 2 sold, 20 delivered
+~ the buyer is destroyed
+~ the ledger is destroyed
+~ the display is destroyed
 ```
 
-The nice thing about the Design Patterns book is that it is... well... not complete :-) To come to a complete working implementation of all the Design Patterns presented in the book and be able to play with them, requires some extra coding.  The goal of this project is to actually provide the missing pieces and come to something that will compile and run cleanly.
+## Build
 
-On the following websites, I have found C++ code that helped me
-complete everything:
-
-* <http://www.c-jump.com/CIS75/Week11/>
-* <http://www.c-jump.com/Download/Patterns/Prototype/html/>
-* <https://code.google.com/p/basic-algorithm-operations/source/browse/trunk/DP>
-* <http://dislab.hufs.ac.kr/wiki/Lecture/Design_Pattern>
-* <http://blog.csdn.net/joey_zoy/article/details/5610810>
-* <https://github.com/wangqiang8511/C---Design-Patterns-Examples/>
-
-And here are some interesting slides that give some more explanation:
-
-* <http://www.cs.toronto.edu/~penny/teaching/csc407/>
-
-A more modern C++11 approach using Boost libraries was given in a talk by Tobias Darm given here:
-
-* <http://www.infoq.com/presentations/gof-patterns-c-plus-plus-boost>
-
-An interview from 2009 with the GoF authors is given here:
-
-* <http://www.informit.com/articles/article.aspx?p=1404056>
-
-A dependency analysis and refactoring of the Gang of Four examples can
-be found at
-
-* <https://github.com/zebmason/GoFRefactored/blob/master/README.md>
-
-# What's inside
-<!-- need to come up with a better title? -->
-Implemented Design Patterns so far:
-
-<details>
-<summary>Behavioral Patterns</summary>
-<ul>
-    <li>Chain of responsibility</li>
-    <li>Command</li>
-    <li>Iterator (aka Cursor)</li>
-    <li>Observer</li>
-    <li>Strategy</li>
-    <li>Template Method</li>
-</ul>
-</details>
-
-<details>
-<summary>Creational Patterns</summary>
-<ul>
-    <li>Abstract Factory</li>
-    <li>Builder</li>
-    <li>Factory Method</li>
-    <li>Prototype</li>
-</ul>
-</details>
-<!-- add maze thing -->
-
-<details>
-<summary>Foundation Classes</summary>
-<ul>
-</ul>
-</details>
-<!-- add content -->
-
-<details>
-<summary>Structural Patterns</summary>
-<ul>
-    <li>Adapter</li>
-</ul>
-</details>
-
-<br>
-
-# Requirements and Build
-
-Requirements:
-- Cmake
-- C++ compiler
-<!-- TODO: specify more, does it need some external library? -->
-
-## How to build
-Each category has its own cmake file, hence you will need to change directory to the desired category `cd`, run the following commands one by one:
+A compiler for C++17, CMake 3.16 or newer and, for the unit tests, GoogleTest. On Ubuntu 24.04:
 
 ```sh
-cd {Category_dir}/
+sudo apt install g++ make cmake libgtest-dev
 cmake -S . -B build
-cmake --build ./build
-...
+cmake --build build
+ctest --test-dir build
+build/bin/patterns list
 ```
-You can also use CMake's `-j N` option for parallel builds on `N` cores and `-v` for verbose builds:
+
+`ctest --test-dir` needs CMake 3.20; with an older version write `cd build && ctest`. Without another choice the build type is Release. Without GoogleTest everything is built except the unit tests, and CMake says so. These options may be useful:
+
+| Option | Effect |
+|---|---|
+| `-DCMAKE_BUILD_TYPE=Debug` | for a debugger |
+| `-DCMAKE_CXX_STANDARD=20` | another version of C++ |
+| `-DBUILD_SHARED_LIBS=ON` | shared instead of static libraries |
+| `-DBUILD_TESTING=OFF` | only the program, without tests, examples of the building blocks and benchmark |
+
+The same commands work inside each of the folders `behavioral`, `creational` and `structural`; the program then contains only the patterns of this folder.
+
+Installation of the program and of the headers of patternkit:
 
 ```sh
-cmake --build build -j 4 -v
+cmake --install build --prefix ~/.local
 ```
 
-<!-- TODO: specify what to run next -->
+## The patterns
 
-> [!NOTE]
-> Replace {Category_dir} with the actual directory name.
+| Pattern | In one line | Command |
+|---|---|---|
+| [Chain of Responsibility](behavioral/chain_of_responsibility.hpp) | a request goes from one handler to the next until one takes it | `patterns run chain-of-responsibility` |
+| [Command](behavioral/command.hpp) | a change is an object that can be kept, combined and undone | `patterns run command` |
+| [Interpreter](behavioral/interpreter.hpp) | each rule of a small language is a class, a sentence is a tree | `patterns run interpreter` |
+| [Iterator](behavioral/iterator.hpp) | walks through a collection without knowing how it is stored | `patterns run iterator` |
+| [Mediator](behavioral/mediator.hpp) | objects that depend on each other only talk to one in the middle | `patterns run mediator` |
+| [Memento](behavioral/memento.hpp) | saves the state of an object without showing what is in it | `patterns run memento` |
+| [Observer](behavioral/observer.hpp) | tells everybody who is interested that something has changed | `patterns run observer` |
+| [State](behavioral/state.hpp) | an object behaves differently in each state, one class for each | `patterns run state` |
+| [Strategy](behavioral/strategy.hpp) | one of several algorithms is chosen and handed over | `patterns run strategy` |
+| [Template Method](behavioral/template_method.hpp) | the order of the steps is fixed, derived classes fill them in | `patterns run template-method` |
+| [Visitor](behavioral/visitor.hpp) | adds computations to a fixed set of classes from outside | `patterns run visitor` |
+| [Abstract Factory](creational/abstract_factory.hpp) | creates parts that belong together, from one family at a time | `patterns run abstract-factory` |
+| [Builder](creational/builder.hpp) | one list of vehicles becomes a train or a sheet of figures | `patterns run builder` |
+| [Factory Method](creational/factory_method.hpp) | the class of a new object is decided somewhere else | `patterns run factory-method` |
+| [Prototype](creational/prototype.hpp) | new objects are made by copying a prepared one | `patterns run prototype` |
+| [Singleton](creational/singleton.hpp) | one object for the whole program, and why that is often a bad idea | `patterns run singleton` |
+| [Adapter](structural/adapter.hpp) | makes a class usable through an interface it was not written for | `patterns run adapter` |
+| [Bridge](structural/bridge.hpp) | what is drawn and how it is drawn, each in its own family of classes | `patterns run bridge` |
+| [Composite](structural/composite.hpp) | single things and groups of them are used in the same way | `patterns run composite` |
+| [Decorator](structural/decorator.hpp) | adds abilities to single objects by wrapping them | `patterns run decorator` |
+| [Facade](structural/facade.hpp) | one simple function in front of several complicated parts | `patterns run facade` |
+| [Flyweight](structural/flyweight.hpp) | many equal objects share one | `patterns run flyweight` |
+| [Proxy](structural/proxy.hpp) | a stand-in that controls the way to another object | `patterns run proxy` |
 
-<!-- TODO: README file for each category and then redirect reader to each build section of corresponding README -->
+The folder names lead to the explanations: [behavioral](behavioral/README.md), [creational](creational/README.md), [structural](structural/README.md). They are the same texts that `patterns show NAME` prints.
+
+## The program
+
+```console
+$ patterns --help
+usage: patterns list
+       patterns show NAME
+       patterns run NAME [options]
+       patterns run --all [--trace]
+       patterns --help | --version
+
+  list         all patterns: name, category, one line of explanation
+  show NAME    explanation of one pattern
+  run NAME     run its example; "patterns run NAME --help" lists the options
+  run --all    run all examples one after another
+  --trace      also show which objects are created, called and destroyed
+
+A unique beginning of a NAME is enough: "patterns run obs".
+
+exit status: 0 success, 1 wrong input of an example or output not written,
+             2 wrong command line
+```
+
+Each example except the one for Singleton has options for your own input. Wrong input leads to a message and a status:
+
+```console
+$ patterns run facade --help
+usage: patterns run facade [options]
+
+Facade: one simple function in front of several complicated parts
+
+  --data LINES  PLACE,VALUE in each line; lines are separated by ; or line ends
+                (default: north,3;south,4;north,5)
+  --style NAME  text or markdown (default: text)
+  --trace       also show which objects are created, called and destroyed
+  --help        this text
+$ patterns run facade --data "roof,-2.5;cellar,11;roof,4"
+roof    2 values  -2.5 to 4.0   mean 0.8
+cellar  1 value   11.0 to 11.0  mean 11.0
+$ patterns run facade --data "roof,-2.5;cellar"; echo "status $?"
+patterns: line 2: a comma between place and value is missing in "cellar"
+status 1
+$ patterns run obsever; echo "status $?"
+patterns: unknown pattern "obsever"; did you mean observer?
+status 2
+```
+
+`--trace` shows what happens behind the result. Its lines begin with `~`:
+
+```console
+$ patterns run chain --amount 450 --trace
+~ the team lead is created
+~ the department head is created
+~ the director is created
+~ the team lead passes the request on
+~   the department head approves
+450: approved by the department head
+~ the team lead is destroyed
+~ the department head is destroyed
+~ the director is destroyed
+```
+
+## Three examples
+
+A composite: a stage of the plan is asked for its hours in the same way as a single task, whatever it consists of.
+
+```console
+$ patterns run composite
+moving house, in turn   11 h
+  pack, at once         5 h
+    books               3 h
+    kitchen             5 h
+  drive                 2 h
+  unpack                4 h
+work 14 h, duration 11 h
+```
+
+A command: every change of a seating plan is an object, so that it can be taken back. The three commands between `party` and `end` are one step. The planner reads its commands from a file or, with `-`, from the standard input.
+
+```console
+$ printf 'seat 1 Anna\nparty\nswap 1 4\nseat 1 Ben\nseat 2 Clara\nend\nshow\nundo\nshow\n' | patterns run command --script -
+1 Ben, 2 Clara, 4 Anna
+1 Anna
+```
+
+A bridge: the same shapes are drawn by one of two targets, here with characters.
+
+```console
+$ patterns run bridge --target text
+.........
+.+-----+.
+.|     |.
+.+-----+.
+.........
+
+*........
+.**......
+...**....
+.....**..
+.......**
+```
+
+## Where to find what
+
+| Folder | Content |
+|---|---|
+| [behavioral](behavioral), [creational](creational), [structural](structural) | the patterns: for each one a header, a source file, the stored output and a test |
+| [common](common) | what the examples share: options, texts, point and rectangle, trace |
+| [kit](kit) | the building blocks, their examples, tests and benchmark |
+| [program](program) | the main function of `patterns` |
+| [tests](tests) | tests of the finished program, the documentation, the headers and the installation |
+
+To read an example, begin with its header: a comment at each class says which role it plays in the pattern. The function at the end of the source file runs the scene.
+
+## Building blocks
+
+| Block | What it does |
+|---|---|
+| `Signal`, `ConcurrentSignal` | calls connected functions; safe if they connect and disconnect meanwhile |
+| `History` | undo and redo with macros, a limit, merging of steps and a mark for the saved state |
+| `FactoryRegistry` | creates objects by a key |
+| `SharedStore`, `ConcurrentSharedStore` | equal values share one object |
+| `TransitionTable`, `StateMachine` | states and events as a table that can be checked for gaps |
+| `Cloneable` | a value with an object of any derived class, copied completely |
+| `Lazy`, `ConcurrentLazy` | a value that is created at its first use |
+
+[The page of patternkit](kit/README.md) describes them with examples and measured costs.
+
+## Tests
+
+`ctest --test-dir build` runs everything in less than a minute, without network and display:
+
+- the output of each example, compared byte by byte with a stored text;
+- unit tests for each pattern and each block. Some of them use random input with a fixed start and compare the result with a second, simpler calculation, for instance the chances of dice with all possible throws, one after another;
+- wrong and hostile input for each option;
+- mistakes that the compiler has to find, such as a second object of a singleton;
+- each header alone and included twice;
+- the installation, with a small project of its own that uses the installed package;
+- the commands, outputs and links of the README files.
+
+All tests also run clean with the address and undefined behaviour sanitizers:
+
+```sh
+cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all"
+cmake --build build-asan
+ctest --test-dir build-asan
+```
+
+The same holds for the thread sanitizer; write `-fsanitize=thread` instead.
+
+## Limits
+
+- Tested on Ubuntu 24.04 with GCC 13.3 and Clang 18.1. For Windows the project was only compiled, with MinGW-w64 (GCC 13), but never run. The code has provisions for MSVC and macOS, which are not tested.
+- The examples show patterns, not finished products: the seating plan has no window, the train is drawn with characters, and nobody hears the melody.
+- `patterns run flyweight` counts the waveforms and the numbers that stand for them in the melody. The names of the notes, the pointers and the table of the pool are not included.
+- The width of a text is counted in code points. Characters that take two places in a terminal, or none, make columns uneven.
+- Input has limits, which `--help` or the message names. A throw of dice, for instance, can have up to 100 levels of brackets.
+
+## Sources and credits
+
+The patterns and their names come from the book *Design Patterns: Elements of Reusable Object-Oriented Software* by Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides (Addison-Wesley, 1994). The explanations, scenes and programs here are not taken from it; whoever wants to know more should read it.
+
+The program uses only the C++ standard library. The tests use [GoogleTest](https://github.com/google/googletest).

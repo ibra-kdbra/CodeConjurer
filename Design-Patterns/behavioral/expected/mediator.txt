@@ -1,0 +1,14 @@
+limit 6000 W
+oven    2500 W
+kettle  2000 W
+car     3500 W, can wait
+boiler  2000 W, can wait
+
+              used  oven    kettle  car     boiler
+car on        3500  -       -       runs    -
+boiler on     5500  -       -       runs    runs
+oven on       6000  runs    -       runs    waits
+kettle on     4500  runs    runs    waits   waits
+kettle off    6000  runs    -       runs    waits
+car off       4500  runs    -       -       runs
+oven off      2000  -       -       -       runs

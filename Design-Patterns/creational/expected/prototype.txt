@@ -1,0 +1,8 @@
+  _______   _______    _______    _______     _____
+ /  0   |  (   1   )  (   2   )  (   3   )   [  4  ]
+<_______|--(_______)--(_______)--(_______)--=========
+  oo oo      oo oo      oo oo      oo oo     ooo ooo
+wagon 1: serial number 1, tank wagon with 40 t of milk
+wagon 2: serial number 3, tank wagon with 55 t of water
+wagon 3: serial number 2, tank wagon with 55 t of water
+wagon 4: serial number 4, transporter that carries a tank wagon with 9 t of oil

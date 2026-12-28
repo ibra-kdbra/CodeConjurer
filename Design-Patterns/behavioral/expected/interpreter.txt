@@ -1,0 +1,10 @@
+hero = best 3 of 4d6
+3d6
+  lowest 3, highest 18, mean 10.5000 (21/2)
+  at least 12: 81 of 216, 37.50 %
+hero
+  lowest 3, highest 18, mean 12.2446 (15869/1296)
+  at least 12: 799 of 1296, 61.65 %
+hero - 3d6
+  lowest -15, highest 15, mean 1.7446 (2261/1296)
+  at least 1: 174174 of 279936, 62.22 %

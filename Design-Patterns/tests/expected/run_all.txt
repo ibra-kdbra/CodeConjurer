@@ -1,0 +1,284 @@
+Chain of Responsibility (behavioral)
+====================================
+80: approved by the team lead
+450: approved by the department head
+25000: nobody may approve this
+
+Command (behavioral)
+====================
+> seat 1 Anna
+> seat 2 Ben
+> show
+1 Anna, 2 Ben
+> party
+> swap 1 5
+> seat 1 Clara
+> seat 3 David
+> end
+> show
+1 Clara, 2 Ben, 3 David, 5 Anna
+> undo
+> show
+1 Anna, 2 Ben
+> redo
+> show
+1 Clara, 2 Ben, 3 David, 5 Anna
+> undo
+> free 2
+> show
+1 Anna
+> redo
+nothing to do again
+> undo
+> undo
+> undo
+> undo
+nothing to take back
+
+Interpreter (behavioral)
+========================
+hero = best 3 of 4d6
+3d6
+  lowest 3, highest 18, mean 10.5000 (21/2)
+  at least 12: 81 of 216, 37.50 %
+hero
+  lowest 3, highest 18, mean 12.2446 (15869/1296)
+  at least 12: 799 of 1296, 61.65 %
+hero - 3d6
+  lowest -15, highest 15, mean 1.7446 (2261/1296)
+  at least 1: 174174 of 279936, 62.22 %
+
+Iterator (behavioral)
+=====================
+forward: Rain (3) Harbour (6) Lanterns (4) Night train (8) Coffee (2)
+backward: Coffee (2) Night train (8) Lanterns (4) Harbour (6) Rain (3)
+filtered: Harbour (6) Night train (8)
+counted by std::count_if: 2
+depth first: music jazz trio big-band folk dances
+breadth first: music jazz folk trio big-band dances
+internal: Rain Harbour Lanterns - stopped by the action
+the first ones: Rain Harbour - 2 visited
+
+Mediator (behavioral)
+=====================
+limit 6000 W
+oven    2500 W
+kettle  2000 W
+car     3500 W, can wait
+boiler  2000 W, can wait
+
+              used  oven    kettle  car     boiler
+car on        3500  -       -       runs    -
+boiler on     5500  -       -       runs    runs
+oven on       6000  runs    -       runs    waits
+kettle on     4500  runs    runs    waits   waits
+kettle off    6000  runs    -       runs    waits
+car off       4500  runs    -       -       runs
+oven off      2000  -       -       -       runs
+
+Memento (behavioral)
+====================
+saved as start; kept: start
+at the bridge: at (3, 1), 10 points, bag: rope
+saved as bridge; kept: start, bridge
+in the cave: at (5, -3), 35 points, bag: rope, lamp
+saved as cave; kept: bridge, cave
+a bat steals the bag: at (5, -3), 0 points, bag: empty
+restored: at (3, 1), 10 points, bag: rope
+goes on: at (3, 1), 15 points, bag: rope, coin
+restored again: at (3, 1), 10 points, bag: rope
+
+Observer (behavioral)
+=====================
+stock 7
+stock 3
+order 17, fewer than 5 are left
+stock 23
+stock 18
+4 bookings: 12 sold, 20 delivered
+
+State (behavioral)
+==================
+start: locked
+push     stays locked: the bell rings
+coin     locked -> unlocked: the arm is released
+push     unlocked -> locked: one person passes
+coin     locked -> unlocked: the arm is released
+coin     stays unlocked: the coin comes back
+failure  unlocked -> out of order: the light goes out
+push     stays out of order: the arm does not move
+repair   out of order -> locked: the light is on again
+
+Strategy (behavioral)
+=====================
+greedy  4 1 1        3 coins
+fewest  3 3          2 coins
+most    1 1 1 3      4 coins
+
+Template Method (behavioral)
+============================
+==============================
+name                    amount
+nails, long                 12
+glue "strong"                3
+total                       15
+==============================
+
+name,amount
+"nails, long",12
+"glue ""strong""",3
+total,15
+
+Visitor (behavioral)
+====================
+double dispatch: area 39.07, bounds (0, 0) to (11, 9)
+std::variant:    area 39.07, bounds (0, 0) to (11, 9)
+svg, the same from both: yes
+<g>
+  <g>
+    <rect x="0" y="0" width="6" height="4"/>
+    <rect x="1" y="0" width="1" height="2.5"/>
+  </g>
+  <circle cx="9" cy="7" r="2"/>
+</g>
+
+Abstract Factory (creational)
+=============================
+express: 3 vehicles, 72 m, 176 t
+  .-----.  .-------.  .-------.
+ /  0   |  |:  1  :|  |:  2  :|
+<-------'=='-------'=='-------'
+  oo oo      oo oo      oo oo
+goods: 3 vehicles, 57 m, 100 t
+  _______   _______    _______
+ /  0   |  |   1   |  |   2   |
+<_______|--|_______|--|_______|
+  oo oo      oo oo      oo oo
+toy: 3 vehicles, 7 m, 4 t
+ _[]__
+|  0  |  \  1  /  \  2  /
+(_____)~~ \___/ ~~ \___/
+ o   o    o   o    o   o
+parts of two works, taken by hand:
+  vehicle 1 is of the family "express"; a coupling of the family "toy" does not fit it
+
+Builder (creational)
+====================
+  _______   _______    _______    _______
+ /  0   |  |   1   |  |   2   |  |   3   |
+<_______|--|_______|--|_______|--|_______|
+  oo oo      oo oo      oo oo      oo oo
+76 m, 196 t, 16 axles, heaviest axle 21.0 t in wagon 2
+
+Factory Method (creational)
+===========================
+number,kind,length,mass,axles,load
+0,engine,19,64,4,0
+1,wagon,19,30,4,12
+2,wagon,19,84,4,66
+3,wagon,19,18,4,0
+a subclass decides:          this table twice, 2 formats created
+a parameter decides:         this table twice, 2 formats created
+a template argument decides: this table twice, 2 formats created
+a function, once, decides:   this table twice, 1 format created
+
+Prototype (creational)
+======================
+  _______   _______    _______    _______     _____
+ /  0   |  (   1   )  (   2   )  (   3   )   [  4  ]
+<_______|--(_______)--(_______)--(_______)--=========
+  oo oo      oo oo      oo oo      oo oo     ooo ooo
+wagon 1: serial number 1, tank wagon with 40 t of milk
+wagon 2: serial number 3, tank wagon with 55 t of water
+wagon 3: serial number 2, tank wagon with 55 t of water
+wagon 4: serial number 4, transporter that carries a tank wagon with 9 t of oil
+
+Singleton (creational)
+======================
+simple form:         The language is English.
+seen by 16 threads:  the same object, created 1 time
+with a registry:     The language is English. (look: plain)
+without the pattern: The language is English.
+
+Adapter (structural)
+====================
+reading  by inheritance  by a contained object
+698      21.0 C          21.0 C
+-400     -40.0 C         -40.0 C
+-9999    no value        no value
+connected to another sensor: 37.0 C
+
+Bridge (structural)
+===================
+.........
+.+-----+.
+.|     |.
+.+-----+.
+.........
+
+*........
+.**......
+...**....
+.....**..
+.......**
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 9 5" stroke="black" stroke-width="0.1" stroke-linecap="square">
+  <rect x="1" y="1" width="6" height="2" fill="white" stroke="none"/>
+  <line x1="1" y1="1" x2="7" y2="1"/>
+  <line x1="7" y1="1" x2="7" y2="3"/>
+  <line x1="1" y1="3" x2="7" y2="3"/>
+  <line x1="1" y1="1" x2="1" y2="3"/>
+  <line x1="0" y1="0" x2="8" y2="4"/>
+</svg>
+
+Composite (structural)
+======================
+moving house, in turn   11 h
+  pack, at once         5 h
+    books               3 h
+    kitchen             5 h
+  drive                 2 h
+  unpack                4 h
+work 14 h, duration 11 h
+
+Decorator (structural)
+======================
+hour                                0     1     2     3     4     5     6     7     8
+gauge                             212   218   225   999     -   231   236   238   238
+shift 5                           217   223   230  1004     -   236   241   243   243
+round 10, smooth 3                210   215   220   483     -   615   235   237   240
+smooth 3, round 10                210   220   220   480     -   620   230   240   240
+clamp 0..300, smooth 3            212   215   218   248     -   266   234   235   237
+smooth 3, clamp 0..300            212   215   218   300     -   300   234   235   237
+clamp 0..300, round 10, changes   210   220   230   300     -   230   240
+
+Facade (structural)
+===================
+north  2 values  3.0 to 5.0  mean 4.0
+south  1 value   4.0 to 4.0  mean 4.0
+
+Flyweight (structural)
+======================
+14 notes, 5 shared objects
+  c    261.6 Hz   4 times
+  d    293.7 Hz   2 times
+  e    329.6 Hz   4 times
+  f    349.2 Hz   2 times
+  g:2  392.0 Hz   2 times
+waveforms and places: 48028 bytes; a waveform for each place: 128000
+the beginning:
+  beat 1: c sounds with 4000 samples
+  beat 2: d sounds with 4000 samples
+  beat 3: e sounds with 4000 samples
+the first c becomes a5: 14 notes, 6 shared objects
+
+Proxy (structural)
+==================
+The first prime numbers, 1000 rows
+Powers of 3, 39 rows
+Triangular numbers, 1000 rows
+3 tables, 0 calculated
+primes, row 10: 29
+3 tables, 1 calculated
+a copy, written and read: 3 tables, 0 calculated
+guarded: you have no permission to read values in "Triangular numbers"

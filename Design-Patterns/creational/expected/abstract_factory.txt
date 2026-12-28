@@ -1,0 +1,17 @@
+express: 3 vehicles, 72 m, 176 t
+  .-----.  .-------.  .-------.
+ /  0   |  |:  1  :|  |:  2  :|
+<-------'=='-------'=='-------'
+  oo oo      oo oo      oo oo
+goods: 3 vehicles, 57 m, 100 t
+  _______   _______    _______
+ /  0   |  |   1   |  |   2   |
+<_______|--|_______|--|_______|
+  oo oo      oo oo      oo oo
+toy: 3 vehicles, 7 m, 4 t
+ _[]__
+|  0  |  \  1  /  \  2  /
+(_____)~~ \___/ ~~ \___/
+ o   o    o   o    o   o
+parts of two works, taken by hand:
+  vehicle 1 is of the family "express"; a coupling of the family "toy" does not fit it

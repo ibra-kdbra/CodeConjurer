@@ -1,0 +1,2 @@
+north  2 values  3.0 to 5.0  mean 4.0
+south  1 value   4.0 to 4.0  mean 4.0

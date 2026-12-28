@@ -1,0 +1,28 @@
+> seat 1 Anna
+> seat 2 Ben
+> show
+1 Anna, 2 Ben
+> party
+> swap 1 5
+> seat 1 Clara
+> seat 3 David
+> end
+> show
+1 Clara, 2 Ben, 3 David, 5 Anna
+> undo
+> show
+1 Anna, 2 Ben
+> redo
+> show
+1 Clara, 2 Ben, 3 David, 5 Anna
+> undo
+> free 2
+> show
+1 Anna
+> redo
+nothing to do again
+> undo
+> undo
+> undo
+> undo
+nothing to take back

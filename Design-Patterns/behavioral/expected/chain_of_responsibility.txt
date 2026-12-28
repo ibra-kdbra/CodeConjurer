@@ -1,0 +1,3 @@
+80: approved by the team lead
+450: approved by the department head
+25000: nobody may approve this

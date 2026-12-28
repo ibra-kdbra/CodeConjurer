@@ -1,0 +1,5 @@
+reading  by inheritance  by a contained object
+698      21.0 C          21.0 C
+-400     -40.0 C         -40.0 C
+-9999    no value        no value
+connected to another sensor: 37.0 C

@@ -1,0 +1,23 @@
+chain-of-responsibility  behavioral  a request goes from one handler to the next until one takes it
+command                  behavioral  a change is an object that can be kept, combined and undone
+interpreter              behavioral  each rule of a small language is a class, a sentence is a tree
+iterator                 behavioral  walks through a collection without knowing how it is stored
+mediator                 behavioral  objects that depend on each other only talk to one in the middle
+memento                  behavioral  saves the state of an object without showing what is in it
+observer                 behavioral  tells everybody who is interested that something has changed
+state                    behavioral  an object behaves differently in each state, one class for each
+strategy                 behavioral  one of several algorithms is chosen and handed over
+template-method          behavioral  the order of the steps is fixed, derived classes fill them in
+visitor                  behavioral  adds computations to a fixed set of classes from outside
+abstract-factory         creational  creates parts that belong together, from one family at a time
+builder                  creational  one list of vehicles becomes a train or a sheet of figures
+factory-method           creational  the class of a new object is decided somewhere else
+prototype                creational  new objects are made by copying a prepared one
+singleton                creational  one object for the whole program, and why that is often a bad idea
+adapter                  structural  makes a class usable through an interface it was not written for
+bridge                   structural  what is drawn and how it is drawn, each in its own family of classes
+composite                structural  single things and groups of them are used in the same way
+decorator                structural  adds abilities to single objects by wrapping them
+facade                   structural  one simple function in front of several complicated parts
+flyweight                structural  many equal objects share one
+proxy                    structural  a stand-in that controls the way to another object

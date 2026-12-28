@@ -1,0 +1,9 @@
+number,kind,length,mass,axles,load
+0,engine,19,64,4,0
+1,wagon,19,30,4,12
+2,wagon,19,84,4,66
+3,wagon,19,18,4,0
+a subclass decides:          this table twice, 2 formats created
+a parameter decides:         this table twice, 2 formats created
+a template argument decides: this table twice, 2 formats created
+a function, once, decides:   this table twice, 1 format created

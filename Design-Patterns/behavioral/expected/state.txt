@@ -1,0 +1,9 @@
+start: locked
+push     stays locked: the bell rings
+coin     locked -> unlocked: the arm is released
+push     unlocked -> locked: one person passes
+coin     locked -> unlocked: the arm is released
+coin     stays unlocked: the coin comes back
+failure  unlocked -> out of order: the light goes out
+push     stays out of order: the arm does not move
+repair   out of order -> locked: the light is on again

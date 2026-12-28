@@ -1,0 +1,10 @@
+double dispatch: area 39.07, bounds (0, 0) to (11, 9)
+std::variant:    area 39.07, bounds (0, 0) to (11, 9)
+svg, the same from both: yes
+<g>
+  <g>
+    <rect x="0" y="0" width="6" height="4"/>
+    <rect x="1" y="0" width="1" height="2.5"/>
+  </g>
+  <circle cx="9" cy="7" r="2"/>
+</g>

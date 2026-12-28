@@ -1,0 +1,12 @@
+14 notes, 5 shared objects
+  c    261.6 Hz   4 times
+  d    293.7 Hz   2 times
+  e    329.6 Hz   4 times
+  f    349.2 Hz   2 times
+  g:2  392.0 Hz   2 times
+waveforms and places: 48028 bytes; a waveform for each place: 128000
+the beginning:
+  beat 1: c sounds with 4000 samples
+  beat 2: d sounds with 4000 samples
+  beat 3: e sounds with 4000 samples
+the first c becomes a5: 14 notes, 6 shared objects

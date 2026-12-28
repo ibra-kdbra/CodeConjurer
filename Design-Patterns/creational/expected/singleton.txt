@@ -1,0 +1,4 @@
+simple form:         The language is English.
+seen by 16 threads:  the same object, created 1 time
+with a registry:     The language is English. (look: plain)
+without the pattern: The language is English.

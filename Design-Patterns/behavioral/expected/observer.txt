@@ -1,0 +1,6 @@
+stock 7
+stock 3
+order 17, fewer than 5 are left
+stock 23
+stock 18
+4 bookings: 12 sold, 20 delivered

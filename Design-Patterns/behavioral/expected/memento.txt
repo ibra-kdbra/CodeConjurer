@@ -1,0 +1,9 @@
+saved as start; kept: start
+at the bridge: at (3, 1), 10 points, bag: rope
+saved as bridge; kept: start, bridge
+in the cave: at (5, -3), 35 points, bag: rope, lamp
+saved as cave; kept: bridge, cave
+a bat steals the bag: at (5, -3), 0 points, bag: empty
+restored: at (3, 1), 10 points, bag: rope
+goes on: at (3, 1), 15 points, bag: rope, coin
+restored again: at (3, 1), 10 points, bag: rope

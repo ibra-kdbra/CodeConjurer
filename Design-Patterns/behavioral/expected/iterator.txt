@@ -1,0 +1,8 @@
+forward: Rain (3) Harbour (6) Lanterns (4) Night train (8) Coffee (2)
+backward: Coffee (2) Night train (8) Lanterns (4) Harbour (6) Rain (3)
+filtered: Harbour (6) Night train (8)
+counted by std::count_if: 2
+depth first: music jazz trio big-band folk dances
+breadth first: music jazz folk trio big-band dances
+internal: Rain Harbour Lanterns - stopped by the action
+the first ones: Rain Harbour - 2 visited

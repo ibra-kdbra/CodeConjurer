@@ -25,11 +25,12 @@ Scope. "The Software" above means:
 
   - the files in the main directory and in .github/, scripts/ and wiki/
   - Atari-Games/, Chess_Engine/, Collatz/, Customized_Operators/,
-    FileLockSocket/, GenXPassword/, Hangman/, JS-compiler/, JsonConverter/,
-    Kalman-Filtering-Simulation/, KeyToValue/, Matrix_ScreenSaver/,
-    NaiveCircuitSimulator/, Pipes_ScreenSaver/, POng/,
-    Regular_Expression_Convertors/, staticpagegen/, SystemMonitor/,
-    Terminal_File_Manager/, Thread_Pool/ and Tokenizer_tok/
+    Design-Patterns/, FileLockSocket/, GenXPassword/, Hangman/,
+    JS-compiler/, JsonConverter/, Kalman-Filtering-Simulation/,
+    KeyToValue/, Matrix_ScreenSaver/, NaiveCircuitSimulator/,
+    Pipes_ScreenSaver/, POng/, Regular_Expression_Convertors/,
+    staticpagegen/, SystemMonitor/, Terminal_File_Manager/, Thread_Pool/
+    and Tokenizer_tok/
 
 This repository also contains projects by other authors. Every other directory
 is covered only by the license file it contains, if any. Bundled libraries,

@@ -1,0 +1,11 @@
+==============================
+name                    amount
+nails, long                 12
+glue "strong"                3
+total                       15
+==============================
+
+name,amount
+"nails, long",12
+"glue ""strong""",3
+total,15

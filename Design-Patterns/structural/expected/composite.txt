@@ -1,0 +1,7 @@
+moving house, in turn   11 h
+  pack, at once         5 h
+    books               3 h
+    kitchen             5 h
+  drive                 2 h
+  unpack                4 h
+work 14 h, duration 11 h

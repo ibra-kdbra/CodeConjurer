@@ -184,6 +184,18 @@
       ]
     },
     {
+      "dir": "Design-Patterns",
+      "title": "Design Patterns",
+      "category": "algorithms",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "The 23 classic patterns as programs with your own input, and patternkit, a header library with tested parts for your programs.",
+      "tech": "C++17",
+      "programs": [
+        "patterns"
+      ]
+    },
+    {
       "dir": "Collatz",
       "title": "Collatz",
       "category": "algorithms",
@@ -227,6 +239,9 @@
       "build": "cmake",
       "summary": "tfm: three columns, preview, copying in the background, trash and undo. Needs only the C++ standard library.",
       "tech": "C++17",
+      "apt": [
+        "libncurses-dev"
+      ],
       "programs": [
         "tfm"
       ]
