@@ -1,70 +1,38 @@
-# Welcome to the CodeConjurer Wiki
+# CodeConjurer
 
-<p align="center">
-  <strong>🎮 A C++ Projects Playground 🎮</strong>
-</p>
+A collection of C and C++ projects: engines, compilers, cryptography tools, simulations, games, libraries and learning material. The projects have tests and can be built with one command.
 
-Welcome to **CodeConjurer**, a comprehensive collection of C++ projects designed for learning, experimentation, and exploring the fascinating world of C++ programming.
+```bash
+git clone https://github.com/ibra-kdbra/CodeConjurer.git
+cd CodeConjurer
+./conjure list                                     # what is here
+sudo apt install $(./conjure deps Chess_Engine)    # what one project needs (Ubuntu 24.04)
+./conjure test Chess_Engine                        # build it and run its tests
+./conjure run Chess_Engine chess_uci               # use it
+```
 
-## 🚀 Quick Navigation
+## Pages
 
-| Section | Description |
-|---------|-------------|
-| [📖 Overview](Project-Overview) | Complete list of all projects with descriptions |
-| [🏁 Getting Started](Getting-Started) | How to clone, build, and run projects |
-| [📂 Categories](Project-Categories) | Projects organized by type and topic |
-| [🤝 Contributing](Contributing) | Guidelines for contributing to this repository |
-| [📜 Code of Conduct](https://github.com/ibra-kdbra/CodeConjurer/blob/main/CODE_OF_CONDUCT.md) | Community standards and expectations |
-| [🔒 Security Policy](https://github.com/ibra-kdbra/CodeConjurer/blob/main/SECURITY.md) | How to report security vulnerabilities |
+| Page | Content |
+|---|---|
+| [Overview](Project-Overview) | every project with an example |
+| [Categories](Project-Categories) | the same projects by topic, with their state |
+| [Getting Started](Getting-Started) | build, test and run, also without the tool |
+| [Contributing](Contributing) | how to report, propose and change something |
 
-## 📋 Issue & PR Templates
+In the repository: [Code of Conduct](https://github.com/ibra-kdbra/CodeConjurer/blob/main/CODE_OF_CONDUCT.md) · [Security Policy](https://github.com/ibra-kdbra/CodeConjurer/blob/main/SECURITY.md) · [License (MIT)](https://github.com/ibra-kdbra/CodeConjurer/blob/main/LICENSE)
 
-We provide standardized templates to help you contribute effectively:
+## Where to start
 
-- **[🐛 Bug Report](https://github.com/ibra-kdbra/CodeConjurer/issues/new?template=bug_report.md)** - Report bugs with project-specific details
-- **[💡 Feature Request](https://github.com/ibra-kdbra/CodeConjurer/issues/new?template=feature_request.md)** - Suggest enhancements
-- **[❓ Question](https://github.com/ibra-kdbra/CodeConjurer/issues/new?template=question.md)** - Ask for help
-- **[🆕 New Project Proposal](https://github.com/ibra-kdbra/CodeConjurer/issues/new?template=new_project_proposal.md)** - Propose new C/C++ subprojects
+| You want to | Look at |
+|---|---|
+| play | [Atari games](Project-Overview#atari-games), [Pong](Project-Overview#pong), [Hangman](Project-Overview#hangman), [Chess 3D](Project-Overview#chess-3d) |
+| use a tool every day | [GenXPassword](Project-Overview#genxpassword), [File Lock Socket](Project-Overview#file-lock-socket), [System monitor](Project-Overview#system-monitor), [Terminal File Manager](Project-Overview#terminal-file-manager) |
+| see how a language works inside | [JavaScript compiler](Project-Overview#javascript-compiler), [Regular Expression Convertors](Project-Overview#regular-expression-convertors), [Tokenizer Tok](Project-Overview#tokenizer-tok) |
+| learn C++ and algorithms | [Design-Patterns](Project-Overview#design-patterns), [Simple-Code](Project-Overview#simple-code), [Collatz](Project-Overview#collatz) |
+| take a library into your own program | [JSON Converter](Project-Overview#json-converter), [Thread Pool](Project-Overview#thread-pool), [Key To Value](Project-Overview#key-to-value) |
+| look at simulation | [Chess Engine](Project-Overview#chess-engine), [Naive Circuit Simulator](Project-Overview#naive-circuit-simulator), [Kalman Filtering Simulation](Project-Overview#kalman-filtering-simulation) |
 
-## 📊 Repository Statistics
+## Report and propose
 
-- **40+ Projects** covering various C++ topics
-- **Multiple domains**: Games, Graphics, Utilities, Algorithms, and more
-- **Modern C++ standards**: C++11, C++17, C++20
-- **Cross-platform**: Many projects support Windows, macOS, and Linux
-
-## 🌟 Featured Projects
-
-### 🎲 Games & Entertainment
-- **[Atari Games](Project-Overview#atari-games)** - Classic Atari-inspired games (2048, Snake, Tetris)
-- **[Chess 3D](Project-Overview#chess-3d)** - 3D chess game with OpenGL
-- **[Marble Marcher](Project-Overview#marble-marcher)** - Fractal physics game engine
-
-### 🔧 Developer Tools
-- **[JS Compiler](Project-Overview#js-compiler)** - JavaScript-like language compiler
-- **[Mojan](Project-Overview#mojan)** - Minimal terminal text editor with syntax highlighting
-- **[GenXPassword](Project-Overview#genxpassword)** - Cross-platform password generator
-
-### 📚 Learning Resources
-- **[Design Patterns](Project-Overview#design-patterns)** - Implementation of GoF design patterns
-- **[CPP20 Develop](Project-Overview#cpp20-develop)** - Modern C++20 features library
-- **[Simple Code](Project-Overview#simple-code)** - Algorithms and data structures
-
-## 🛠️ Technologies Used
-
-This repository showcases various technologies and libraries:
-
-- **Graphics**: OpenGL, SFML, SDL2, GLFW, GLM
-- **GUI**: Qt5, ncurses
-- **Build Systems**: CMake, Make, Meson
-- **Languages**: C++11/14/17/20, C, JavaScript
-
-## 📝 License
-
-Individual projects may have their own licenses. Please refer to each project's README for specific licensing information.
-
----
-
-<p align="center">
-  <i>I hope this repository continues to grow and teaches me new things about this fascinating programming language.</i>
-</p>
+[Bug report](https://github.com/ibra-kdbra/CodeConjurer/issues/new?template=bug_report.md) · [Feature request](https://github.com/ibra-kdbra/CodeConjurer/issues/new?template=feature_request.md) · [Question](https://github.com/ibra-kdbra/CodeConjurer/issues/new?template=question.md) · [New project](https://github.com/ibra-kdbra/CodeConjurer/issues/new?template=new_project_proposal.md)

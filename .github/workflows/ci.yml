@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  consistency:
+    name: Manifest and docs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the repository tools
+        run: python3 -m unittest discover scripts/tests
+      - name: Manifest, tree and links agree
+        run: ./conjure check
+      - name: Generated documentation is current
+        run: python3 scripts/order.py --check
+
+  build:
+    name: ${{ matrix.category }} (${{ matrix.compiler }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        category: [security, engines, languages, libraries, algorithms, tools, games, graphics]
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          # shellcheck disable=SC2046
+          sudo apt-get install -y --no-install-recommends clang xvfb libgl1-mesa-dri $(./conjure deps --category ${{ matrix.category }})
+      - name: Build and test
+        run: ./conjure test --category ${{ matrix.category }} --compiler ${{ matrix.compiler }}
+      - name: Keep the logs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.category }}-${{ matrix.compiler }}
+          path: build/**/*.log
+
+  sanitizers:
+    name: ${{ matrix.category }} (address, undefined)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        category: [security, engines, languages, libraries, algorithms, tools, games]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          # shellcheck disable=SC2046
+          sudo apt-get install -y --no-install-recommends xvfb libgl1-mesa-dri $(./conjure deps --category ${{ matrix.category }})
+      - name: Build and test with sanitizers
+        run: ./conjure test --category ${{ matrix.category }} --sanitize address,undefined
+      - name: Keep the logs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.category }}-sanitizers
+          path: build/**/*.log
+
+  threads:
+    name: Thread sanitizer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          # shellcheck disable=SC2046
+          sudo apt-get install -y --no-install-recommends $(./conjure deps --required-only Thread_Pool ofxAsync SFML_Multithread_verlet Chess_Engine)
+          # Thread sanitizer cannot map its shadow memory with the default setting of recent kernels.
+          sudo sysctl vm.mmap_rnd_bits=28
+      - name: Build and test
+        run: ./conjure test --sanitize thread Thread_Pool ofxAsync SFML_Multithread_verlet Chess_Engine

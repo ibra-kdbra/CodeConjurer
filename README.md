@@ -3,13 +3,10 @@
 [![GitHub Stars](https://img.shields.io/github/stars/ibra-kdbra/CodeConjurer?style=social)](https://github.com/ibra-kdbra/CodeConjurer/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/ibra-kdbra/CodeConjurer?style=social)](https://github.com/ibra-kdbra/CodeConjurer/network/members)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](./CONTRIBUTING.md)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![CI](https://github.com/ibra-kdbra/CodeConjurer/actions/workflows/ci.yml/badge.svg)](https://github.com/ibra-kdbra/CodeConjurer/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
-<!-- ### I made this repo to make more C++ projects and implement new things I always wanted to try -->
-<!-- 
-### **This repo** will contain some forked or cloned repos from other users, their credit will be found in every *README* of each directory and it will be edited to my need
- -->
 <pre lang="cpp">
       I hope this repository continues to grow and teaches me
        new things about this fascinating programming language
@@ -34,7 +31,11 @@
 
   &emsp; - [**Overview**](#overview)
 
-  &emsp; - [**Side Note**](#side-note)
+  &emsp; - [**Quick start**](#quick-start)
+
+  &emsp; - [**Status**](#status)
+
+  &emsp; - [**License**](#license)
 
 <details id="projects-titles">
   <summary><strong>🧾 Projects Titles</strong></summary>
@@ -131,40 +132,59 @@
 </details>
 
 ## Overview
-This repository serves as a personal playground for experimenting with various C++ projects. It includes original implementations, as well as **forked** or **cloned** repositories from other developers **with my own improvements** where applicable. Each project aims to explore different concepts and features of the C++ programming language.
+This repository collects C and C++ projects: engines, compilers, cryptography tools, simulations, games, libraries and learning material. The projects named in the [LICENSE](./LICENSE) file are written from scratch for this repository.
 
+It started as a playground. The goal now is that every project here can be built, trusted and used: one command builds and tests any of them, and [CI](./.github/workflows/ci.yml) does so for every change.
 
-### Side note:
-Projects are organized alphabetically for easy navigation. Each corresponding *README* file provides specific details, usage instructions, and credits for any borrowed code.
+## Quick start
+
+On Ubuntu 24.04 (only Python 3 is needed to run the tool itself):
+
+```bash
+git clone https://github.com/ibra-kdbra/CodeConjurer.git
+cd CodeConjurer
+./conjure list                                       # what is here
+sudo apt install $(./conjure deps Chess_Engine)      # what one project needs
+./conjure test Chess_Engine                          # build it and run its tests
+./conjure run Chess_Engine chess_uci                 # use it
+```
+
+| Command | Purpose |
+|---|---|
+| `./conjure list` / `info <project>` | find a project, its dependencies and programs |
+| `./conjure build <project>...` | build; `--all`, `--category engines`, `--compiler clang`, `--debug` |
+| `./conjure test <project>...` | build and run the tests; `--sanitize address,undefined` |
+| `./conjure run <project> <program> [arguments]` | run something you built |
+| `./conjure check` | verify that project list, docs and links agree |
+
+Everything is built in `build/`, the project directories stay clean. Every project can also be built on its own, see its *README*.
+
+## Status
+
+✅ builds and has automated tests · 🔨 builds, no automated tests · 📖 needs a manual setup
+
+<!-- STATUS START -->
+<!-- STATUS END -->
+
+Projects are organized alphabetically below. Each corresponding *README* file explains the details and how to use the project.
 
 ## Projects
 
-### [Atari Games](./Atari-Games) 
+### [Atari Games](./Atari-Games)
 
-A collection of classic Atari-inspired games, implemented in C++:
+Three small games, each with something to look into:
 
-1. **2048** - [**(ⅰ)**](https://en.wikipedia.org/wiki/2048_(video_game))
-  
-    [2048_AI](./Atari-Games/2048_AI/) is a set of AI strategies that play the popular [2048 tile-merging game](https://github.com/gabrielecirulli/2048).
+- **[Tetris](./Atari-Games/Tetris)** for the text terminal, in C without any library.
+- **[Snake](./Atari-Games/Snake)** in a window, with open or closed edges and a leaderboard.
+- **[2048](./Atari-Games/2048_AI)** in the terminal, with computer players, statistics, games that can be replayed, and a network that learns the game.
 
-    **Try it on the** [website](https://ibra-kdbra.github.io/JS_game_collections/2048/index.html)
-        
+```console
+$ ./conjure run Atari-Games ai2048 move 2,4,0,0,0,0,0,0,0,0,0,0,0,0,8,0
+right
+```
 
-2. **Snake** - [**(ⅰ)**](https://en.wikipedia.org/wiki/Snake_(video_game_genre))
-
-    A classic snake game made in C++ using SFML library.
-
-3. **Tetris** - [**(ⅰ)**](https://en.wikipedia.org/wiki/Tetris)
-
-    Simple Tetris™ — one of the smallest Tetris implementations in the world!
-Utilizing only ANSI escape sequences to draw the board.
-
-&emsp; **Preview:**    
-
-<div align="center" word-wrap: break-word;>
-<img src="./Atari-Games/2048_AI/images/expectimax/monotonicity-padded.png" width="400" alt="2048 preview">
-
-<img src="./Atari-Games/Tetris/simple-tetris-color.png" width="200" alt="tetris preview"> <img src="./Atari-Games/Snake/Screenshots/2.png" width="200" alt="snake preview">
+<div align="center">
+<img src="./Atari-Games/Snake/doc/snake.png" width="360" alt="Snake with open edges: the snake leaves the field at the top and comes in again at the bottom">
 </div>
 
 <div align="right"> 
@@ -205,7 +225,13 @@ A simple 3D chess game that depends on GLFW and GLM, with U-R-C-F for game contr
 
 ### [Chess Engine](./Chess_Engine)
 
-A Chess Engine implemented in C++17.
+A chess engine in C++17 that speaks UCI, so any chess program can use it as an opponent or for analysis. It searches with several threads, has a small board of its own to play with the mouse, and a tool that proves the move generator by counting positions.
+
+```bash
+./conjure run Chess_Engine chess_uci     # the engine, also usable by hand: position startpos moves e2e4, go depth 10
+./conjure run Chess_Engine chess_perft 5 # counts all positions after 5 moves
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -214,9 +240,30 @@ A Chess Engine implemented in C++17.
 
 ### [Collatz](./Collatz)
 
-[Learn more](https://en.wikipedia.org/wiki/Collatz_conjecture) about the Collatz Conjecture.
+`hailstone` follows the sequences of the [Collatz conjecture](https://en.wikipedia.org/wiki/Collatz_conjecture) for numbers of any size, also with a hundred thousand digits, and searches ranges of numbers for the longest sequences and the highest values.
 
-A program that attempts to solve the Collatz Conjecture question, which asks whether repeating two simple arithmetic operations will eventually transform every positive integer into one.
+```console
+$ ./conjure run Collatz hailstone seq 27 --head 4 --tail 3
+       0  27
+       1  82
+       2  41
+       3  124
+     ...  105 values omitted
+     109  4
+     110  2
+     111  1
+
+start          27
+status         complete
+steps          111
+odd steps      41
+even steps     70
+peak           9232
+peak digits    4
+peak position  77
+stopping time  96
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -238,27 +285,12 @@ This aims to enable the "pay only what you use policy" of C++ at compile time.
 
 #
 
-### [Customized Operators](./CustomizedOperators)
+### [Customized Operators](./Customized_Operators)
 
 Implements custom operators for C++.
 
 #### Like what?
 In C++, one cannot create new operators such as `<>` or `|&`. However, you can create a variable named `x` of a newly created type with an irrelevant name and overload the operators `<` and `>` so that you can write `< x >`, creating new operators of sorts.
-<div align="right"> 
-<a href="#projects-titles"> 📚 </a>
-</div>
-
-#
-
-### [Define Evil](./define_evil)
-
-*A macro library for the morally compromised C and C++ programmer.*
-
-It's an MIT-licensed collection of clean, modular, well-documented macro hacks with full unit test coverage.
-
-**Why?**
-
-Complex macros are useful when pushing the limits of what C/C++ can do. For example, you could use `#define EVIL` macros to construct a domain-specific language that is technically C or C++ (compiled by any normal compiler) but looks and feels quite different. An extreme example of this is [Python++](https://github.com/wmww/Python-plus-plus), where many of these ideas originated. `#define EVIL` was created to split out and clean up the reusable bits of Python++.
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -294,9 +326,14 @@ A tool used to inspect C++ binaries for debug symbols ([Learn more](https://en.w
 
 ### [File Lock Socket](./FileLockSocket)
 
-*Transfer files quickly and securely!*
+`filelock` protects a file with a password: as an encrypted copy, or on its way to another computer over the network. It uses AES-256-GCM with a key made by scrypt, notices every change to the data, and reports success only after the other side has proved that the file is stored.
 
-The project utilizes [PBKDF2](https://en.wikipedia.org/wiki/PBKDF2) for key derivation, employs AES-256-GCM for encryption/decryption, and uses [SHA3-256](https://en.wikipedia.org/wiki/SHA-3) for integrity checks.
+```bash
+./conjure run FileLockSocket filelock encrypt notes.txt       # writes notes.txt.fls
+./conjure run FileLockSocket filelock decrypt notes.txt.fls
+./conjure run FileLockSocket filelock --help                  # also how to send and receive
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -305,21 +342,10 @@ The project utilizes [PBKDF2](https://en.wikipedia.org/wiki/PBKDF2) for key deri
 
 ### [Gen Xpassword](./GenXPassword)
 
-Shuffled random and customizable password generator.
+A password generator with a window (Linux, Windows, macOS) and a command line program. It takes its randomness from the operating system, guarantees every kind of character you select, makes passphrases as well, shows the exact entropy, and clears a copied password from the clipboard again. In five languages.
 
-#### Features
-* Support for languages: Arabic, English, French, Japanese, Spanish.
-* Generates passwords of variable length, from 1 to 512 characters.
-* Support for custom characters.
-* TrayIcon Available
-* Modular source code
-* Cross-Platform
-  - Windows, MacOS and Linux.
-
-**Preview:**
 <div align="center">
-  
-  <img alt="light" width="200" src="./GenXPassword/screenshots/1.png"> <img alt="dark" width="200" src="./GenXPassword/screenshots/2.png">
+<img alt="The window in the light theme" width="300" src="./GenXPassword/screenshots/1.png"> <img alt="The window in the dark theme" width="300" src="./GenXPassword/screenshots/2.png">
 </div>
 
 <div align="right"> 
@@ -329,21 +355,11 @@ Shuffled random and customizable password generator.
 #
 ### [Hangman](./Hangman)
 
-A simple Hangman game created using C++ and SFML.
+Guess the word before the drawing is complete, in a window or in the terminal. 195 English words with hints are built in; your own list is a simple text file, so the game is also good for learning vocabulary.
 
-**What is the Hangman game?** [Learn more](https://en.wikipedia.org/wiki/Hangman_(game))
-
-**Features:**
-- Word and hint loading from a CSV file.
-- Hangman image updates based on incorrect guesses.
-- Sound effects for win and lose conditions.
-
-
-**Preview:**
-
-&emsp;<img src="./Hangman/screenshots/1.png" width="200" alt="guess"> <img src="./Hangman/screenshots/2.png" width="200" alt="guess">
-
-&emsp;<img src="./Hangman/screenshots/3.png" width="400" alt="guess">
+<div align="center">
+<img alt="A round of Hangman with some letters guessed" width="420" src="./Hangman/doc/hangman.png">
+</div>
 
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
@@ -371,15 +387,26 @@ Introspective is a header file that brings reflection to any class that wants it
 
 ### [Js Compiler](./JS-compiler)
 
-The goal of the project development was to learn the mechanisms of compilers. The project contains five parts:
+`jsteps` runs programs in a subset of JavaScript and shows every step on the way: tokens, syntax tree, bytecode and execution. It has an interpreter and a compiler with a virtual machine, and both give the same results.
 
-1. A lexer
-2. A parser
-3. An interpreter
-4. A compiler
-5. A virtual machine
+```console
+$ ./conjure run JS-compiler jsteps -e 'const square = n => n * n; console.log([1, 2, 3].map(square));'
+[ 1, 4, 9 ]
+$ ./conjure run JS-compiler jsteps compile -e 'console.log(2 + 3 * 4);'
+source "<text>"
 
-The designed programming language is similar to JavaScript but much simpler. Code samples can be found in each part's test case folder.
+function f0 "<program>" length=0 parameters=0 registers=6 carriers=1
+    ; 1: console.log(2 + 3 * 4);
+    global r2, "console"               @1:1
+    get r1, r2, "log"                  @1:9
+    set r5, 3
+    mul r4, r5, 4                      @1:19
+    set r5, 2
+    add r3, r5, r4                     @1:15
+    call r0, r1, 1                     @1:9 "console.log"
+    return undefined
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -388,7 +415,15 @@ The designed programming language is similar to JavaScript but much simpler. Cod
 
 ### [Json Converter](./JsonConverter)
 
-A C++ library providing a `std::string` parser for JavaScript Object Notation (JSON). The STL containers are used to represent the JSON entities: Object, Array, and Value.
+A C++17 library that reads, changes and writes JSON exactly, and `jsonconv`, a tool that does the same in the shell and converts between JSON, JSON Lines and CSV. Errors name line and column.
+
+```console
+$ echo '[{"a": 1}, {"b": "x,y", "a": null}]' | ./conjure run JsonConverter jsonconv convert --from json --to csv
+a,b
+1,
+,"x,y"
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -397,10 +432,15 @@ A C++ library providing a `std::string` parser for JavaScript Object Notation (J
 
 ### [Key To Value](./KeyToValue/)
 
-k2v (key-to-value) is a very very simple config file format.
-It's simple, rigid, without super cow power, and maybe stupid.
-It only designed for one purpose:    
-- Get the `value` of the `key`.
+A C library and the tool `k2v` for simple configuration files with one `name = "value"` per line. It hands out typed values, says exactly what is wrong and where, and changes single values without disturbing comments and order.
+
+```console
+$ printf '# demo\nport = "8080"\nhosts = ["10.0.0.1", "10.0.0.7"]\n' > /tmp/app.k2v
+$ ./conjure run KeyToValue k2v get /tmp/app.k2v hosts
+10.0.0.1
+10.0.0.7
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -420,11 +460,21 @@ The goal of the game is to reach the flag as quickly as possible, but be careful
 
 ### [Matrix Screen Saver](./Matrix_ScreenSaver)
 
-A *Matrix* terminal screen saver made in C.
+`matrix`, a screen saver for the terminal: random characters fall down the columns, with a bright head and a dark end. It can repeat a picture exactly and write pictures as text.
 
-&emsp;**Preview:**
-
-&emsp;<img src="Matrix_ScreenSaver/screenshots/matrix.png" width="400">
+```console
+$ ./conjure run Matrix_ScreenSaver matrix --print 64x10 --seed 2026
+  m    B   L  =Z ' % o  3  )S  !8       C&8    `    Y@     9 N @
+  L    >   C   X 1~> ]     :P  mc  bK   B"e `  +    /p     ! | V
+  Y    a   +   l .m  r     e7  M8  LE   R { '  N    Mo     & p F
+` +    k   F   O 1[  c     H{  ec  ~I   N 0 $  M     V     O S Q
+Z     m`   Z   Y [L  ,     \1  h!  511  3 v K  3     "     ^   `
+q     T    ~   x F0  \     sh  Tm  'Io  d - n  w     /Qv   {   u
+_     U    ]   9 Ot  H     'a e5, {1\;A % / >  o     l5ok      C
+7     M    \   * Uk  x     DIgE:O $pG?5   F q  )     -GP'      &
+s     @    &     9V        9(#\tX oX]\J     }  9     _30?      p
+!     > #  (     f%        eMaFug !YpVe     t  =     5Mdq      X
+```
 
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
@@ -446,6 +496,31 @@ With **Syntax highlighting** supported for:
 **Preview:**
 
 <img src="./Mojan/img/captured.png" width="400" alt="mojan">
+<div align="right"> 
+<a href="#projects-titles"> 📚 </a>
+</div>
+
+#
+
+### [Naive Circuit Simulator](./NaiveCircuitSimulator)
+
+`nodewise` calculates electric circuits of any shape: resistors, capacitors, inductors, diodes and controlled sources, at rest, over a range of voltages, with alternating current or over time. A circuit is a text file, or a drawing made in the small editor. If there is no solution, it says why.
+
+```console
+$ printf 'V1 a 0 12\nR1 a m 2\nR2 m 0 4\n' | ./conjure run NaiveCircuitSimulator nodewise -
+operating point
+node         voltage
+a               12 V
+m                8 V
+
+part         voltage         current           power
+V1              12 V            -2 A           -24 W
+R1               4 V             2 A             8 W
+R2               8 V             2 A            16 W
+
+power: 24 W delivered, 24 W absorbed
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -481,11 +556,21 @@ A refactored Proof-of-concept originally developed in 2022 to print all function
 
 ### [Pipes Screen Saver](./Pipes_ScreenSaver)
 
-A *Pipes* terminal screen saver made in C.
+`pipes`, a screen saver for the terminal: a pipe grows over the window in straight pieces and bends, and comes in again at the opposite side in another colour. It can repeat a picture exactly and write pictures as text.
 
-&emsp;**Preview:**
-
-&emsp;<img src="Pipes_ScreenSaver/screenshots/pipes.png" width="400">
+```console
+$ ./conjure run Pipes_ScreenSaver pipes --print 64x10 --seed 5 --pipes 3 --style round --cross join --frames 100
+    │     │ │         │        ╭┼──    ────────┼────┼─╮  ││  ││
+    │     ├─┤         │ ╭───┬─╮││              ╰─╮  │ ╰──┼┼──╯│
+    │     │ │         ├─╯   │ │││                │  │ ╭──┼╯   │
+    ╰─────┼─┼─────────┼─────┤ ├┼╯                ╰──┤ ╰──┼────┤
+          │ │         ├─────┼─┤│╭────╮              │    │    │
+          │ │         │     │  ││    │              │    │    │
+          │ │         │     │  ││    │            ╭─┼┬──┬╯    │
+          │ │         │     │  ││    ╰─────────╮  │ ││  ╰╮╭──╮│
+────╮     │ │         │     │  ││              │  ╰─┤│   ││  │├─
+    │     │ │         │     ╰──╯│              │    ├╯   ││  ││
+```
 
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
@@ -495,11 +580,12 @@ A *Pipes* terminal screen saver made in C.
 
 ### [Pong](./POng)
 
-A Pong ([learn more](https://en.wikipedia.org/wiki/Pong)) clone for Linux written in C++ using SDL 2.0.
+The classic table tennis game, for one player against the computer or for two at one keyboard, with mouse, keys or controller. Where the ball meets the paddle decides where it goes.
 
-&emsp; **Preview:**
+<div align="center">
+<img alt="A rally: the ball flies towards the right paddle" width="420" src="./POng/doc/pong.png">
+</div>
 
-&emsp; <img src="https://cloud.githubusercontent.com/assets/1498164/5608125/295a3186-9481-11e4-968b-04987a925a93.png" width="400">
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -521,13 +607,28 @@ This subdirectory provides an overview of several converters used for instrument
 
 #
 
-### [Regular Expression Convertors](./RegularExpression_Convertors)
+### [Regular Expression Convertors](./Regular_Expression_Convertors)
 
-This project includes three converters:
+`regauto` turns a regular expression into an epsilon-NFA, an NFA, a DFA and the smallest DFA, as tables, pictures for Graphviz or JSON. It also tells whether two expressions mean the same, and if not, gives a shortest word that makes the difference.
 
-- Regular Expression to Deterministic Finite Automata
-- Regular Expression to Non-deterministic Finite Automata
-- Regular Expression to Epsilon Non-deterministic Finite Automata
+```console
+$ ./conjure run Regular_Expression_Convertors regauto convert --to min '(go|no)+'
+Minimal DFA of (go|no)+
+3 states, start 0, accepting 2
+
+    state | [gn] | o
+----------+------+---
+->  0     | 1    | -
+    1     | -    | 2
+  * 2     | 1    | -
+
+-> start   * accepting   - no transition
+No transition anywhere on: any other
+The dead state is left out: where a transition is missing, the word is rejected.
+$ ./conjure run Regular_Expression_Convertors regauto compare '(p|q)*' '(p*q*)*'
+equivalent
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -601,7 +702,12 @@ A template for a future game that I am currently working on.
 
 ### [Staticpagegen](./staticpagegen)
 
-`staticpagegen` is a tool used to generate static pages for directory hierarchies, using the simplest possible form for the protocols it supports.
+`staticpagegen` makes a web page and a Gopher menu for every directory of a tree. A second run writes only what has changed and never touches files that are not its own.
+
+```bash
+./conjure run staticpagegen staticpagegen -h -o /tmp/site wiki   # then open /tmp/site/xhtml/index.xhtml
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -610,7 +716,13 @@ A template for a future game that I am currently working on.
 
 ### [System Monitor](./SystemMonitor)
 
-This project contains the result of the second project of the [Udacity C++ Nanodegree Program](https://www.udacity.com/course/c-plus-plus-nanodegree--nd213). The project involves creating a system monitor for the Linux Operating System, which depends on the [ncurses](https://www.gnu.org/software/ncurses/) library.
+`monitor` shows in the terminal how busy processors and memory are and which processes are responsible, with sorting, a filter and signals. For scripts it writes one measurement as text or JSON.
+
+```bash
+./conjure run SystemMonitor monitor
+./conjure run SystemMonitor monitor --once --sort mem
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -641,8 +753,14 @@ A terminal file manager implemented in C++20 using the [ncurses](https://www.gnu
 
 ### [Thread Pool](./Thread_Pool)
 
-A thread pool is a software design pattern for achieving concurrency of execution in a computer program ([learn more](https://en.wikipedia.org/wiki/Thread_pool)).
-This project is a simple async thread pool implementation in C++.
+`crew`, a header-only C++17 library for many short jobs on a fixed number of threads: results and exceptions come back, loops run in parallel, and the end is clean.
+
+```cpp
+crew::Pool pool;                                             // one thread per hardware thread
+std::future<int> answer = pool.submit([] { return 6 * 7; });
+std::cout << answer.get() << "\n";                           // prints 42
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -651,7 +769,21 @@ This project is a simple async thread pool implementation in C++.
 
 ### [Tokenizer Tok](./Tokenizer_tok)
 
-A simple, dependency-free, single-header *source code tokenizer* written in ANSI C. It features an easy-to-use interface for manipulating tokens and concatenating them back into a string.
+A C library that splits source code into tokens according to a table of language rules, and `tok`, a highlighter for the terminal built on it. C, C++, Python and JavaScript are ready-made, and other languages are a table away. The texts of all tokens together always give the source again.
+
+```console
+$ printf 'int main(void) { return 0x2A; } // answer\n' > /tmp/a.c
+$ ./conjure run Tokenizer_tok tok --format tokens /tmp/a.c | head -8
+0 1:1 type "int"
+1 1:4 separator " "
+2 1:5 function "main"
+3 1:9 separator "("
+4 1:10 type "void"
+5 1:14 separator ")"
+6 1:15 separator " "
+7 1:16 separator "{"
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -726,6 +858,10 @@ git checkout -b feature/your-feature-name
 
 # Make your changes and submit a PR!
 ```
+
+## License
+
+The tools, the documentation and the projects named in the [LICENSE](./LICENSE) file are under the MIT license.
 
 ## 🌟 Community
 

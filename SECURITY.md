@@ -62,10 +62,11 @@ When contributing to this repository, please follow these security guidelines:
 
 1. **Avoid hardcoded credentials** - Never commit passwords, API keys, or secrets
 2. **Validate input** - Always validate and sanitize user input
-3. **Use safe functions** - Prefer safe string functions (e.g., `strncpy` over `strcpy`)
+3. **Use safe functions** - Prefer `std::string` or `snprintf` over `strcpy`/`sprintf` (`strncpy` does not always terminate the string)
 4. **Check buffer sizes** - Prevent buffer overflow vulnerabilities
 5. **Handle errors gracefully** - Don't expose sensitive information in error messages
-6. **Keep dependencies updated** - Use the latest stable versions of libraries
+6. **Do not invent cryptography** - Use a maintained library, authenticate everything you decrypt, and take randomness from the operating system
+7. **Keep dependencies updated** - Use the latest stable versions of libraries
 
 ## Acknowledgments
 

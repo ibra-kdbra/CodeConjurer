@@ -1,204 +1,56 @@
-# Getting Started
+How to build, test and run the projects.
 
-This guide will help you get up and running with the CodeConjurer projects.
+## With the tool of the repository
 
-## 📋 Prerequisites
-
-Before working with the projects in this repository, ensure you have the following installed:
-
-### Essential Tools
-- **Git** - For cloning the repository
-- **C++ Compiler** - GCC 9+, Clang 10+, or MSVC 2019+
-- **CMake** (3.16+) - Most projects use CMake for building
-- **Make** or **Ninja** - Build system
-
-### Optional Dependencies (Project-Specific)
-
-| Library | Projects Using It |
-|---------|-------------------|
-| [SFML](https://www.sfml-dev.org/) | Snake, Hangman, SFML_Multithread_verlet |
-| [SDL2](https://www.libsdl.org/) | POng, simplesdl2_game_template |
-| [OpenGL](https://www.opengl.org/) | Chess_3D, OpenGL_examples, Trigonometric-Functions, volumetric-clouds |
-| [GLFW](https://www.glfw.org/) | Chess_3D, volumetric-clouds |
-| [GLM](https://github.com/g-truc/glm) | Chess_3D, OpenGL_examples |
-| [Qt5](https://www.qt.io/) | WordProc |
-| [ncurses](https://invisible-island.net/ncurses/) | SystemMonitor, Terminal_File_Manager, Matrix_ScreenSaver |
-
-## 🚀 Quick Start
-
-### 1. Clone the Repository
+`./conjure` knows every project, the packages it needs, and its tests. It needs only Python 3. The package names are those of Ubuntu 24.04, where everything is tested.
 
 ```bash
 git clone https://github.com/ibra-kdbra/CodeConjurer.git
 cd CodeConjurer
+
+./conjure list                                     # all projects by category
+./conjure info Chess_Engine                        # packages and programs of one project
+sudo apt install $(./conjure deps Chess_Engine)    # install what it needs
+./conjure test Chess_Engine                        # build it and run its tests
+./conjure run Chess_Engine chess_uci               # run it
 ```
 
-### 2. Choose a Project
+Useful options of `build` and `test`:
 
-Navigate to the project directory you want to explore:
+| Option | Meaning |
+|--------|---------|
+| `--all`, `--category engines` | several projects at once |
+| `--compiler gcc` or `clang` | choose the compiler |
+| `--debug` | debug build |
+| `--sanitize address,undefined` | find memory errors and undefined behaviour |
+| `--parallel 4` | handle four projects at the same time |
+
+Everything is built in `build/<project>/`, so the project directories stay clean. When something fails, the end of the log is printed together with the packages the project needs.
+
+## Without the tool
+
+Every project is independent, and its README explains how to build it. Most use CMake:
 
 ```bash
-cd <project-name>
-# Example: cd Chess_3D
+cd Collatz
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+cmake --install build --prefix ~/.local      # optional
 ```
 
-### 3. Read the Project README
+A few small ones have only a Makefile: `make` and `make check`.
 
-Each project has its own README with specific build and run instructions:
+## Other systems
 
-```bash
-cat README.md
-# or open README.md in your editor
-```
+The projects are developed and tested on Linux with GCC and Clang. Each README says what is known about other systems. The packages have other names there: `./conjure info <project>` shows which libraries to look for.
 
-### 4. Build the Project
+## If it does not work
 
-Most projects follow one of these patterns:
-
-#### CMake Projects
-
-```bash
-mkdir build && cd build
-cmake ..
-cmake --build .
-```
-
-#### Make Projects
-
-```bash
-make
-```
-
-#### Direct Compilation
-
-```bash
-g++ -std=c++17 main.cpp -o main
-```
-
-## 🔧 Common Build Patterns
-
-### CMake with Dependencies
-
-For projects requiring external libraries:
-
-```bash
-mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-cmake --build . --config Release
-```
-
-### Installing Dependencies
-
-#### Ubuntu/Debian
-
-```bash
-# Essential build tools
-sudo apt update
-sudo apt install build-essential cmake git
-
-# Graphics libraries
-sudo apt install libsfml-dev libsdl2-dev libglfw3-dev libglm-dev
-
-# Qt5
-sudo apt install qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools
-
-# ncurses
-sudo apt install libncurses5-dev libncursesw5-dev
-```
-
-#### macOS (Homebrew)
-
-```bash
-# Essential tools
-brew install cmake
-
-# Graphics libraries
-brew install sfml sdl2 glfw glm
-
-# Qt5
-brew install qt@5
-
-# ncurses (usually pre-installed)
-brew install ncurses
-```
-
-#### Windows (vcpkg)
-
-```powershell
-# Install vcpkg if not already installed
-git clone https://github.com/Microsoft/vcpkg.git
-cd vcpkg
-.\bootstrap-vcpkg.bat
-
-# Install libraries
-.\vcpkg install sfml:x64-windows
-.\vcpkg install sdl2:x64-windows
-.\vcpkg install glfw3:x64-windows
-.\vcpkg install glm:x64-windows
-```
-
-## 📁 Project Structure
-
-Each project typically follows this structure:
-
-```
-project-name/
-├── README.md           # Project-specific documentation
-├── CMakeLists.txt      # CMake build configuration (if using CMake)
-├── Makefile            # Make build configuration (if using Make)
-├── src/                # Source files
-├── include/            # Header files
-├── assets/             # Resources (images, sounds, etc.)
-├── screenshots/        # Preview images
-└── tests/              # Test files (if available)
-```
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-#### "CMake not found"
-```bash
-# Install CMake
-# Ubuntu: sudo apt install cmake
-# macOS: brew install cmake
-# Windows: Download from cmake.org
-```
-
-#### "Library not found"
-Make sure you've installed the required dependencies for the specific project. Check the project's README for requirements.
-
-#### "C++17/20 features not supported"
-Update your compiler to a newer version:
-```bash
-# Check your compiler version
-g++ --version
-clang++ --version
-
-# Ubuntu: Install newer GCC
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-sudo apt update
-sudo apt install g++-11
-```
-
-#### "Permission denied" when running
-```bash
-chmod +x ./executable_name
-./executable_name
-```
-
-## 💡 Tips
-
-1. **Start Simple**: Begin with simpler projects like `Collatz` or `Hangman` before tackling complex ones like `MarbleMarcher`.
-
-2. **Read the Code**: Each project is an opportunity to learn. Take time to understand the implementation.
-
-3. **Check Issues**: If you encounter problems, check the GitHub Issues page for known problems and solutions.
-
-4. **Experiment**: Modify the code and see what happens! This is a playground after all.
-
-## 📚 Next Steps
-
-- [View all projects](Project-Overview)
-- [Browse by category](Project-Categories)
-- [Contribute to the project](Contributing)
+| Message | What to do |
+|---|---|
+| `CMake 3.16 or higher is required` | install a newer CMake, for example with `pip install cmake` |
+| a library is not found | `sudo apt install $(./conjure deps <project>)`; a window is optional in many projects, and CMake says what it leaves out |
+| the compiler does not know `-std=c++20` | GCC 11 or Clang 14 and newer are safe choices |
+| a program says that there is no display | it needs a desktop; over a network connection use `ssh -X`, or its commands for the terminal |
+| something else | look for it in the [issues](https://github.com/ibra-kdbra/CodeConjurer/issues), or [report it](https://github.com/ibra-kdbra/CodeConjurer/issues/new?template=bug_report.md) with the output |
