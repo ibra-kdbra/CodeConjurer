@@ -25,7 +25,7 @@ Scope. "The Software" above means:
 
   - the files in the main directory and in .github/, scripts/ and wiki/
   - Atari-Games/, Chess_Engine/, Collatz/, Customized_Operators/,
-    Design-Patterns/, FileLockSocket/, GenXPassword/, Hangman/,
+    Design-Patterns/, Dump_c++/, FileLockSocket/, GenXPassword/, Hangman/,
     JS-compiler/, JsonConverter/, Kalman-Filtering-Simulation/,
     KeyToValue/, Matrix_ScreenSaver/, NaiveCircuitSimulator/,
     Pipes_ScreenSaver/, POng/, Regular_Expression_Convertors/,
