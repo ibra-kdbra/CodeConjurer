@@ -238,6 +238,18 @@
       ]
     },
     {
+      "dir": "Mojan",
+      "title": "Mojan",
+      "category": "tools",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Text editor for the terminal with the usual keys, undo, search and colours for twelve languages. It takes care that no text is lost.",
+      "tech": "C17",
+      "programs": [
+        "mojan"
+      ]
+    },
+    {
       "dir": "staticpagegen",
       "title": "Static page generator",
       "category": "tools",

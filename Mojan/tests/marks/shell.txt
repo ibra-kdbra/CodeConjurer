@@ -1,0 +1,22 @@
+|#!/bin/sh
+|ccccccccc
+|if [ "$a" = 'x' ]; then echo a#b $1 ${#c} # end
+|kk...stts...sss....kkkk..........tt.ttttt.ccccc
+|for f in *.c; do export A="b $(d) \" e"; done
+|kkk...kk......kk.tttttt...sssssssseesss..kkkk
+|cat <<EOF | grep x
+|..................
+|  if $not $(code)
+|sssssssssssssssss
+|EOF
+|sss
+|echo 'two
+|.....ssss
+|lines' "and
+|ssssss.ssss
+|more"; exit 3
+|sssss..kkkk.n
+|a=$'it\'s $b' c=$((1 << e)) # no quote is open, and no text follows
+|..sssseesssss......n........ccccccccccccccccccccccccccccccccccccccc
+|exit
+|kkkk

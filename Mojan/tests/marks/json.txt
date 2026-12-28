@@ -1,0 +1,2 @@
+|{"a": [1, -2.5e3, true, null, "b\n"], "c" : "d"}
+|.ttt...n...nnnnn..kkkk..kkkk..ssees...ttt...sss.

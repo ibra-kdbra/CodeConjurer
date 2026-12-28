@@ -1,49 +1,33 @@
-#ifndef HIGHLIGHT_H
-#define HIGHLIGHT_H
+/* Colours for the lines of a text.
+ *
+ * What a line looks like depends on the state in which the line before it ended, for example
+ * inside a comment. The states are kept in the lines and are found from top to bottom, only as
+ * far as the screen needs them and in pieces, so that opening a comment at the top of a long file
+ * does not block. The result depends on the text alone. */
+#ifndef MOJAN_HIGHLIGHT_H
+#define MOJAN_HIGHLIGHT_H
 
-#include "rows.h"
-#include "strbuf.h"
+#include "syntax.h"
+#include "text.h"
 
-typedef struct {
-    char *file_type;
-    char **file_exts; // file extensions
-    char **keywords;
-    char *sl_comment_start; // start of single-line comment
-    char *ml_comment_start; // start of multi-line comment
-    char *ml_comment_end;   // end of multi-line comment
-    int flags;              // for choosing what to highlight
-} SyntaxInfo;
-
-enum Highlight {
-    // code highlighting
-    HL_DEFAULT = -50,
-    HL_HEADER,
-    HL_CHAR,
-    HL_ESC_SEQ,
-    HL_COMMENT,
-    HL_NUMBER,
-    HL_PREPROC,
-    HL_KEYWORD1,
-    HL_KEYWORD2,
-    HL_FUNC,
-
-    HL_MATCH,     // search results highlighting
-    HL_NON_PRINT, // for non printable chars
+struct highlight {
+    struct syntax syntax;
+    size_t known;    /* lines before this one have the right state */
+    size_t from, to; /* states of these lines are right if the first of them is */
 };
 
-enum SyntaxFlags
-{
-    HIGHLIGHT_NUMBERS = 1,
-    HIGHLIGHT_CHARS = 1 << 1,
-    HIGHLIGHT_C_PREPROCS = 1 << 2,
-    HIGHLIGHT_IGNORE_CASE = 1 << 3,
-    HIGHLIGHT_FUNCTIONS = 1 << 4
-};
+/* Lines longer than this are shown without colours, and their content does not influence the
+ * lines after them. */
+#define HIGHLIGHT_LINE_LIMIT ((size_t)256 << 10)
 
-int select_syntax_hl(const char *filename);
-int syntax_update(EditorRow *row);
-void highlight(EditorRow *row, int index, int len, StringBuffer *sbptr);
-void highlight_match_set(EditorRow *row, int index, int len);
-void highlight_match_reset();
+void highlight_reset(struct highlight *h, const struct language *lang);
+void highlight_free(struct highlight *h);
+/* Lines first+1 ... first+removed were taken out and `added` new ones were put in; the line
+ * `first` was changed. */
+void highlight_edited(struct highlight *h, size_t first, size_t removed, size_t added);
+/* Works towards knowing the state of `line` and looks at about `budget` bytes. True when done. */
+bool highlight_advance(struct highlight *h, struct text *t, size_t line, size_t budget);
+/* Writes the face of every byte of the line. */
+void highlight_line(struct highlight *h, const struct text *t, size_t line, uint8_t *faces);
 
 #endif

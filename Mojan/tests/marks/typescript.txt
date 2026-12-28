@@ -1,0 +1,4 @@
+|interface A { readonly x: string ; y?: number }
+|ttttttttt.....kkkkkkkk....tttttt.......tttttt..
+|type B = keyof typeof a ;
+|tttt.....kkkkk.kkkkkk....

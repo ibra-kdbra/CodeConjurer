@@ -1,0 +1,12 @@
+|SELECT a FROM t WHERE b = 'it''s';
+|kkkkkk...kkkk...kkkkk.....sssssss.
+|select Count(*), t.date, "from", 1.5e3 -- all
+|kkkkkk.fffff.....................nnnnn.cccccc
+|/* a
+|cccc
+|b */ insert into x values (N'y', X'00', 'two
+|cccc.kkkkkk.kkkk...kkkkkk..ssss..sssss..ssss
+|lines', NULL, int4, 12);
+|ssssss..kkkk........nn..
+|create table t (a INTEGER, b varchar(20));
+|kkkkkk.kkkkk......ttttttt....ttttttt.nn...

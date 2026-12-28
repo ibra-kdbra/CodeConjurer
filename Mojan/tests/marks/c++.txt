@@ -1,0 +1,12 @@
+|auto s = R"x(a "b" )y" /* no
+|tttt.....sssssssssssssssssss
+|comment )x" + 1;
+|sssssssssss...n.
+|co_await f(LR"(z)"); class A final : public B {};
+|kkkkkkkk...sssssss...ttttt...kkkkk...kkkkkk......
+|int n = 0b1010'0101; auto c = u8'x';
+|ttt.....nnnnnnnnnnn..tttt.....sssss.
+|template <typename T> concept C = requires { x; };
+|tttttttt..tttttttt....ttttttt.....kkkkkkkk........
+|R"0123456789abcdefg(too long)" x
+|ssssssssssssssssssssssssssssss..

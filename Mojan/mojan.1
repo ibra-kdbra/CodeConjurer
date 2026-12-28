@@ -1,0 +1,138 @@
+.TH MOJAN 1 2026-12-28 "mojan 1.0.0" "User Commands"
+.SH NAME
+mojan \- small text editor for the terminal
+.SH SYNOPSIS
+.B mojan
+.RI [ OPTION ]...
+.RB [ + \fILINE\fR[ : \fICOLUMN\fR]]
+.RI [ FILE ]
+.SH DESCRIPTION
+.B mojan
+edits one text file in the terminal and shows source code in colours.
+A
+.I FILE
+that does not exist is created when it is saved.
+The keys are the usual ones: Ctrl+S saves, Ctrl+F searches, Ctrl+Q quits.
+F1 shows all of them.
+.SH OPTIONS
+.TP
+.BR + \fILINE\fR[ : \fICOLUMN\fR]
+Starts at this place. Both numbers begin with 1.
+.TP
+.BR \-R ", " \-\-read\-only
+No change is possible.
+.TP
+.BI \-\-tab\-width " N"
+Distance of the tab stops, from 1 to 16. The default is 4.
+.TP
+.B \-\-spaces
+The Tab key inserts spaces.
+.TP
+.BI \-\-syntax " NAME"
+Uses the colours for this language, whatever the file is called;
+.B none
+switches them off.
+.TP
+.B \-\-list\-syntax
+Prints the names of the languages and the file names they are used for.
+.TP
+.B \-\-no\-autoclose
+Brackets and quotes are not closed automatically.
+.TP
+.B \-\-osc52
+Copied text is also sent to the clipboard of the terminal, if the terminal allows that.
+.TP
+.BI \-\-colour " MODE"
+One of
+.BR auto ", " never ", " 16 ", " 256 " and " full .
+.B auto
+decides by the variables
+.BR NO_COLOR ", " COLORTERM " and " TERM .
+.B \-\-color
+is the same.
+.TP
+.BR \-h ", " \-\-help
+Prints a summary.
+.TP
+.B \-\-version
+Prints the version.
+.TP
+.B \-\-
+Ends the options.
+.SS Without a terminal
+.TP
+.BI \-\-replay " KEYFILE"
+Presses the keys that are written in this file and prints the result;
+.B \-
+reads them from standard input.
+.TP
+.BI \-\-size " ROWS" x COLUMNS
+Size of the window. The default is 24x80.
+.TP
+.BI \-\-dump " WHAT"
+What is printed at the end:
+.BR screen ,
+.B text
+(the bytes that saving would write),
+.B colours
+(one letter for each column) or
+.BR nothing .
+.PP
+In the key file every character stands for itself, and line breaks mean nothing.
+Other keys are written as
+.BR <Enter> ", " <Esc> ", " <Tab> ", " <Backspace> ", " <Delete> ", " <Up> ", " <Down> ,
+.BR <Left> ", " <Right> ", " <Home> ", " <End> ", " <PageUp> ", " <PageDown> " and " <F1>
+to
+.BR <F12> ,
+with the modifiers
+.BR C\- ", " S\- " and " A\- ,
+for example
+.B <C\-f>
+or
+.BR <S\-Right> .
+.B <lt>
+is the character
+.BR < .
+There are also
+.BR <paste> \fItext\fR </paste> ,
+.B <resize 10x40>
+for a new size,
+.B <wait 500>
+for milliseconds that pass,
+.B <bytes 1b 5b 41>
+for the bytes a terminal sends, and
+.B <# remark>\fR.
+.SH FILES
+.TP
+.IB NAME .save
+A changed text is written here when the program is ended by a signal, for example because the
+terminal was closed. A file that can only be overwritten in place, for example because it has
+several hard links, has a copy of the new text here until it is saved. If the name exists already, a
+number is added. If the directory cannot be written to, the file is created in the home directory or
+in the directory for temporary files. The next start with the same file mentions the newest one.
+.TP
+.I .mojan\-*
+The new content of a file while it is saved. It is left over only if the program is killed in this
+moment, and can be removed.
+.SH ENVIRONMENT
+.TP
+.B MOJAN_OPTIONS
+Options that come before those of the command line, separated by blanks.
+.TP
+.BR NO_COLOR ", " COLORTERM ", " TERM
+See
+.BR \-\-colour .
+.TP
+.B TMPDIR
+Directory for temporary files; the default is
+.IR /tmp .
+.SH EXIT STATUS
+.TP
+.B 0
+The user has quit.
+.TP
+.B 1
+The file could not be opened, or another error of the system.
+.TP
+.B 2
+Wrong use.

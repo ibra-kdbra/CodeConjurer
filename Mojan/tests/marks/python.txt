@@ -1,0 +1,28 @@
+|x = 1_000 + 2.5e-3  # sum
+|....nnnnn...nnnnnn..ccccc
+|@app.route("/x")
+|pppppppppp.ssss.
+|def f(self) -> int: return """a
+|ttt............ttt..kkkkkk.ssss
+|b ' " ''' c
+|sssssssssss
+|""" + '''d "" \n
+|sss...ssssssssee
+|''' + rb'\n' + f"{x}" + Rb"\""
+|sss...ssssss...ssssss...ssssss
+|print(x.int, x.if, 0xFF, 3j, 1., 0b11, 1.real)
+|...................nnnn..nn..nn..nnnn..n......
+|match command:
+|kkkkk.........
+|    case [x, 1]: type = 3
+|....kkkk.....n...tttt...n
+|match = case(4)
+|.............n.
+|type X = int
+|kkkk.....ttt
+|async with a as b: await c ; lambda q: None
+|kkkkk.kkkk...kk....kkkkk.....tttttt....kkkk
+|s = 'open \
+|....sssssse
+|closed' + bx'no' + u'yes'
+|sssssss.....ssss...ssssss

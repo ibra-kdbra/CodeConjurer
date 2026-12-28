@@ -1,0 +1,20 @@
+|let u = `http://a.b/${n}/`; var y;
+|ttt.....ssssssssssssee.ess..ttt...
+|x.delete(a) ; delete x.int ; a?.new ; [...new Set()]
+|..............kkkkkk......................kkk.......
+|r = /[/"]\/x/gi.test(s) / 2 / 3; // d
+|....sssssssssss...........n...n..cccc
+|return /a/ ; b = c /a/ d; i++ / 2 / x;
+|kkkkkk.sss......................n.....
+|`one ${ `two ${ {a: 1} } three` } four
+|sssssee.sssssee.....n..esssssss.esssss
+|five \` ${"}"} ` + 0xFFn + 1_000.5e-3 ;
+|ssssseeseesssess...nnnnn...nnnnnnnnnn..
+|/* a
+|cccc
+|b */ async function* f() { yield 1n; }
+|cccc.kkkkk.tttttttt........kkkkk.nn...
+|'it\'s' + "a\u{1F600}b" + '\x41'
+|ssseess...sseeeeeeeeess...seeees
+|const {a} = this ;
+|ttttt.......kkkk..

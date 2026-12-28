@@ -1,0 +1,8 @@
+|public non-sealed class A extends B { int x = 0x1FL; }
+|kkkkkk.kkkkkkkkkk.ttttt...kkkkkkk.....ttt.....nnnnn...
+|String s = """
+|...........sss
+|  a "b" \n
+|ssssssssee
+|  """ + 'c' ; var y = 1.5f ;
+|sssss...sss...ttt.....nnnn..

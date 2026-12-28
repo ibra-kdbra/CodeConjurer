@@ -1,0 +1,8 @@
+|#region a "b
+|ppppppp.....
+|var s = @"a\b ""c""
+|ttt.....sssssssssss
+|d" + $"{x}" + $@"y" + @class + """
+|ss...ssssss...sssss............sss
+|e "" f """ ; foreach (int i in x) yield return 1.5m;
+|ssssssssss...kkkkkkk..ttt...kk....kkkkk.kkkkkk.nnnn.
