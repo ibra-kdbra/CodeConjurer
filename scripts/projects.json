@@ -172,6 +172,18 @@
       ]
     },
     {
+      "dir": "Customized_Operators",
+      "title": "Customized Operators",
+      "category": "libraries",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "opword, a header-only library for words as operators: 17 /mod/ 5, x <is> 1 or 4, and your own words in one line.",
+      "tech": "C++17",
+      "programs": [
+        "opword-demo"
+      ]
+    },
+    {
       "dir": "Collatz",
       "title": "Collatz",
       "category": "algorithms",

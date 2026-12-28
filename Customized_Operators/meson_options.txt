@@ -1,0 +1,2 @@
+option('demo', type: 'boolean', value: true, description: 'Build the program opword-demo; not as a subproject')
+option('tests', type: 'boolean', value: true, description: 'Build the tests; not as a subproject')

@@ -1,19 +1,46 @@
-project('mage-hand', 'cpp', default_options: ['cpp_std=c++17'])
+project('opword', 'cpp',
+  version: '1.0.0',
+  meson_version: '>=1.1',
+  default_options: ['cpp_std=c++17', 'warning_level=2', 'buildtype=release'])
 
-literals_generator = executable('generate-literal-operators', 'generate-literal-operators.cpp',
-  override_options: ['cpp_std=c++17'],
-  native: true)
+opword_dep = declare_dependency(include_directories: include_directories('include'), version: meson.project_version())
+meson.override_dependency('opword', opword_dep)
 
-literals_header = custom_target('literals-header',
-  output: ['literals.h'],
-  command: [literals_generator, '@OUTPUT@'],
-  install: true,
-  install_dir: get_option('includedir') + '/' + 'mage-hand')
+opword_headers = [
+  'arithmetic.hpp',
+  'choice.hpp',
+  'comparison.hpp',
+  'core.hpp',
+  'literals.hpp',
+  'membership.hpp',
+  'opword.hpp',
+  'tolerance.hpp',
+  'version.hpp',
+]
+opword_detail_headers = [
+  'floating.hpp',
+  'operand.hpp',
+  'range.hpp',
+  'values.hpp',
+]
+foreach header : opword_headers
+  install_headers('include/opword' / header, subdir: 'opword')
+endforeach
+foreach header : opword_detail_headers
+  install_headers('include/opword/detail' / header, subdir: 'opword/detail')
+endforeach
 
-main_test = executable('main-test', 'test.cpp', literals_header,
-  override_options: ['cpp_std=c++17'],
-  cpp_args: ['-Wno-literal-suffix', '-Wno-parentheses'])
-test('Main test', main_test)
+import('pkgconfig').generate(
+  name: 'opword',
+  description: 'Words as infix operators for C++17',
+  version: meson.project_version(),
+  install_dir: get_option('datadir') / 'pkgconfig',
+)
 
-install_headers('comparisons.h', 'containers.h', 'type-traits.h', 'mage-hand.h', 'math.h',
-  subdir: 'mage-hand')
+if get_option('demo') and not meson.is_subproject()
+  demo = executable('opword-demo', 'demo/demo.cpp', dependencies: opword_dep, install: true)
+endif
+
+if get_option('tests') and not meson.is_subproject()
+  subdir('tests')
+endif

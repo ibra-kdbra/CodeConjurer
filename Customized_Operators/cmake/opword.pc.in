@@ -1,0 +1,7 @@
+prefix=@opword_pc_prefix@
+includedir=@opword_pc_includedir@
+
+Name: opword
+Description: @PROJECT_DESCRIPTION@
+Version: @PROJECT_VERSION@
+Cflags: -I${includedir}
