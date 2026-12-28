@@ -287,10 +287,14 @@ This aims to enable the "pay only what you use policy" of C++ at compile time.
 
 ### [Customized Operators](./Customized_Operators)
 
-Implements custom operators for C++.
+`opword`, a header-only C++17 library for words as operators: `17 /mod/ 5`, `x <is> 1 or 4`, `1 <lt>= x <lt> 5`. You define your own words in one line, comparisons between signed and unsigned numbers are right, and an optimising compiler leaves nothing of it but the function call.
 
-#### Like what?
-In C++, one cannot create new operators such as `<>` or `|&`. However, you can create a variable named `x` of a newly created type with an irrelevant name and overload the operators `<` and `>` so that you can write `< x >`, creating new operators of sorts.
+```cpp
+inline constexpr auto gcd = opword::define<struct gcd, opword::star>([](int a, int b) { return std::gcd(a, b); });
+
+std::cout << 6 *gcd* 4;       // 2
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
