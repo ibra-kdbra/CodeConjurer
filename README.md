@@ -611,27 +611,18 @@ A collection of examples created while taking a Computer Graphics course to bett
 
 #
 
-### [Pfad](./PFAD)
-A refactored Proof-of-concept originally developed in 2022 to print all function calls with their arguments data types and values using Ptrace during program execution.
+### [PFAD](./PFAD)
 
-#
+`calltrace` starts a program and reports every call of its functions with the names, types and values of all arguments, without changing the program or adding output statements. It needs only debug information (`-g`), follows threads and child processes, and can count calls or write JSON.
 
-### [Pipes Screen Saver](./Pipes_ScreenSaver)
+For a small shop program, `calltrace -r -x shop::digits ./shop` prints (`-x` leaves a function out):
 
-`pipes`, a screen saver for the terminal: a pipe grows over the window in straight pieces and bends, and comes in again at the opposite side in another colour. It can repeat a picture exactly and write pictures as text.
-
-```console
-$ ./conjure run Pipes_ScreenSaver pipes --print 64x10 --seed 5 --pipes 3 --style round --cross join --frames 100
-    │     │ │         │        ╭┼──    ────────┼────┼─╮  ││  ││
-    │     ├─┤         │ ╭───┬─╮││              ╰─╮  │ ╰──┼┼──╯│
-    │     │ │         ├─╯   │ │││                │  │ ╭──┼╯   │
-    ╰─────┼─┼─────────┼─────┤ ├┼╯                ╰──┤ ╰──┼────┤
-          │ │         ├─────┼─┤│╭────╮              │    │    │
-          │ │         │     │  ││    │              │    │    │
-          │ │         │     │  ││    │            ╭─┼┬──┬╯    │
-          │ │         │     │  ││    ╰─────────╮  │ ││  ╰╮╭──╮│
-────╮     │ │         │     │  ││              │  ╰─┤│   ││  │├─
-    │     │ │         │     ╰──╯│              │    ├╯   ││  ││
+```text
+main()   shop.cpp:13
+  shop::total(const Item& item = {name = "nail\n5 cm", count = 100, price = 0.05}, float discount = 0.5)   shop.cpp:8
+  = 2.5
+  shop::print(Kind kind = Kind::tool, const char* text = "nail\n5 cm", double* sum = 0x7fffffffece8 -> 2.5)   shop.cpp:10
+= 2
 ```
 
 <div align="right"> 
