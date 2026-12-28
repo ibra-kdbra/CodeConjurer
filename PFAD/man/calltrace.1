@@ -1,0 +1,197 @@
+.TH CALLTRACE 1 2026-12-27 "calltrace 1.0.0" "User Commands"
+.SH NAME
+calltrace \- report every call of the functions of a program with its arguments
+.SH SYNOPSIS
+.B calltrace
+.RI [ OPTIONS ]
+.RB [ \-\- ]
+.I PROGRAM
+.RI [ ARGUMENTS ...]
+.br
+.B calltrace
+.RI [ OPTIONS ]
+.B \-p
+.I PID
+.SH DESCRIPTION
+.B calltrace
+starts a program and reports every call of its functions:
+name, source file and line, and all arguments with type, name and value.
+The program is not changed; it only has to be compiled with debug information
+.RB ( \-g ).
+Calls in all threads and child processes are reported.
+The report goes to standard error.
+.PP
+A
+.I PROGRAM
+without a slash is searched in
+.BR PATH .
+Options end at the name of the program.
+.SH OPTIONS
+.SS Report
+.TP
+.BR \-o ", " \-\-output " \fIFILE\fR"
+Write the report to
+.I FILE
+instead of standard error.
+.TP
+.B \-\-json
+Write one JSON object per line.
+.TP
+.BR \-r ", " \-\-return
+Report the end of each call with the returned value, too.
+.TP
+.BR \-c ", " \-\-count
+Do not report single calls,
+but write a table with the number of calls of each function at the end.
+.TP
+.B \-\-time
+With
+.BR \-\-count :
+also the time from the start to the end of the calls.
+.TP
+.BR \-l ", " \-\-list
+List the functions that would be traced, on standard output,
+and do not start the program.
+.TP
+.B \-\-addresses
+Show the address of each called function.
+.TP
+.B \-\-no\-types
+Leave out the types of the parameters.
+.TP
+.BI \-\-color " WHEN"
+Colored text:
+.BR auto " (the default), " always " or " never .
+.SS Selection
+In a pattern
+.B *
+stands for any text and
+.B ?
+for one character.
+It must match the whole name, for example
+.BR shop::* .
+.TP
+.BR \-f ", " \-\-function " \fIPATTERN\fR"
+Only functions whose full name matches.
+The name contains namespaces and classes but no parameters.
+May be repeated.
+.TP
+.BR \-x ", " \-\-exclude " \fIPATTERN\fR"
+Leave out functions, also those chosen with
+.BR \-f .
+.TP
+.BI \-\-file " PATTERN"
+Only functions from matching source files.
+.TP
+.BI \-\-exclude\-file " PATTERN"
+Leave out functions from matching source files.
+.TP
+.BR \-d ", " \-\-depth " \fIN\fR"
+Only calls down to this depth on the stack; the outermost call has depth 0.
+.TP
+.BI \-\-max\-calls " N"
+Stop tracing after
+.I N
+calls; the program runs on.
+.TP
+.B \-\-libraries
+Also functions of shared libraries that have debug information.
+.SS Values
+.TP
+.BI \-\-elements " N"
+Highest number of array elements to show (default 8).
+.TP
+.BI \-\-string " N"
+Highest number of characters of a text to show (default 80).
+.TP
+.BI \-\-nesting " N"
+How many levels of members and pointers to follow (default 2).
+.TP
+.BI \-\-pointer\-elements " NAME" = N
+Show
+.I N
+elements behind the pointer parameter
+.IR NAME .
+.I N
+can be the name of the parameter with the length.
+.SS Processes
+.TP
+.BR \-p ", " \-\-pid " \fIPID\fR"
+Trace a running program until it ends or Ctrl-C is pressed.
+Then it runs on without the tracer.
+.TP
+.B \-\-no\-follow
+Do not trace child processes.
+.TP
+.B \-\-aslr
+Do not switch off the random arrangement of addresses.
+.TP
+.BI \-\-debug\-directory " DIR"
+Where separate debug files are installed (default
+.IR /usr/lib/debug ).
+.SS Information
+.TP
+.BR \-h ", " \-\-help
+Show a short description of the options.
+.TP
+.B \-\-version
+Show the version.
+.SH EXIT STATUS
+The status is that of the program, or
+.TP
+.RI 128+ N
+if signal
+.I N
+has ended it,
+.TP
+125
+if
+.B calltrace
+itself failed,
+.TP
+126
+if the program cannot be executed,
+.TP
+127
+if it was not found.
+.PP
+With
+.B \-\-list
+and
+.B \-\-pid
+the status is 0 for success.
+.SH NOTES
+Calls that the compiler has replaced by the body of the function
+are not reported.
+Programs should be compiled with
+.B \-g \-Og
+(GCC) or
+.B \-g \-O0
+(Clang).
+.PP
+Tracing needs the system call
+.BR ptrace (2),
+which is forbidden in many containers;
+.B docker run
+then needs
+.BR \-\-cap\-add=SYS_PTRACE .
+Set-user-ID programs run without their additional rights.
+.SH EXAMPLES
+Everything in the namespace
+.BR shop ,
+with the results:
+.PP
+.RS
+calltrace \-r \-f 'shop::*' ./shop
+.RE
+.PP
+How often each function of the own source files is called:
+.PP
+.RS
+calltrace \-c \-\-file '*.cpp' \-o table.txt ./shop
+.RE
+.SH SEE ALSO
+.BR gdb (1),
+.BR strace (1),
+.BR ltrace (1),
+.BR ptrace (2)

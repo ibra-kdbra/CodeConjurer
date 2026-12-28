@@ -28,7 +28,7 @@ Scope. "The Software" above means:
     Design-Patterns/, Dump_c++/, FileLockSocket/, GenXPassword/, Hangman/,
     JS-compiler/, JsonConverter/, Kalman-Filtering-Simulation/,
     KeyToValue/, Matrix_ScreenSaver/, Mojan/, NaiveCircuitSimulator/,
-    Pipes_ScreenSaver/, POng/, Regular_Expression_Convertors/,
+    PFAD/, Pipes_ScreenSaver/, POng/, Regular_Expression_Convertors/,
     SFML_Multithread_verlet/, staticpagegen/, SystemMonitor/,
     Terminal_File_Manager/, Thread_Pool/ and Tokenizer_tok/
 

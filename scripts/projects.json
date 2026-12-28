@@ -250,6 +250,25 @@
       ]
     },
     {
+      "dir": "PFAD",
+      "title": "PFAD",
+      "category": "tools",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "calltrace: reports every function call of a program with the names, types and values of all arguments.",
+      "tech": "C++17, ptrace, DWARF",
+      "apt": [
+        "zlib1g-dev"
+      ],
+      "apt_optional": [
+        "libzstd-dev",
+        "gdb"
+      ],
+      "programs": [
+        "calltrace"
+      ]
+    },
+    {
       "dir": "staticpagegen",
       "title": "Static page generator",
       "category": "tools",
