@@ -1,0 +1,5 @@
+#pragma once
+
+namespace verlet::apps {
+constexpr const char* version = "@PROJECT_VERSION@";
+}

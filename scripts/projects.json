@@ -98,6 +98,24 @@
       ]
     },
     {
+      "dir": "SFML_Multithread_verlet",
+      "title": "SFML Multithread Verlet",
+      "category": "engines",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Thousands of colliding discs on several threads, with the same result to the last bit for any number of threads.",
+      "tech": "C++17, SFML",
+      "apt_optional": [
+        "libsfml-dev",
+        "xvfb"
+      ],
+      "programs": [
+        "verlet-run",
+        "verlet-bench",
+        "verlet-view"
+      ]
+    },
+    {
       "dir": "JS-compiler",
       "title": "JavaScript compiler",
       "category": "languages",

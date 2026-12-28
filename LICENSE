@@ -29,8 +29,8 @@ Scope. "The Software" above means:
     JS-compiler/, JsonConverter/, Kalman-Filtering-Simulation/,
     KeyToValue/, Matrix_ScreenSaver/, NaiveCircuitSimulator/,
     Pipes_ScreenSaver/, POng/, Regular_Expression_Convertors/,
-    staticpagegen/, SystemMonitor/, Terminal_File_Manager/, Thread_Pool/
-    and Tokenizer_tok/
+    SFML_Multithread_verlet/, staticpagegen/, SystemMonitor/,
+    Terminal_File_Manager/, Thread_Pool/ and Tokenizer_tok/
 
 This repository also contains projects by other authors. Every other directory
 is covered only by the license file it contains, if any. Bundled libraries,
