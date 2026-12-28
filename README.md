@@ -430,6 +430,32 @@ a,b
 
 #
 
+### [Kalman Filtering Simulation](./Kalman-Filtering-Simulation)
+
+A vehicle drives over a plane, and a Kalman filter works out where it is from GPS, a gyroscope and beacons, each with noise and faults. `kfsim` runs scenarios and compares a linear, an extended and an unscented filter with the truth, `kfview` shows a run in a window, and the library `kfs` contains the filters for your own programs.
+
+<div align="center">
+<img alt="The viewer: the vehicle on its way with GPS fixes, beacons and the estimate" width="520" src="./Kalman-Filtering-Simulation/doc/viewer.png">
+</div>
+
+```console
+$ ./conjure run Kalman-Filtering-Simulation kfsim compare --scenario turns --runs 20 --from 30 2>/dev/null
+scenario  sharp turns at constant speed
+seeds     1 and the following, 20 in all
+
+            position error, m   heading     speed   gyro offset      NEES        GPS fixes    wrong
+filter      RMSE    largest      deg         m/s   at end, deg/s  (expected)  used refused   beacons
+lkf         4.37      25.18    28.63        0.96               -    4.09 (4)  2979       1         -
+ekf         2.72      10.60     1.99        0.79           0.012    3.18 (5)  2923       4         -
+ukf         2.72      10.59     1.96        0.79           0.012    3.14 (5)  2923       4         -
+```
+
+<div align="right"> 
+<a href="#projects-titles"> 📚 </a>
+</div>
+
+#
+
 ### [Key To Value](./KeyToValue/)
 
 A C library and the tool `k2v` for simple configuration files with one `name = "value"` per line. It hands out typed values, says exactly what is wrong and where, and changes single values without disturbing comments and order.
