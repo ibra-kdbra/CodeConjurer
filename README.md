@@ -533,20 +533,31 @@ s     @    &     9V        9(#\tX oX]\J     }  9     _30?      p
 
 #
 
-### [Mojan](./Mojan/)
+### [Mojan](./Mojan)
 
-A simple, minimal & performant text editor written in C with C's Standard Library and `glib`.
+A small text editor for the terminal, in C17 with nothing but the C library. It uses the usual keys (Ctrl+S, Ctrl+F, Ctrl+Z), shows twelve languages in colours, and takes care of your text: if the disk is full, the program is killed or the terminal is closed, you still have the old file or a complete copy of the new text.
 
-With **Syntax highlighting** supported for:
+Keys can also come from a file or a pipe, which is useful for scripts:
 
-- C/C++
-- JavaScript
-- Python
-- SQL
+```console
+$ printf '<C-f>resize<Down>' | ./conjure run Mojan mojan --replay - --size 11x72 Mojan/src/mem.c
+        if (want > SIZE_MAX / 2 / size)
+            return false;
+    }
+    memcpy(&old, block, sizeof old);
+    old = mem_resize(old, want * size);
+    if (!old)
+        return false;
+    memcpy(block, &old, sizeof old);
+    *room = want;
+Mojan/src/mem.c  C                                       Line 69, Col 15
+Find: resize                                                      2 of 2
+```
 
-**Preview:**
+```bash
+./conjure run Mojan mojan notes.txt
+```
 
-<img src="./Mojan/img/captured.png" width="400" alt="mojan">
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
