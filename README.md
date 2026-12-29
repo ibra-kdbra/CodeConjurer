@@ -699,13 +699,13 @@ loading failed: the file does not exist
 #
 
 ### [Open Gl Examples](./OpenGL_examples)
-A collection of examples created while taking a Computer Graphics course to better understand OpenGL and apply techniques learned from the literature.
 
-&emsp; **Preview:**
+Twenty-four small programs in C++17 for OpenGL 3.3 and later. Each shows one technique of real-time graphics, from the first triangle to shadows, water, grass, clouds and materials described by physics. Move through the scene, switch the technique on and off with a key, and read in the folder of the example how it works.
 
-&emsp;
-<img src="./OpenGL_examples/screenshots/grass_1.png" width="100"> <img src="./OpenGL_examples/screenshots/shadow_mapping_2.png" width="100"> <img src="./OpenGL_examples/screenshots/water_1.png" width="100"> <img src="./OpenGL_examples/screenshots/tree_2.png" width="100"> <br>
-&emsp; <img src="./OpenGL_examples/screenshots/clouds_1.png" width="150"> <img src="./OpenGL_examples/screenshots/lod_terrain_2.png" width="150"> <img src="./OpenGL_examples/screenshots/volumetric_light_2.png" width="100">
+<img src="./OpenGL_examples/doc/water.png" width="240" alt="water"> <img src="./OpenGL_examples/doc/volumetric_light.png" width="240" alt="volumetric light"> <img src="./OpenGL_examples/doc/pbr_lighting.png" width="240" alt="materials">
+
+Everything in the scenes is calculated: shapes, textures, landscapes and skies. Every example also draws into a file without a window: `water/build/water --render water.png`.
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -1053,7 +1053,16 @@ $ ./conjure run Trigonometric-Functions TrigonometricFunctions --table --functio
 
 ### [Vite Fa Config](./ViteFA_config)
 
-`ViteFA_config` is a highly efficient configuration management system implemented in **C**. It is designed to handle over 100,000 concurrent agent connections with sub-second propagation of configuration changes. The system uses **MySQL** for storage and relies on **libshmcache** for shared memory management. The shared memory type is configured to **mmap**, and `recycle_valid_entries` must be set to **false** for the cache.
+`vitefa` keeps the settings of your programs in one place and brings them to many machines. You change a setting once; within a fraction of a second it is in the shared memory of every machine that belongs to the environment. Programs read it there without a network request, and go on reading the last known values if the network or all servers are away.
+
+```sh
+vitefa env add shop
+vitefa set shop title 'Summer sale'
+vitefa read title --env shop          # Summer sale
+```
+
+One C++17 program is server, follower, agent and administration tool; a small library reads the settings in C and C++ programs. All connections use TLS 1.3, and every administrator, agent and follower has a key of its own.
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
