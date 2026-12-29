@@ -538,6 +538,26 @@
       ]
     },
     {
+      "dir": "OpenGL_examples",
+      "title": "OpenGL examples",
+      "category": "graphics",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "24 examples of real-time graphics, from a first triangle to water, clouds and physical materials.",
+      "tech": "C++17, OpenGL 3.3",
+      "apt": [
+        "libglfw3-dev",
+        "libglm-dev",
+        "libopengl-dev",
+        "libgl-dev",
+        "libegl-dev",
+        "libpng-dev",
+        "libgtest-dev",
+        "libx11-dev",
+        "xvfb"
+      ]
+    },
+    {
       "dir": "Pipes_ScreenSaver",
       "title": "Pipes Screen Saver",
       "category": "graphics",

@@ -1,29 +1,87 @@
-# Grass
+# grass
 
-![screenshot1](../screenshots/grass_1.png)
+A meadow with 90000 blades. Gusts of wind run over it.
 
-The classical approach to display grass is to use the billboard approach, where two planes of partially transparent textures are
-displayed. This has the advantage to have a detailled image of grass (depending on the texture). But is pretty rigid.
+![grass](../doc/grass.png)
 
-In this examples, individual blades of grass are displayed, the advantage to display grass blade by blade is that they can move
-more freely. Here a perlin noise is used to simulate wind.
+## How it works
 
-Two approaches are used to display a huge quantity of grass, either instanced drawing or generate the grass in the geometry shader.
-In both cases, the model matrices are generated in cpu and stored in a huge buffer. In the instanced drawing case, the same blade is drawn
-multiple time with a single draw call. For each drawing instance, a different model matrix from the buffer will be used to position the blade.
+No blade is stored anywhere. `blade.glsl` is a function: the number of a blade and the number of one of its seven
+corners go in, the place, the normal and the colour come out. The place of the root, the size, the direction and the
+shade are random values that depend only on the number of the blade. That is why a blade is the same in every picture.
 
-In the geometry shader case, a single call is also used, but the geometry is created inside the geometry shader.
+The function can be called in two ways, and that is what the example compares:
 
-The goal of implementing both case was to compare the performance, but they have pretty similar performance on my computer.
+- **Copies in one call** (`1`): `glDrawArraysInstanced` draws a strip of seven corners 90000 times. The vertex shader
+  `copies.vert` gets the number of the copy.
+- **Geometry shader** (`2`): one point is drawn for each blade, and `grow.geom` turns the point into a strip.
 
-The advantage of both these methods is that there are very few cpu-gpu transfer, except the very large matrix buffer done at the initialisation.
-This means that a huge quantity of grass can be drawn.
-On my computer (Intel HD Graphics 620, with core i7-7500U), I get 60fps for 90k blades of grass and ~18fps for 360k blades of grass for both implementations.
+`F3` shows the time the card needs for each of the two.
 
-Each blade of grass uses its position in the world to get the wind value, from a perlin noise texture, the wind force is applied on each vertices,
-with stronger force on the higher vertices than the lower ones.
+**Wind.** A smooth random pattern moves over the meadow and says how strong the wind is at a place. The movement of a
+corner grows with the square of its height on the blade: the root stands still, the tip moves most. A blade that bends
+does not get longer, so its tip sinks.
 
-## Controls
+**Distance.** Far away a blade is much narrower than a pixel. Such a blade would appear and disappear from picture to
+picture. Therefore it never gets narrower than about 0.7 pixels.
 
-- WASD: moves the camera
-- IJKL: change camera view direction
+## Worth trying
+
+Change between `1` and `2`: the picture stays the same. Start with `--blades 5000` to see single blades.
+
+## Start
+
+In the main folder:
+
+```
+./build grass
+grass/build/grass
+grass/build/grass --blades 5000
+```
+
+Its own option:
+
+- `--blades N`: number of blades, 1 to 1000000.
+
+The options that all examples have are described in the [main text](../README.md#options). The picture above was made by
+
+```
+grass/build/grass --render doc/grass.png --size 480x270
+```
+
+## Keys
+
+```
+Blades come from
+  1         copies in one call (at the start)
+  2         geometry shader
+
+Camera
+  W S A D               forward, back, left, right
+  PageUp PageDown       up, down
+  I K J L               look up, down, left, right
+  Up Down Left Right    look up, down, left, right
+  Shift                 five times the speed
+  Home                  start view
+  left button           drag to turn the view
+  wheel                 forward, back
+
+All examples
+  Space     stop / go on
+  F1        this list
+  F2        always show the mode
+  F3        pictures per second
+  F5        load the shaders again (with --shaders)
+  F12       save the picture
+  Escape    end
+```
+
+## Limits
+
+All blades are drawn, also those behind the camera. They throw no shadows, only their lower part is darker. Which of
+the two ways is faster depends on the graphics card.
+
+## Literature
+
+- [W. T. Reeves, R. Blau: Approximate and probabilistic algorithms for shading and rendering structured particle systems, 1985](https://doi.org/10.1145/325165.325250): grass from random numbers
+- [ARB_geometry_shader4](https://registry.khronos.org/OpenGL/extensions/ARB/ARB_geometry_shader4.txt)

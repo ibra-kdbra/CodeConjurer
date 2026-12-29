@@ -1,30 +1,96 @@
-# Water
+# water
 
-![screenshot1](../screenshots/water_1.png) ![screenshot2](../screenshots/water_2.png)
+A pool whose floor goes down in four steps. Posts with red rings are mirrored in the water, coloured balls lie on the
+floor. There are four kinds of waves and four lights.
 
-Water is simulated as a plane on which shaders use various framebuffers to display refractions and reflexions.
+![water](../doc/water.png)
 
-Waves are done with addition of sine waves, normals are calculated for each pixel of the water in the pixel shader
-in order to display the specular lighting.
+## How it works
 
-Reflexion is done with a flipped camera, which displays the scene upside down in a framebuffer, while discarding everything underwater.
-When displaying the water, the reflexion is displayed as a texture and ripples are created by shifting the texture lookup by the amount of wave
+What the eye sees at a point of the surface comes from two directions: a part of the light is mirrored, the rest comes
+from below. The example makes one picture of each and mixes them.
 
-Refraction is done the same way as the reflexion, but the camera isn't flipped. A framebuffer containing the objects underwater is displayed
-on the water plane and ripples displayed in a similar manner.
+1. **The mirrored picture.** A flat mirror shows what an eye at the mirrored place would see. So the scene is drawn
+   once more with the camera reflected at the surface, and only the part above the water.
+2. **The picture behind the surface.** The scene from the real place, only the part below the water.
+3. **The surface** (`surface.frag`) looks up both pictures at its own place on the screen. The waves shift the lookup
+   a little.
 
-Whether the reflexion or the refraction framebuffer will be displayed depends on the angle formed between the camera and the water.
-If the angle is near 0 (camera on the surface of the water), only reflexion will be displayed, if the angle is 90 (camera looking down),
-only stuff underwater will be shown, this is a very rough estimation on how water behaves.
+**How much is mirrored** follows from Fresnel's equations: 2 percent when looking straight down, almost everything at
+a flat angle. From below there is an angle at which all light is mirrored, and the water becomes a perfect mirror.
 
-A depth buffer is also used to find if an object is more or less underwater, and alter its colour depending on the depth, but this wasn't very successful.
+**Depth.** Water swallows red light first (`murk.glsl`). The longer the way through the water, the bluer and darker
+the floor gets, until only the colour of the water is left.
 
-The water display is pretty costly, needing multiple drawing steps in buffers, a simplification could be to use only the reflexion framebuffer and the
-result would be good enough.
+**Bright lines on the floor.** A wave crest works like a lens and collects light, a trough scatters it.
+`poolside.frag` finds the point of the surface through which the light came, and measures how strongly the water is
+curved there.
 
-## Controls
+If the camera goes below the surface, both halves change their roles; the rest stays the same.
 
-- WASD: moves the camera
-- IJKL: change camera view direction
-- ERTY: various water effects (more or less waves)
-- VBNM: change light position
+## Worth trying
+
+Fly over the pool and look straight down with `K`, then sink until you look flat over the water. Dive with `Page Down`
+and look up with `I`. `O` switches the light off.
+
+## Start
+
+In the main folder:
+
+```
+./build water
+water/build/water
+```
+
+The options that all examples have are described in the [main text](../README.md#options). The picture above was made by
+
+```
+water/build/water --render doc/water.png --size 480x270
+```
+
+## Keys
+
+```
+Waves
+  E         long waves (at the start)
+  R         crossing waves
+  T         rings from drops
+  Y         ripples
+Light
+  V         high sun (at the start)
+  B         circling sun
+  N         evening sun
+  M         cool light from behind
+Comparison
+  O         light on / light off
+
+Camera
+  W S A D               forward, back, left, right
+  PageUp PageDown       up, down
+  I K J L               look up, down, left, right
+  Up Down Left Right    look up, down, left, right
+  Shift                 five times the speed
+  Home                  start view
+  left button           drag to turn the view
+  wheel                 forward, back
+
+All examples
+  Space     stop / go on
+  F1        this list
+  F2        always show the mode
+  F3        pictures per second
+  F5        load the shaders again (with --shaders)
+  F12       save the picture
+  Escape    end
+```
+
+## Limits
+
+Mirrored and refracted rays are replaced by shifts of flat pictures. That is good for small waves; steep ones would
+need real rays. Things under water appear at their true place and not lifted, as they would by refraction. Things in
+the water make no waves.
+
+## Literature
+
+- [P. J. Diefenbach, N. I. Badler: Multi-pass pipeline rendering, 1997](https://doi.org/10.1145/253284.253308): mirrors and glass with several pictures
+- [A. Fournier, W. T. Reeves: A simple model of ocean waves, 1986](https://doi.org/10.1145/15886.15894): sums of waves, and long waves being faster

@@ -1,107 +1,152 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Builds the examples. Everything intermediate goes to out/, the program to NAME/build/NAME.
+set -u
 
-# A build script to automatically install dependencies (on debian, tested on ubuntu server) and build all of the projects for this repo
-# Usage: $ ./build [folder name]
-# you can also run './build all' or simply './build' to build all the projects
-# if you want to clean the projects, you can run './build clean'
-# if you want to remove the 'build' dirs, you can run './build deepclean'
-# The script prompts you about missing dependencies, press 'y' to install them
+usage() {
+  cat <<'TEXT'
+usage: ./build [all]        build all examples
+       ./build NAME...      build these examples; the program is NAME/build/NAME
+       ./build test         build everything and run all tests
+       ./build clean        remove what the compiler made, keep the configuration
+       ./build deepclean    remove everything this script has made
+       ./build help         this text
 
-# Set to 1 to skip the dependency checks.
-# Automatically gets set to 1 after a successful run to not waste your time
-# If you are having issues with dependencies, try setting this to 0 as a first measure
-skip_dep_checks=1
-
-odir="$(pwd)"
-opt="${1:-all}"
-
-function fail() {
-	printf >&2- "$1"
-	cd $odir
-	exit 1
+CXX, CXXFLAGS, CMAKE_BUILD_TYPE (default Release) and CMAKE_BUILD_PARALLEL_LEVEL (number of jobs,
+default: all processors) are used if they are set.
+TEXT
 }
 
-[[ $(id -u) == 0 ]] && fail "Don't run this script as root.\n"
-[[ ! $odir =~ .*opengl_examples.* ]] && fail "Is the project root directory called 'opengl_examples'?\nIf you cloned the repo, git should have created an 'opengl_examples' directory. Run the script from there.\n"
-
-function do_build() {
-	printf "\n====================\nSubproject $1...\n\n"
-	cd "$1" 								|| fail "\nDirectory $1 may not exist...\nBuild $1 failed.\n"
-	if [[ ! -d build ]]; then
-		mkdir -p build >> /dev/null
-		cd build
-		cmake .. 							|| fail "\nCMake failed...\nBuild $1 failed.\n"
-	else
-		cd build
-	fi
-	if [[ ! -z $2 ]]; then
-		make "$2"							|| fail "\nTarget '$2' didn't succeed...\nBuild $1 failed.\n"
-	else
-		make 								|| fail "\nCode didn't compile...\nBuild $1 failed.\n"
-	fi
-	cd ../..
+fail() {
+  printf 'build: %s\n' "$1" >&2
+  exit "${2:-1}"
 }
 
-function dep() {
-	# debian specific, you can change apt and apt-get to be
-	apt list --installed "$1" 2>&1 | grep "$1" > /dev/null
-	if [[ $? != 0 ]]; then
-		printf "\n====================\nYou do not have $1 installed.\n"
-		inp=""
-		read -a inp -n 1 -p "Install it (runs apt--press \"y\"): "
-		if [[ $inp == "y" ]]; then
-			printf "\n"
-			[[ $inp != "" ]] && printf "\n"
-			sudo apt-get -y install "$1"	|| fail "Failed to install $1\n"
-		else
-			[[ $inp != "" ]] && printf "\n"
-			fail "Failed due to missing dependency.\n"
-		fi
-	fi
+# Only words of the shell up to the check of the packages, so that it can name whatever is missing.
+case ${BASH_SOURCE[0]} in
+  */*) cd -- "${BASH_SOURCE[0]%/*}" || exit 1 ;;
+esac
+root=$PWD
+out=$root/out
+
+examples=()
+for file in */CMakeLists.txt; do
+  name=${file%/CMakeLists.txt}
+  [ -f "$name/$name.cpp" ] && examples+=("$name")
+done
+
+is_example() {
+  local name
+  for name in "${examples[@]}"; do [ "$name" = "$1" ] && return 0; done
+  return 1
 }
 
+# Prints the names of the packages that are missing. Nothing is installed.
+missing_packages() {
+  local compiler=${CXX:-c++} answer pair
+  command -v "${compiler%% *}" >/dev/null 2>&1 || echo g++
+  command -v cmake >/dev/null 2>&1 || echo cmake
+  command -v make >/dev/null 2>&1 || command -v ninja >/dev/null 2>&1 || echo make
+  command -v "${compiler%% *}" >/dev/null 2>&1 || return 0
+  local headers=(GLFW/glfw3.h=libglfw3-dev glm/glm.hpp=libglm-dev GL/glcorearb.h=libgl-dev EGL/egl.h=libegl-dev
+    png.h=libpng-dev)
+  # Wrong options make every file fail; the compiler then says itself what is wrong.
+  printf 'int nothing;\n' | $compiler ${CXXFLAGS:-} -E -x c++ - >/dev/null 2>&1 || return 0
+  [ "$1" = test ] && headers+=(gtest/gtest.h=libgtest-dev)
+  for pair in "${headers[@]}"; do
+    # The compiler itself is asked, because it knows where it looks.
+    printf '#include <%s>\n' "${pair%%=*}" |
+      $compiler ${CXXFLAGS:-} -DGLFW_INCLUDE_NONE -E -x c++ - >/dev/null 2>&1 || echo "${pair#*=}"
+  done
+  answer=$($compiler -print-file-name=libOpenGL.so 2>/dev/null)
+  [ "$answer" = libOpenGL.so ] && echo libopengl-dev
+  return 0
+}
 
-if [[ $skip_dep_checks != 1 ]]; then
-	dep "libglfw3-dev"
-	dep "libglm-dev"
-	dep "libglew-dev"
-	dep "libdevil-dev"
-	pt1='s/skip_dep'
-	pt2='_checks=0/skip_dep_checks=1/g'
-	cat build | sed -i "$pt1$pt2" build
-fi
+check_packages() {
+  local missing
+  missing=$(missing_packages "$1")
+  missing=${missing//$'\n'/ }
+  [ -z "$missing" ] && return
+  printf 'build: missing packages: %s\n' "$missing" >&2
+  printf 'On Debian and Ubuntu this command installs them:\n\n  sudo apt install %s\n\n' "$missing" >&2
+  exit 1
+}
 
-# get to the root directory
-ndir=${odir%%/opengl_examples*}
-cd "$ndir/opengl_examples"
+# $1: ON if the tests are to be built as well.
+configure() {
+  # A folder that was moved or whose configuration failed would only repeat the old error.
+  if [ -f "$out/CMakeCache.txt" ]; then
+    if [ ! -f "$out/configured" ] || [ "$(cat "$out/configured")" != "$root" ]; then rm -rf "$out"; fi
+  fi
+  mkdir -p "$out" || fail "cannot make the folder $out"
+  rm -f "$out/configured"
+  cmake -S "$root" -B "$out" "-DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE:-Release}" \
+    -DPROGRAMS_BESIDE_SOURCES=ON "-DBUILD_TESTING=$1" >"$out/configure.log" 2>&1 || {
+    cat "$out/configure.log" >&2
+    fail "the configuration failed; the next call starts it again"
+  }
+  printf '%s' "$root" >"$out/configured"
+}
 
-if [[ $opt == "all" ]]; then
-	echo "Building $opt..."
-	for i in $(ls); do
-		if [[ -f "$i/CMakeLists.txt" ]]; then
-			do_build "$i"
-		fi
-	done
-elif [[ $opt == "clean" ]]; then
-	echo "Cleaning..."
-	for i in $(ls); do
-		if [[ -f "$i/CMakeLists.txt" ]]; then
-			do_build "$i" clean
-		fi
-	done
-elif [[ $opt == "deepclean" ]]; then
-	echo "Deep Cleaning..."
-	for i in $(ls); do
-		if [[ -d "$i/build" ]]; then
-			rm -fr "$i/build"
-		fi
-	done
-else
-	if [[ -f "$opt/CMakeLists.txt" ]]; then
-		do_build "$opt"
-	else
-		fail "\n====================\nCannot build '$opt'.\n"
-	fi
-fi
+jobs() {
+  if [ -n "${CMAKE_BUILD_PARALLEL_LEVEL:-}" ]; then echo "$CMAKE_BUILD_PARALLEL_LEVEL"; else getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2; fi
+}
 
-cd $odir
+build_examples() {
+  local name good=() bad=()
+  for name in "$@"; do
+    printf '== %s\n' "$name"
+    if cmake --build "$out" --target "$name" --parallel "$(jobs)"; then good+=("$name"); else bad+=("$name"); fi
+  done
+  printf '\n%d of %d examples built.\n' "${#good[@]}" "$#"
+  for name in "${good[@]}"; do printf '  %s/build/%s\n' "$name" "$name"; done
+  [ ${#bad[@]} -eq 0 ] && return 0
+  printf 'Failed: %s\n' "${bad[*]}" >&2
+  return 1
+}
+
+[ ${#examples[@]} -gt 0 ] || fail "no examples found in $root"
+[ $# -eq 0 ] && set -- all
+
+case $1 in
+  help | -h | --help)
+    usage
+    ;;
+  clean)
+    [ $# -eq 1 ] || fail "clean stands alone" 2
+    if [ -f "$out/CMakeCache.txt" ]; then cmake --build "$out" --target clean || exit 1; fi
+    ;;
+  deepclean)
+    [ $# -eq 1 ] || fail "deepclean stands alone" 2
+    rm -rf "$out"
+    # Only the program this script put there. Other files in NAME/build/ belong to somebody else.
+    for name in "${examples[@]}"; do
+      rm -f "$name/build/$name"
+      if [ -d "$name/build" ]; then rmdir "$name/build" 2>/dev/null; fi
+    done
+    exit 0
+    ;;
+  test)
+    [ $# -eq 1 ] || fail "test stands alone" 2
+    check_packages test
+    configure ON
+    cmake --build "$out" --parallel "$(jobs)" || exit 1
+    ctest --test-dir "$out" --output-on-failure --parallel "$(jobs)"
+    ;;
+  *)
+    if [ "$1" = all ]; then
+      [ $# -eq 1 ] || fail "all stands alone" 2
+      set -- "${examples[@]}"
+    fi
+    for name in "$@"; do
+      is_example "$name" || {
+        printf 'build: there is no example "%s". The examples are:\n' "$name" >&2
+        printf '  %s\n' "${examples[@]}" >&2
+        exit 2
+      }
+    done
+    check_packages programs
+    configure OFF
+    build_examples "$@"
+    ;;
+esac
