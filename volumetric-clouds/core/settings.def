@@ -1,0 +1,106 @@
+// Every setting of the program, in the order of the panel. The command line, the preset files, the panel, the table of
+// --list-settings and the README follow from this list.
+//
+// NUMBER(id, key, name, unit, smallest, largest, start, help)   a decimal number
+// COUNT(id, key, name, unit, smallest, largest, start, help)    a whole number
+// GROUP(name)                                                   the settings below belong to it
+
+GROUP("Clouds")
+NUMBER(Coverage, "cloud.coverage", "Coverage", "", 0, 1, 0.55, "Amount of clouds: 0 is a clear sky, 1 a closed layer")
+NUMBER(Density, "cloud.density", "Density", "", 0, 10, 1, "How thick the clouds are; multiplies their density everywhere")
+NUMBER(Offset, "cloud.offset", "Density offset", "", -1, 1, 0, "Added to the density before it is cut off at 0; moves the surface of the clouds")
+NUMBER(Roundness, "cloud.roundness", "Round tops", "", 0, 1, 0.5, "0: as thick above as below, 1: flat below and round above")
+NUMBER(Erosion, "cloud.erosion", "Details", "", 0, 1, 0.35, "How much the detail texture takes away from the edges")
+NUMBER(Softness, "cloud.softness", "Soft border", "", 0.02, 0.5, 0.2, "The part of the volume, from each face, in which the clouds fade away")
+NUMBER(Albedo, "cloud.albedo", "Brightness", "", 0, 1, 1, "The part of the light that a droplet sends on; the rest is swallowed")
+
+GROUP("Sun")
+NUMBER(SunElevation, "sun.elevation", "Elevation", "degrees", -90, 90, 38, "Height of the sun above the horizon; below 0 it is night")
+NUMBER(SunAzimuth, "sun.azimuth", "Azimuth", "degrees", 0, 360, 235, "Direction of the sun: 0 is towards +z, 90 towards +x")
+NUMBER(SunStrength, "sun.strength", "Strength", "", 0, 5, 1, "Brightness of the sun, and of the sky that it lights")
+NUMBER(SunRed, "sun.red", "Red", "", 0, 1, 1, "Red part of the sunlight above the atmosphere")
+NUMBER(SunGreen, "sun.green", "Green", "", 0, 1, 1, "Green part of the sunlight above the atmosphere")
+NUMBER(SunBlue, "sun.blue", "Blue", "", 0, 1, 1, "Blue part of the sunlight above the atmosphere")
+NUMBER(SunSize, "sun.size", "Apparent size", "degrees", 0.1, 10, 0.6, "Diameter of the sun disc")
+NUMBER(Stars, "sky.stars", "Stars", "", 0, 4, 1, "Brightness of the stars at night")
+
+GROUP("Light in the clouds")
+NUMBER(Absorption, "light.absorption", "Absorption", "", 0, 4, 0.75, "How much the cloud weakens the sunlight on its way to a place inside; 1 is as much as on the way to the eye")
+NUMBER(MinimumLight, "light.minimum", "Minimum light", "", 0, 1, 0.01, "No part of a cloud gets less than this share of the sunlight")
+NUMBER(Ambient, "light.ambient", "Light from the sky", "", 0, 4, 1, "Light that comes from all sides of the sky")
+NUMBER(Scattering, "light.scattering", "Scattered light", "", 0, 1, 0.5, "The share of the light that reaches the inside after many scatterings and is weakened much less")
+NUMBER(Forward, "light.forward", "Forward scattering", "", 0, 0.95, 0.72, "0: the same in all directions, near 1: bright edges in front of the sun")
+NUMBER(Backward, "light.backward", "Backward scattering", "", 0, 0.95, 0.2, "The same for light that is thrown back towards the sun")
+NUMBER(BackwardShare, "light.backward-share", "Share of backward", "", 0, 1, 0.5, "How much of the light follows the backward part")
+
+GROUP("Wind and time")
+NUMBER(Time, "time", "Time", "s", 0, 86400, 0, "The moment of the movement of the clouds")
+NUMBER(WindDirection, "wind.direction", "Direction", "degrees", 0, 360, 80, "Where the wind blows to: 0 is towards +z, 90 towards +x")
+NUMBER(WindSpeed, "wind.speed", "Speed", "units/s", 0, 1, 0.02, "Speed of the clouds")
+NUMBER(WindDetailSpeed, "wind.detail-speed", "Speed of details", "units/s", 0, 1, 0.03, "Speed of the detail texture")
+
+GROUP("Volume")
+NUMBER(VolumeX, "volume.x", "Position x", "units", -20, 20, 0, "Centre of the box that holds the clouds")
+NUMBER(VolumeY, "volume.y", "Position y", "units", -20, 20, 0, "Centre of the box that holds the clouds")
+NUMBER(VolumeZ, "volume.z", "Position z", "units", -20, 20, 0, "Centre of the box that holds the clouds")
+NUMBER(VolumeWidth, "volume.width", "Width (x)", "units", 0.1, 40, 5, "Size of the box")
+NUMBER(VolumeHeight, "volume.height", "Height (y)", "units", 0.1, 40, 1, "Size of the box")
+NUMBER(VolumeDepth, "volume.depth", "Depth (z)", "units", 0.1, 40, 5, "Size of the box")
+
+#define NOISE(Id, key, what, fineR, mediumR, coarseR, weightR, fineG, mediumG, coarseG, weightG, fineB, mediumB, coarseB, weightB, fineA, mediumA, coarseA, weightA) \
+    COUNT(Id##RFine, key ".r.fine", "R: fine cells", "", 1, 64, fineR, what ", channel R: number of small cells per axis") \
+    COUNT(Id##RMedium, key ".r.medium", "R: medium cells", "", 1, 64, mediumR, what ", channel R: number of medium cells per axis") \
+    COUNT(Id##RCoarse, key ".r.coarse", "R: coarse cells", "", 1, 64, coarseR, what ", channel R: number of large cells per axis") \
+    NUMBER(Id##RWeight, key ".r.weight", "R: weight", "", 0, 10, weightR, what ": how much channel R counts among the four") \
+    COUNT(Id##GFine, key ".g.fine", "G: fine cells", "", 1, 64, fineG, what ", channel G: number of small cells per axis") \
+    COUNT(Id##GMedium, key ".g.medium", "G: medium cells", "", 1, 64, mediumG, what ", channel G: number of medium cells per axis") \
+    COUNT(Id##GCoarse, key ".g.coarse", "G: coarse cells", "", 1, 64, coarseG, what ", channel G: number of large cells per axis") \
+    NUMBER(Id##GWeight, key ".g.weight", "G: weight", "", 0, 10, weightG, what ": how much channel G counts among the four") \
+    COUNT(Id##BFine, key ".b.fine", "B: fine cells", "", 1, 64, fineB, what ", channel B: number of small cells per axis") \
+    COUNT(Id##BMedium, key ".b.medium", "B: medium cells", "", 1, 64, mediumB, what ", channel B: number of medium cells per axis") \
+    COUNT(Id##BCoarse, key ".b.coarse", "B: coarse cells", "", 1, 64, coarseB, what ", channel B: number of large cells per axis") \
+    NUMBER(Id##BWeight, key ".b.weight", "B: weight", "", 0, 10, weightB, what ": how much channel B counts among the four") \
+    COUNT(Id##AFine, key ".a.fine", "A: fine cells", "", 1, 64, fineA, what ", channel A: number of small cells per axis") \
+    COUNT(Id##AMedium, key ".a.medium", "A: medium cells", "", 1, 64, mediumA, what ", channel A: number of medium cells per axis") \
+    COUNT(Id##ACoarse, key ".a.coarse", "A: coarse cells", "", 1, 64, coarseA, what ", channel A: number of large cells per axis") \
+    NUMBER(Id##AWeight, key ".a.weight", "A: weight", "", 0, 10, weightA, what ": how much channel A counts among the four")
+
+GROUP("Shape texture")
+NUMBER(ShapeX, "shape.x", "Shift x", "", 0, 1, 0, "Shifts the texture; 1 is its whole length")
+NUMBER(ShapeY, "shape.y", "Shift y", "", 0, 1, 0, "Shifts the texture; 1 is its whole length")
+NUMBER(ShapeZ, "shape.z", "Shift z", "", 0, 1, 0, "Shifts the texture; 1 is its whole length")
+NUMBER(ShapeScale, "shape.scale", "Scale", "per unit", 0.05, 10, 0.4, "How often the texture fits into one unit; larger numbers give smaller clouds")
+NUMBER(ShapeRoughness, "shape.roughness", "Roughness", "", 0, 1, 0.5, "Weight of the medium cells against the coarse ones, and of the fine cells against the medium ones")
+NOISE(Shape, "shape", "Shape texture", 20, 10, 5, 4, 28, 14, 7, 2, 40, 20, 10, 1, 60, 30, 15, 0.5)
+
+GROUP("Detail texture")
+NUMBER(DetailX, "detail.x", "Shift x", "", 0, 1, 0, "Shifts the texture; 1 is its whole length")
+NUMBER(DetailY, "detail.y", "Shift y", "", 0, 1, 0, "Shifts the texture; 1 is its whole length")
+NUMBER(DetailZ, "detail.z", "Shift z", "", 0, 1, 0, "Shifts the texture; 1 is its whole length")
+NUMBER(DetailScale, "detail.scale", "Scale", "per unit", 0.1, 40, 2.2, "How often the texture fits into one unit; larger numbers give smaller details")
+NUMBER(DetailRoughness, "detail.roughness", "Roughness", "", 0, 1, 0.6, "Weight of the medium cells against the coarse ones, and of the fine cells against the medium ones")
+NOISE(Detail, "detail", "Detail texture", 12, 6, 3, 4, 16, 8, 4, 2, 20, 10, 5, 1, 28, 14, 7, 0.5)
+#undef NOISE
+
+GROUP("Terrain")
+NUMBER(TerrainLevel, "terrain.level", "Level", "units", -20, 5, -0.9, "Height of the lowest valley")
+NUMBER(TerrainHeight, "terrain.height", "Height of hills", "units", 0, 10, 0.8, "From the lowest valley to the highest top")
+NUMBER(TerrainExtent, "terrain.extent", "Extent", "units", 2, 200, 24, "Length of the field of heights; behind it the hills are repeated")
+NUMBER(Visibility, "terrain.visibility", "Visibility", "units", 1, 100, 14, "Distance at which the haze hides most of the ground")
+COUNT(Seed, "seed", "Seed", "", 0, 2147483647, 1, "Another number gives other clouds, hills and stars")
+
+GROUP("Camera")
+NUMBER(CameraX, "camera.x", "Position x", "units", -50, 50, 0, "Position of the camera")
+NUMBER(CameraY, "camera.y", "Position y", "units", -50, 50, -0.35, "Position of the camera; it always stays above the ground")
+NUMBER(CameraZ, "camera.z", "Position z", "units", -50, 50, 4.2, "Position of the camera")
+NUMBER(CameraYaw, "camera.yaw", "Direction", "degrees", 0, 360, 180, "Where the camera looks to: 0 is towards +z, 90 towards +x")
+NUMBER(CameraPitch, "camera.pitch", "Inclination", "degrees", -90, 90, 7, "90 looks straight up, -90 straight down")
+NUMBER(CameraView, "camera.view", "Angle of view", "degrees", 5, 120, 45, "Angle between the upper and the lower edge of the picture")
+
+GROUP("Picture")
+NUMBER(Exposure, "picture.exposure", "Exposure", "stops", -10, 10, 0, "One more makes everything twice as bright")
+NUMBER(Gamma, "picture.gamma", "Gamma", "", 1, 4, 2.2, "The last step, for the screen; larger numbers make dark parts brighter")
+COUNT(Steps, "quality.steps", "Steps", "", 8, 1024, 96, "Samples on the way through the volume; more are slower and show finer parts")
+COUNT(LightSteps, "quality.light-steps", "Steps to the sun", "", 1, 64, 8, "Samples on the way from each place to the sun")
+COUNT(ShapeSize, "quality.shape-size", "Size of shape texture", "texels", 8, 256, 128, "Points per axis of the shape texture")
+COUNT(DetailSize, "quality.detail-size", "Size of detail texture", "texels", 8, 256, 64, "Points per axis of the detail texture")

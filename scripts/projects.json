@@ -599,6 +599,22 @@
         "libgl-dev",
         "libpng-dev"
       ]
+    },
+    {
+      "dir": "volumetric-clouds",
+      "title": "Volumetric Clouds",
+      "category": "graphics",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Laboratory for clouds that are calculated live, with a sky from noon to night.",
+      "tech": "C++20, OpenGL 3.3, Qt 6",
+      "apt": [
+        "qt6-base-dev",
+        "libgl-dev",
+        "zlib1g-dev",
+        "libgtest-dev",
+        "xvfb"
+      ]
     }
   ]
 }

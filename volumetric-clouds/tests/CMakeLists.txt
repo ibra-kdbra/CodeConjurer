@@ -1,0 +1,46 @@
+# Two checks that work without any test library.
+add_test(NAME program.tables COMMAND volumetric-clouds --list-settings)
+add_test(NAME program.picture COMMAND volumetric-clouds --render picture.ppm --renderer cpu --size 32x18)
+
+find_package(GTest QUIET)
+if(NOT GTest_FOUND)
+    message(STATUS "GoogleTest was not found (package libgtest-dev): only two small tests are built")
+    return()
+endif()
+include(GoogleTest)
+
+add_executable(core_tests test_light.cpp test_sky.cpp test_clouds.cpp test_noise_terrain.cpp test_files.cpp test_program.cpp)
+target_link_libraries(core_tests PRIVATE nimbus GTest::gtest_main)
+target_compile_definitions(core_tests PRIVATE PROGRAM="$<TARGET_FILE:volumetric-clouds>")
+add_dependencies(core_tests volumetric-clouds)
+gtest_discover_tests(core_tests PROPERTIES TIMEOUT 300 DISCOVERY_TIMEOUT 60)
+
+if(HAS_WINDOW)
+    # The window needs a display; a virtual one is made if xvfb-run is there, else the present one is used.
+    find_program(XVFB_RUN xvfb-run)
+    add_executable(window_tests test_window.cpp)
+    target_link_libraries(window_tests PRIVATE nimbus_window GTest::gtest)
+    if(XVFB_RUN)
+        add_test(NAME window COMMAND ${XVFB_RUN} -a $<TARGET_FILE:window_tests>)
+    else()
+        add_test(NAME window COMMAND window_tests)
+    endif()
+    if(XVFB_RUN)
+        add_test(NAME window.scaled COMMAND ${XVFB_RUN} -a $<TARGET_FILE:window_tests> --gtest_filter=Scaling.*)
+    else()
+        add_test(NAME window.scaled COMMAND window_tests --gtest_filter=Scaling.*)
+    endif()
+    set_tests_properties(window.scaled PROPERTIES TIMEOUT 300 SKIP_REGULAR_EXPRESSION "NO DISPLAY" ENVIRONMENT "XDG_RUNTIME_DIR=${CMAKE_CURRENT_BINARY_DIR};QT_SCALE_FACTOR=1.5")
+    if(XVFB_RUN)
+        # Mesa can pretend to be too old: the program has to say so.
+        add_test(NAME window.old-opengl COMMAND ${XVFB_RUN} -a $<TARGET_FILE:volumetric-clouds> --info)
+        set_tests_properties(window.old-opengl PROPERTIES TIMEOUT 60 PASS_REGULAR_EXPRESSION "at least 3.3"
+            ENVIRONMENT "XDG_RUNTIME_DIR=${CMAKE_CURRENT_BINARY_DIR};MESA_GL_VERSION_OVERRIDE=3.0")
+    endif()
+    set_tests_properties(window PROPERTIES TIMEOUT 300 SKIP_REGULAR_EXPRESSION "NO DISPLAY" ENVIRONMENT "XDG_RUNTIME_DIR=${CMAKE_CURRENT_BINARY_DIR}")
+    # Two virtual displays that start at the same moment may choose the same number.
+    set_tests_properties(window window.scaled PROPERTIES RESOURCE_LOCK display)
+    if(XVFB_RUN)
+        set_tests_properties(window.old-opengl PROPERTIES RESOURCE_LOCK display)
+    endif()
+endif()

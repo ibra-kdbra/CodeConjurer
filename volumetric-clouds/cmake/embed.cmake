@@ -1,0 +1,11 @@
+# Writes a header with the text of the shaders: cmake -DOUT=... -DSOURCES="name=file|name=file" -P embed.cmake
+string(REPLACE "|" ";" pairs "${SOURCES}")
+set(header "// Made from the files in gpu/shaders.\n#pragma once\n\nnamespace nimbus::shaders {\n")
+foreach(pair IN LISTS pairs)
+    string(REGEX MATCH "^([^=]+)=(.+)$" unused "${pair}")
+    set(name "${CMAKE_MATCH_1}")
+    file(READ "${CMAKE_MATCH_2}" text)
+    string(APPEND header "inline constexpr const char* ${name} = R\"GLSL(${text})GLSL\";\n")
+endforeach()
+string(APPEND header "}  // namespace nimbus::shaders\n")
+file(WRITE "${OUT}" "${header}")

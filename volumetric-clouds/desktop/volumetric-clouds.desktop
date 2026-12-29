@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Volumetric Clouds
+Comment=Fly through clouds that are calculated live
+Exec=volumetric-clouds
+Icon=volumetric-clouds
+Terminal=false
+Categories=Graphics;3DGraphics;Education;
