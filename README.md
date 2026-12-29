@@ -791,7 +791,25 @@ A template for a future game that I am currently working on.
 
 ### [Template Language Generator](./Template_Language_Generator)
 
-A small POSIX shell script for generating C/C++ code structures, build system files, and more.
+`cgen` creates a new C or C++ project that builds without a warning, passes its first test and can be installed right away: sources, Makefile, CMake build, README, licence and, if wanted, a git repository. In a terminal it asks for what it needs to know, with options it runs without a question. Files that exist already are never replaced.
+
+```console
+$ ./conjure run Template_Language_Generator cgen "Weather Station" --yes --no-config --lang c++ --license MIT --author "Jane Doe" --dry-run
+Weather-Station/.gitignore
+Weather-Station/CMakeLists.txt
+Weather-Station/LICENSE
+Weather-Station/Makefile
+Weather-Station/README.md
+Weather-Station/src/greeting.cpp
+Weather-Station/src/greeting.hpp
+Weather-Station/src/main.cpp
+Weather-Station/tests/test_greeting.cpp
+```
+
+```bash
+./conjure run Template_Language_Generator cgen
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
