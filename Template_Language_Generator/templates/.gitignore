@@ -1,0 +1,6 @@
+{{#make}}
+/out/
+{{/make}}
+{{#cmake}}
+/build/
+{{/cmake}}

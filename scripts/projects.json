@@ -152,6 +152,18 @@
       ]
     },
     {
+      "dir": "Template_Language_Generator",
+      "title": "Project generator",
+      "category": "languages",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "cgen creates C and C++ projects with sources, tests, Makefile, CMake build, README and licence that build and pass at once.",
+      "tech": "C++17",
+      "programs": [
+        "cgen"
+      ]
+    },
+    {
       "dir": "JsonConverter",
       "title": "JSON Converter",
       "category": "libraries",

@@ -1,0 +1,21 @@
+# The licence texts in this directory: SHA-256, file, publisher.
+#
+# Each text is a complete, unchanged copy. Where the publisher is spdx.org, the file is the one of
+# https://github.com/spdx/license-list-data (directory text/), which holds the texts of the SPDX
+# licence list. The texts of the Free Software Foundation are the copies that Debian (GPL, LGPL)
+# and the projects Grafana and MinIO (AGPL) distribute; the words were compared with the SPDX
+# licence list.
+e3f18c71e10d673590eb9856c1d79dd3b4b0d65404efb5e8584dbede7edd608b  0BSD.txt          https://spdx.org/licenses/0BSD.txt
+0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0  AGPL-3.0.txt      https://www.gnu.org/licenses/agpl-3.0.txt
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  Apache-2.0.txt    https://www.apache.org/licenses/LICENSE-2.0.txt
+244e17b6f02493de568a8ddfd7f4349996a6c332c0585d304ceaf5394becea52  BSD-1-Clause.txt  https://spdx.org/licenses/BSD-1-Clause.txt
+f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df  BSD-2-Clause.txt  https://spdx.org/licenses/BSD-2-Clause.txt
+5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d  BSD-3-Clause.txt  https://spdx.org/licenses/BSD-3-Clause.txt
+a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499  CC0-1.0.txt       https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
+8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  GPL-2.0.txt       https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  GPL-3.0.txt       https://www.gnu.org/licenses/gpl-3.0.txt
+521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53  ISC.txt           https://spdx.org/licenses/ISC.txt
+e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  LGPL-3.0.txt      https://www.gnu.org/licenses/lgpl-3.0.txt
+b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5  MIT.txt           https://spdx.org/licenses/MIT.txt
+3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04  MPL-2.0.txt       https://www.mozilla.org/media/MPL/2.0/index.txt
+b5065838cbac452dfc855ba6e6e031481ad2c68406f70d21ead9321374653e6c  Unlicense.txt     https://unlicense.org/UNLICENSE
