@@ -1075,7 +1075,17 @@ A real-time GPU volumetric clouds renderer via OpenGL, based on <a href="https:/
 
 ### [Word Proc](./WordProc)
 
-An attempt to write a word processor using **C++20**, **Qt5**, and CMake as the build system.
+A small word processor for letters, notes and short reports, in C++17 with Qt 6 or 5.15: fonts, styles, lists, tables, pictures and links, several documents in one window, search and replace, print preview and PDF, in six languages. It reads and writes OpenDocument (`.odt`), HTML, Markdown and plain text.
+
+A text is never lost: a file is only replaced when the new content is complete and on the disk, unsaved documents come back after a crash, and the program names what a format cannot hold before it saves.
+
+It also converts files without a window or a display:
+
+```console
+WordProc --convert-to odt letter.md
+WordProc --convert-to pdf --output out.pdf letter.odt
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
