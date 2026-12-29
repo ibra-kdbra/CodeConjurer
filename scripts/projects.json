@@ -50,6 +50,15 @@
       ]
     },
     {
+      "dir": "InjectHook",
+      "title": "Inject Hook",
+      "category": "security",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Redirects the calls of a function while the program is running, to log, measure or replace them.",
+      "tech": "C++17, Linux and Windows"
+    },
+    {
       "dir": "Chess_Engine",
       "title": "Chess Engine",
       "category": "engines",
