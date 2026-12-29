@@ -1,0 +1,25 @@
+# A project that uses kit: installed with some components (-DPARTS=types,text), installed without components (-DPARTS=), or as a
+# subdirectory (-DKIT_SOURCE=directory). It builds the program <part>.cpp for each part.
+cmake_minimum_required(VERSION 3.20)
+project(consumer LANGUAGES CXX)
+enable_testing()
+string(REPLACE "," ";" PARTS "${PARTS}")
+
+if(KIT_SOURCE)
+  add_subdirectory("${KIT_SOURCE}" kit)
+  if(TARGET test_types)
+    message(FATAL_ERROR "The tests of kit are built in the project of somebody else")
+  endif()
+  set(PARTS kit)
+elseif(PARTS)
+  find_package(kit ${WANTED_VERSION} REQUIRED COMPONENTS ${PARTS})
+else()
+  find_package(kit ${WANTED_VERSION} REQUIRED)
+  set(PARTS kit)
+endif()
+
+foreach(part IN LISTS PARTS)
+  add_executable(use_${part} ${part}.cpp)
+  target_link_libraries(use_${part} PRIVATE kit::${part})
+  add_test(NAME use_${part} COMMAND use_${part})
+endforeach()

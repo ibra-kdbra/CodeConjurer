@@ -1,0 +1,31 @@
+# find_package(kit [version] [COMPONENTS <parts>...]) defines a target kit::<part> for each part. Without components all parts are meant,
+# together they are the target kit::kit.
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/kit-targets.cmake")
+
+# The part "fmt" needs the library {fmt}. It is searched when the part is wanted, or when nothing particular is wanted.
+if(NOT kit_FIND_COMPONENTS OR "fmt" IN_LIST kit_FIND_COMPONENTS)
+  if(NOT TARGET fmt::fmt)
+    find_package(fmt QUIET)
+  endif()
+  if(TARGET fmt::fmt)
+    include("${CMAKE_CURRENT_LIST_DIR}/kit-fmt-target.cmake")
+  endif()
+endif()
+
+foreach(part IN LISTS kit_FIND_COMPONENTS)
+  if(TARGET kit::${part})
+    set(kit_${part}_FOUND TRUE)
+  else()
+    set(kit_${part}_FOUND FALSE)
+    if(kit_FIND_REQUIRED_${part})
+      set(kit_FOUND FALSE)
+      if(part STREQUAL "fmt")
+        string(APPEND kit_NOT_FOUND_MESSAGE "The part \"fmt\" of kit needs the library {fmt}, which was not found. ")
+      else()
+        string(APPEND kit_NOT_FOUND_MESSAGE "kit has no part \"${part}\". The parts are: @KIT_PARTS@ fmt kit. ")
+      endif()
+    endif()
+  endif()
+endforeach()

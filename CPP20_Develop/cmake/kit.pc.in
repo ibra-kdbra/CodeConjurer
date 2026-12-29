@@ -1,0 +1,6 @@
+includedir=@KIT_PC_INCLUDE@
+
+Name: @PROJECT_NAME@
+Description: @PROJECT_DESCRIPTION@
+Version: @PROJECT_VERSION@
+Cflags: -I${includedir}

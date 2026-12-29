@@ -270,6 +270,22 @@
       ]
     },
     {
+      "dir": "CPP20_Develop",
+      "title": "CPP20 Develop",
+      "category": "libraries",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "kit, a header-only C++20 library: arrays, variant, generators, text, strong types, enumerations with names, signals, serialization.",
+      "tech": "C++20",
+      "apt": [
+        "libgtest-dev"
+      ],
+      "apt_optional": [
+        "libfmt-dev",
+        "pkg-config"
+      ]
+    },
+    {
       "dir": "Simple-Code",
       "title": "Simple-Code",
       "category": "algorithms",
