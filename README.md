@@ -289,12 +289,21 @@ stopping time  96
 
 ### [Cpp20 Develop](./CPP20_Develop)
 
-`A versatile collection of compile-time optimized tools for C++ programming.`
+`kit`, a header-only library of small building blocks for C++20: arrays and views, optional and variant, generators, text, strong types, enumerations that know their names, signals, sorted sets, and a binary format that can read data from strangers. It needs nothing but the standard library, and each part can be used alone.
 
-This library uses the latest C++ features available in GCC, Clang and Visual Studio 2019 and 2022.
+```cpp
+kit::generator<const std::string&> names(const folder& top)
+{
+    co_yield top.name;
+    for (const folder& each : top.content)
+        co_yield kit::elements_of(names(each));  // as fast for deep folders as for flat ones
+}
 
-Co-Cpp19 contains numerous sublibraries and is split into many small headers.
-This aims to enable the "pay only what you use policy" of C++ at compile time.
+for (const std::string& name : names(home)) std::cout << name << ' ';
+```
+
+A project takes it as a subdirectory or as an installed package: `find_package(kit 1.0 REQUIRED COMPONENTS generator text)`.
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
