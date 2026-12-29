@@ -273,6 +273,28 @@
       ]
     },
     {
+      "dir": "Beneficial-C_programming",
+      "title": "Beneficial-C programming",
+      "category": "tools",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "The command c runs C and C++ files like scripts and keeps the compiled programs in a cache.",
+      "tech": "C11",
+      "programs": [
+        "c"
+      ],
+      "apt_optional": [
+        "clang",
+        "tcc",
+        "zsh",
+        "shellcheck",
+        "xvfb",
+        "freeglut3-dev",
+        "libcurl4-openssl-dev",
+        "libjansson-dev"
+      ]
+    },
+    {
       "dir": "Dump_c++",
       "title": "Dump C++",
       "category": "tools",

@@ -1,0 +1,159 @@
+.TH C 1 2026-12-29 "c @PROJECT_VERSION@" "User Commands"
+.SH NAME
+c \- run C and C++ source files like scripts
+.SH SYNOPSIS
+.B c
+.I FILE
+.RI [ ARGUMENT ...]
+.br
+.B c
+.RI \(aq FILE "... " COMPILER-OPTION ...\(aq
+.RI [ ARGUMENT ...]
+.br
+.B c
+.I OPTION
+.SH DESCRIPTION
+.B c
+compiles a C or C++ source file with the compiler of the system and runs the program.
+The program is kept in a cache.
+As long as nothing has changed, the next start needs no compiler.
+.PP
+The first argument is the source file, or several words: source files, object files, libraries and options of the compiler.
+They are separated by blanks.
+Quotes, the backslash and the patterns
+.BR * ,
+.B ?
+and
+.B [...]
+work as in the shell; nothing else has a special meaning.
+The words are given to the compiler in this order, after
+.B \-O2
+and the options from the environment.
+All other arguments belong to the program.
+.PP
+Options after which there would be no program to run, such as
+.BR \-c ,
+.B \-E
+or
+.BR \-o ,
+are refused, and so are those whose files would be lost with the directory in which the program was compiled, such as
+.BR \-\-coverage .
+.PP
+An executable source file can be started directly if its first line is
+.PP
+.RS
+.EX
+#!/usr/bin/c
+.EE
+.RE
+.PP
+More files and options may follow, and then the last word must be
+.BR \-\- :
+.PP
+.RS
+.EX
+#!/usr/bin/c util.c \-lm \-\-
+.EE
+.RE
+.PP
+Relative names in such a line are looked for in the directory of the file, and then in the current directory.
+Linux reads only the first 255 characters of the line.
+.PP
+Files that end in
+.BR .cc ", " .cp ", " .cxx ", " .cpp ", " .CPP ", " .c++ " or " .C
+are C++.
+A file without an extension is C.
+The program finds its own name, as it was written, in
+.IR argv [0].
+.SH OPTIONS
+These words are only recognized as the first argument.
+.B \-\-rebuild
+and
+.B \-\-verbose
+can be combined with each other and with
+.BR \-\-check .
+.TP
+.BR \-h ", " \-\-help
+Print a summary.
+.TP
+.B \-\-version
+Print the name and the version.
+.TP
+.BI \-\-check " WORDS"
+Compile and report errors, but do not run the program.
+.TP
+.BI \-\-rebuild " WORDS ARGUMENT\fR..."
+Compile even if there is an up to date program in the cache, then run it.
+.TP
+.BI \-\-verbose " WORDS ARGUMENT\fR..."
+Say on standard error what is done, show the commands and repeat the warnings of a stored program, then run it.
+.TP
+.B \-\-cache\-info
+Print the place, the limit, the size and the number of stored programs.
+.TP
+.B \-\-cache\-clear
+Remove all stored programs of this user and nothing else.
+.SH EXIT STATUS
+The status of the program.
+It is 1 if there was no program to run: wrong use, a missing file, no compiler, an error in the source.
+If the program is ended by a signal, so is
+.BR c ,
+because it has become the program.
+.SH ENVIRONMENT
+.TP
+.BR CC ", " CXX
+The compiler for C and for C++. Options may follow the name. The defaults are
+.B cc
+and
+.BR c++ .
+.TP
+.BR CPPFLAGS ", " CFLAGS ", " CXXFLAGS
+More options: for both languages, for C, for C++.
+They are split like the first argument.
+.TP
+.B C_CACHE_SIZE
+The limit for all stored programs in KB, 5120 if not set.
+The programs that were not used for the longest time are removed first.
+With 0 nothing is stored.
+If it is not a whole number, there is a warning, and the default is used.
+.TP
+.B C_CACHE_PATH
+The directory for the cache.
+.TP
+.B TMPDIR
+The first choice for the private directory in which the compiler works.
+.SH FILES
+.TP
+.I $XDG_CACHE_HOME/c\fR, \fI~/.cache/c
+The cache, if
+.B C_CACHE_PATH
+is not set.
+Without a home directory it is
+.IR c-UID ,
+with the numeric user id, in
+.B TMPDIR
+or
+.IR /tmp .
+.SH NOTES
+A stored program is used only if every file that the compiler and the linker have read is unchanged, and if no new header
+would be found in front of one of them.
+Not noticed are new versions of shared libraries that are only used by other shared libraries, which take effect anyway, and
+the time in
+.BR __DATE__ " and " __TIME__ .
+If it is not known what the compiler has read, nothing is stored;
+.B \-\-verbose
+tells the reason.
+.PP
+The cache is only used if nobody but the user and root can write to it and to the directories above it.
+Otherwise a warning says why, and the program is compiled at every start.
+.SH EXAMPLES
+.EX
+c hello.c one two
+c \(aqmain.c util.c \-O3 \-lm\(aq one
+c \(aqsrc/*.cpp \-std=c++20\(aq
+CC=\(aqclang \-fsanitize=address\(aq c \(aqtest.c \-g\(aq
+.EE
+.SH SEE ALSO
+.BR cc (1),
+.BR gcc (1),
+.BR clang (1)
