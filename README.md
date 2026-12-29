@@ -401,9 +401,38 @@ A lightweight C++ library designed for function interception within injected DLL
 
 #
 
-### [Introspective](./introspective)
+### [introspective](./introspective)
 
-Introspective is a header file that brings reflection to any class that wants it, regardless of whether the reflected member is a constant, a static variable, or an instance member function. It records declaration order, (function) type, and address, passing them along unchanged during compile-time, with the ultimate goal of making interaction with embedded scripting languages like Lua a little less of a hassle.
+C++20 has no reflection: a program cannot ask a class which members it has. With this header it can. You declare variables and functions in a slightly different form, and the compiler knows the list with names, types and addresses. An object does not get bigger, and nothing happens at run time.
+
+```cpp
+struct Thermostat : introspective::Introspective<Thermostat> {
+    MemDeclReadwrite(target, double) = 20;
+    MemDeclReadonly(current, double) = 18;
+    FnDecl(step, (double by) -> double) { return target += by; }
+    FnDecl(heating, () const -> bool) { return current < target; }
+};
+```
+
+This is enough to show, save or compare any object, or to use the class in Lua after one line:
+
+```cpp
+introspective::lua::Register<Thermostat, Thermostat()>(L);
+```
+
+```lua
+local t = Thermostat.new()
+print(t:step(2.5), t:heating())   --> 22.5  true
+```
+
+```console
+$ ./conjure run introspective first
+target = 20
+current = 18
+step: function with 1 parameter(s)
+heating: function with 0 parameter(s)
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
