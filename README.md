@@ -411,7 +411,22 @@ Guess the word before the drawing is complete, in a window or in the terminal. 1
 
 ### [Inject Hook](./InjectHook)
 
-A lightweight C++ library designed for function interception within injected DLLs, providing a streamlined approach to modifying application behavior at runtime. It is ideal for educational purposes, debugging, and dynamic software analysis.
+A small library that redirects the calls of a function to another function while the program is running: to log or measure calls, to replace the clock in a test, or to extend a program for which only the binary exists. The original function stays callable, and hooks can be installed and removed while other threads call it. What cannot be hooked safely is refused with a reason.
+
+```cpp
+hook::Hook<int(int, int)> guard;
+
+int logged(int a, int b) {
+    const int result = guard.original(a, b);  // the function as it was
+    std::printf("  add(%d, %d) = %d\n", a, b, result);
+    return result;
+}
+
+if (auto error = guard.install(&add, &logged)) std::puts(error.message());
+```
+
+It works on x86-64 with Linux and Windows and on 32-bit Windows, and only inside the own process. The tool `hookinfo` tells whether a function can be hooked.
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -861,11 +876,16 @@ $ ./conjure run Simple-Code algo edit-distance garden warden2
 
 ### [Simplesdl2 Game Template](./simplesdl2_game_template)
 
-A template for a future game that I am currently working on.
+A start for your own real-time strategy game. Units are selected with the mouse, sent to a place, and find the shortest way around walls. There is a map editor, maps can be saved, and the README shows step by step how to add your own kinds of units and keys.
 
-&emsp; **Preview:**
+&emsp; <img alt="Twelve units go through an opening in a wall" width="500" src="./simplesdl2_game_template/doc/gate.png">
 
-&emsp; <img src="./simplesdl2_game_template/examples/sample.gif" width="300"> 
+The simulation is a library that knows nothing about windows, so games can be tested with small scripts:
+
+```console
+$ printf 'unit 100 100\nselect 1\ngo 700 400\nrest\nprint\n' > /tmp/way.txt && ./conjure run simplesdl2_game_template game --headless --script /tmp/way.txt 2>&1
+1 700.00 400.00 resting -
+```
 
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
@@ -1001,11 +1021,21 @@ $ ./conjure run Tokenizer_tok tok --format tokens /tmp/a.c | head -8
 
 ### [Trigonometric Functions](./Trigonometric-Functions)
 
-A small program that lets you visualize multiple trigonometric functions, built in C++ using OpenGL and GLUT.
+Shows the graphs of sine, cosine, tangent and their inverse functions. Switch them on and off, zoom in, read exact values with the mouse, and follow a point on the curves or on the unit circle.
 
-&emsp; **Preview:**
+&emsp; <img alt="Graphs of all six functions" width="600" src="./Trigonometric-Functions/doc/graph.png">
 
-&emsp;<img src="./Trigonometric-Functions/assets/preview.gif" width="400"/>
+The same pictures and tables of values can be written to files, also without a display:
+
+```console
+$ ./conjure run Trigonometric-Functions TrigonometricFunctions --table --functions sin,cos,tan --unit degrees --x=0:90 --step 30 2>&1
+                  x                sin                cos                tan
+                  0                  0                  1                  0
+                 30                0.5     0.866025403784      0.57735026919
+                 60     0.866025403784                0.5      1.73205080757
+                 90                  1                  0                  -
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
