@@ -366,6 +366,24 @@ $ ./conjure run KeyToValue k2v get /tmp/app.k2v hosts
 
 ---
 
+## Marble Marcher
+
+**Directory**: [`MarbleMarcher`](https://github.com/ibra-kdbra/CodeConjurer/tree/main/MarbleMarcher) · **Written in**: C++20, SDL2, OpenGL 3.3
+
+A game: roll a glass marble over three-dimensional fractals to the flag, as fast as you can. The landscapes are calculated while you play, down to the grain of the rock and the blades of grass, and the marble collides with exactly the shape that you see. There are 36 levels with gold, silver and bronze times; some are planets, and some move under the marble.
+
+<img src="https://raw.githubusercontent.com/ibra-kdbra/CodeConjurer/main/MarbleMarcher/doc/levels.jpg" width="720" alt="Four levels: a rock in the desert, a torn red sail on a meadow, blue arches in the snow, an overgrown ruin">
+
+Mouse and keyboard or a game controller, own levels as text files, and replays that can be watched and checked:
+
+```sh
+MarbleMarcher
+MarbleMarcher --level-file my.level
+MarbleMarcher --replay run.replay --time 2 --render picture.ppm
+```
+
+---
+
 ## Matrix Screen Saver
 
 **Directory**: [`Matrix_ScreenSaver`](https://github.com/ibra-kdbra/CodeConjurer/tree/main/Matrix_ScreenSaver) · **Written in**: C11 · **Programs**: `matrix`

@@ -87,6 +87,7 @@ The tables are generated from [`scripts/projects.json`](https://github.com/ibra-
 | [Atari games](Project-Overview#atari-games) | Tetris for the terminal, Snake in a window, and 2048 with computer players and a network that learns the game. | C, C++17, SFML | ✅ tested |
 | [Chess 3D](Project-Overview#chess-3d) | Chess against the computer on a 3D board that can be turned, with PGN games and commands without a window. | C++20, OpenGL | ✅ tested |
 | [Hangman](Project-Overview#hangman) | Hangman in a window or the terminal, with hints, statistics, 195 words and support for your own lists. | C++17, SFML | ✅ tested |
+| [Marble Marcher](Project-Overview#marble-marcher) | Game: roll a glass marble over fractals that are calculated while you play, in 36 levels. | C++20, SDL2, OpenGL 3.3 | ✅ tested |
 | [Pong](Project-Overview#pong) | Table tennis for one player against the computer or for two, with mouse, keyboard or controller. | C++17, SDL2 | ✅ tested |
 
 ---
