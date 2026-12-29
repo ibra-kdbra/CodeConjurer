@@ -450,6 +450,19 @@
       ]
     },
     {
+      "dir": "WordProc",
+      "title": "WordProc",
+      "category": "tools",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Word processor for OpenDocument, HTML, Markdown and text that never loses a document.",
+      "tech": "C++17, Qt 6 or 5.15",
+      "apt": [
+        "qt6-base-dev",
+        "zlib1g-dev"
+      ]
+    },
+    {
       "dir": "Atari-Games",
       "title": "Atari games",
       "category": "games",

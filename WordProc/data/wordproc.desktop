@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=WordProc
+GenericName=Word Processor
+GenericName[de]=Textverarbeitung
+GenericName[fr]=Traitement de texte
+GenericName[it]=Elaboratore di testi
+GenericName[es]=Procesador de textos
+GenericName[nl]=Tekstverwerker
+Comment=Write letters, notes and short reports
+Exec=WordProc %F
+Icon=wordproc
+Terminal=false
+Categories=Office;WordProcessor;Qt;
+MimeType=application/vnd.oasis.opendocument.text;text/html;text/markdown;text/plain;

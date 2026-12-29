@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/translations">
+        <file>de.ts</file>
+        <file>en.ts</file>
+        <file>es.ts</file>
+        <file>fr.ts</file>
+        <file>it.ts</file>
+        <file>nl.ts</file>
+    </qresource>
+</RCC>
