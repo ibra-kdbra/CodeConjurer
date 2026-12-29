@@ -63,62 +63,62 @@
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#chess-3d">Chess 3D</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#kalman-filtering-simulation">Kalman Filtering Simulation</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#simple-code">Simple-Code</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#simple-turso">Simple Turso</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#chess-engine">Chess Engine</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#key-to-value">Key To Value</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#simplesdl2-game-template">SimpleSDL2 Game Template</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#simple-code">Simple-Code</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#collatz">Collatz</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#matrix-screen-saver">Matrix Screen Saver</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#static-page-generator">Static page generator</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#simplesdl2-game-template">SimpleSDL2 Game Template</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#cpp20-develop">CPP20 Develop</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#mojan">Mojan</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#system-monitor">System monitor</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#static-page-generator">Static page generator</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#customized-operators">Customized Operators</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#naive-circuit-simulator">Naive Circuit Simulator</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#terminal-file-manager">Terminal File Manager</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#system-monitor">System monitor</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#design-patterns">Design Patterns</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#ofxasync">ofxAsync</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#thread-pool">Thread Pool</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#terminal-file-manager">Terminal File Manager</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#dump-c">Dump C++</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#opengl-examples">OpenGL examples</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#tokenizer-tok">Tokenizer Tok</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#thread-pool">Thread Pool</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#file-lock-socket">File Lock Socket</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#pfad">PFAD</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#trigonometric-functions">Trigonometric-Functions</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#tokenizer-tok">Tokenizer Tok</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#genxpassword">GenXPassword</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#pipes-screen-saver">Pipes Screen Saver</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#vitefa-config">ViteFA config</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#trigonometric-functions">Trigonometric-Functions</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#hangman">Hangman</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#pong">Pong</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#wordproc">WordProc</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#vitefa-config">ViteFA config</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#inject-hook">Inject Hook</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#project-generator">Project generator</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#volumetric-clouds">Volumetric Clouds</a></td>
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#introspective">introspective</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#random-utility-tools">Random Utility tools</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#wordproc">WordProc</a></td>
     </tr>
   </tbody>
 </table>
@@ -170,6 +170,7 @@ Everything is built in `build/`, the project directories stay clean. Every proje
 | [Naive Circuit Simulator](./NaiveCircuitSimulator) | nodewise calculates circuits of any shape: operating point, DC sweep, AC and transient analysis, as a library, a command and an editor. | ✅ tested |
 | [Kalman Filtering Simulation](./Kalman-Filtering-Simulation) | Position and heading of a vehicle from GPS, gyroscope and beacons: linear, extended and unscented Kalman filters, compared with the truth over many runs. | ✅ tested |
 | [SFML Multithread Verlet](./SFML_Multithread_verlet) | Thousands of colliding discs on several threads, with the same result to the last bit for any number of threads. | ✅ tested |
+| [Simple Turso](./simple_turso) | Small real-time 3D renderer: a library, a viewer and commands that draw without a window. | ✅ tested |
 | [SimpleSDL2 Game Template](./simplesdl2_game_template) | A base for real-time strategy games: selecting units, ways around walls, a map editor. | ✅ tested |
 | **🛠️ Compilers & Language Tools** | | |
 | [JavaScript compiler](./JS-compiler) | jsteps, a compiler, virtual machine and interpreter for a part of JavaScript that shows every step from the tokens to the bytecode. | ✅ tested |
@@ -209,6 +210,7 @@ Everything is built in `build/`, the project directories stay clean. Every proje
 | [OpenGL examples](./OpenGL_examples) | 24 examples of real-time graphics, from a first triangle to water, clouds and physical materials. | ✅ tested |
 | [Pipes Screen Saver](./Pipes_ScreenSaver) | pipes, growing pipes for the terminal, with options for number, style, crossings and colour and pictures that can be repeated. | ✅ tested |
 | [Trigonometric-Functions](./Trigonometric-Functions) | Graphs and exact values of sine, cosine, tangent and their inverse functions, in a window or as files. | ✅ tested |
+| [Volumetric Clouds](./volumetric-clouds) | Laboratory for clouds that are calculated live, with a sky from noon to night. | ✅ tested |
 <!-- STATUS END -->
 
 Projects are organized alphabetically below. Each corresponding *README* file explains the details and how to use the project.
@@ -897,7 +899,15 @@ checksum         238e17a64eb5f6ef
 
 ### [Simple Turso](./simple_turso)
 
-An experimental 3D/game engine technology partially based on the Urho3D codebase.
+`lanthorn`, a small real-time 3D renderer: a C++17 library, a viewer to walk through scenes, and commands that draw, measure, check and convert files without a window. Many lights with shadows, walking figures, fog and ambient occlusion; the picture is the same for every number of threads.
+
+<img src="./simple_turso/docs/courtyard.png" width="480" alt="A courtyard with columns, a turning ring, a walking figure and coloured lamps">
+
+```sh
+lanthorn view courtyard.scene.json
+lanthorn render courtyard.scene.json -o courtyard.png --size 800x450 --ssao --shadows soft
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
@@ -1116,11 +1126,17 @@ One C++17 program is server, follower, agent and administration tool; a small li
 
 ### [Volumetric Clouds](./volumetric-clouds)
 
-A real-time GPU volumetric clouds renderer via OpenGL, based on <a href="https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf">The Real-time Volumetric Cloudscapes of Horizon: Zero Dawn</a> by Andrew Schneider.
+A laboratory for clouds: a landscape under a sky, and in it clouds that are calculated live by ray marching through three-dimensional noise. Fly through them, move the sun from noon to night, change the clouds until they look right, and keep the result as a preset or as a picture.
 
-&emsp; **Preview:**
+<img src="./volumetric-clouds/docs/fair-weather.png" width="360" alt="Fair weather clouds over green hills"> <img src="./volumetric-clouds/docs/sunset.png" width="360" alt="Closed layer of clouds at sunset">
 
-&emsp; <img src="./volumetric-clouds/resources/images/showcase.png" alt="Collage of real-time render results from the volumetric clouds renderer" width="400">
+It draws with the graphics card, or with the processor alone where there is none, for example on a server:
+
+```sh
+volumetric-clouds --preset dusk --render dusk.png --size 1280x720
+volumetric-clouds --render frame%03d.png --frames 50 --interval 0.5
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>

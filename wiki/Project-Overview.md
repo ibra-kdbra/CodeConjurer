@@ -639,6 +639,21 @@ checksum         238e17a64eb5f6ef
 
 ---
 
+## Simple Turso
+
+**Directory**: [`simple_turso`](https://github.com/ibra-kdbra/CodeConjurer/tree/main/simple_turso) · **Written in**: C++17, OpenGL 3.3, SDL2
+
+`lanthorn`, a small real-time 3D renderer: a C++17 library, a viewer to walk through scenes, and commands that draw, measure, check and convert files without a window. Many lights with shadows, walking figures, fog and ambient occlusion; the picture is the same for every number of threads.
+
+<img src="https://raw.githubusercontent.com/ibra-kdbra/CodeConjurer/main/simple_turso/docs/courtyard.png" width="480" alt="A courtyard with columns, a turning ring, a walking figure and coloured lamps">
+
+```sh
+lanthorn view courtyard.scene.json
+lanthorn render courtyard.scene.json -o courtyard.png --size 800x450 --ssao --shadows soft
+```
+
+---
+
 ## Simple-Code
 
 **Directory**: [`Simple-Code`](https://github.com/ibra-kdbra/CodeConjurer/tree/main/Simple-Code) · **Written in**: C++17, Qt · **Programs**: `algo`, `algoview`
@@ -801,6 +816,23 @@ vitefa read title --env shop          # Summer sale
 ```
 
 One C++17 program is server, follower, agent and administration tool; a small library reads the settings in C and C++ programs. All connections use TLS 1.3, and every administrator, agent and follower has a key of its own.
+
+---
+
+## Volumetric Clouds
+
+**Directory**: [`volumetric-clouds`](https://github.com/ibra-kdbra/CodeConjurer/tree/main/volumetric-clouds) · **Written in**: C++20, OpenGL 3.3, Qt 6
+
+A laboratory for clouds: a landscape under a sky, and in it clouds that are calculated live by ray marching through three-dimensional noise. Fly through them, move the sun from noon to night, change the clouds until they look right, and keep the result as a preset or as a picture.
+
+<img src="https://raw.githubusercontent.com/ibra-kdbra/CodeConjurer/main/volumetric-clouds/docs/fair-weather.png" width="360" alt="Fair weather clouds over green hills"> <img src="https://raw.githubusercontent.com/ibra-kdbra/CodeConjurer/main/volumetric-clouds/docs/sunset.png" width="360" alt="Closed layer of clouds at sunset">
+
+It draws with the graphics card, or with the processor alone where there is none, for example on a server:
+
+```sh
+volumetric-clouds --preset dusk --render dusk.png --size 1280x720
+volumetric-clouds --render frame%03d.png --frames 50 --interval 0.5
+```
 
 ---
 

@@ -23,6 +23,7 @@ The tables are generated from [`scripts/projects.json`](https://github.com/ibra-
 | [Naive Circuit Simulator](Project-Overview#naive-circuit-simulator) | nodewise calculates circuits of any shape: operating point, DC sweep, AC and transient analysis, as a library, a command and an editor. | C++17, SDL2 (editor) | ✅ tested |
 | [Kalman Filtering Simulation](Project-Overview#kalman-filtering-simulation) | Position and heading of a vehicle from GPS, gyroscope and beacons: linear, extended and unscented Kalman filters, compared with the truth over many runs. | C++17, Eigen, SDL2 (viewer) | ✅ tested |
 | [SFML Multithread Verlet](Project-Overview#sfml-multithread-verlet) | Thousands of colliding discs on several threads, with the same result to the last bit for any number of threads. | C++17, SFML | ✅ tested |
+| [Simple Turso](Project-Overview#simple-turso) | Small real-time 3D renderer: a library, a viewer and commands that draw without a window. | C++17, OpenGL 3.3, SDL2 | ✅ tested |
 | [SimpleSDL2 Game Template](Project-Overview#simplesdl2-game-template) | A base for real-time strategy games: selecting units, ways around walls, a map editor. | C++20, SDL2 | ✅ tested |
 
 ---
@@ -98,4 +99,5 @@ The tables are generated from [`scripts/projects.json`](https://github.com/ibra-
 | [OpenGL examples](Project-Overview#opengl-examples) | 24 examples of real-time graphics, from a first triangle to water, clouds and physical materials. | C++17, OpenGL 3.3 | ✅ tested |
 | [Pipes Screen Saver](Project-Overview#pipes-screen-saver) | pipes, growing pipes for the terminal, with options for number, style, crossings and colour and pictures that can be repeated. | C11 | ✅ tested |
 | [Trigonometric-Functions](Project-Overview#trigonometric-functions) | Graphs and exact values of sine, cosine, tangent and their inverse functions, in a window or as files. | C++17, OpenGL | ✅ tested |
+| [Volumetric Clouds](Project-Overview#volumetric-clouds) | Laboratory for clouds that are calculated live, with a sky from noon to night. | C++20, OpenGL 3.3, Qt 6 | ✅ tested |
 <!-- CATEGORIES END -->
