@@ -1,0 +1,11 @@
+# Writes the shader files into a C++ source, so that the program needs no files at run time.
+file(GLOB shaders ${FROM}/*.glsl)
+list(SORT shaders)
+set(out "// Made from the files in src/render/shaders.\n#include \"shaders.h\"\n\nnamespace lanthorn {\n\nconst std::pair<const char*, const char*> kShaders[] = {\n")
+foreach(shader ${shaders})
+  get_filename_component(name ${shader} NAME)
+  file(READ ${shader} text)
+  string(APPEND out "    {\"${name}\", R\"glsl(${text})glsl\"},\n")
+endforeach()
+string(APPEND out "    {nullptr, nullptr}};\n\n}  // namespace lanthorn\n")
+file(WRITE ${TO} "${out}")

@@ -1,0 +1,504 @@
+{
+ "format": "lanthorn-scene",
+ "version": 1,
+ "camera": {
+  "position": [
+   0,
+   4.6,
+   -11
+  ],
+  "yaw": 0,
+  "pitch": 13,
+  "fov": 52
+ },
+ "ambient": [
+  0.12,
+  0.12,
+  0.15
+ ],
+ "background": [
+  0.03,
+  0.04,
+  0.09
+ ],
+ "materials": {
+  "stone": {
+   "color": [
+    0.75,
+    0.72,
+    0.68
+   ],
+   "picture": {
+    "pattern": "slabs",
+    "seed": 4
+   },
+   "normals": {
+    "pattern": "slabs",
+    "seed": 4
+   },
+   "specular": [
+    0.2,
+    0.2,
+    0.2
+   ]
+  },
+  "brick": {
+   "color": [
+    0.85,
+    0.7,
+    0.62
+   ],
+   "picture": {
+    "pattern": "bricks",
+    "seed": 2
+   },
+   "normals": {
+    "pattern": "bricks",
+    "seed": 2
+   }
+  },
+  "plaster": {
+   "color": [
+    0.85,
+    0.83,
+    0.78
+   ],
+   "picture": {
+    "pattern": "plaster",
+    "seed": 3
+   },
+   "normals": {
+    "pattern": "plaster",
+    "seed": 3
+   }
+  },
+  "brass": {
+   "color": [
+    0.85,
+    0.65,
+    0.25
+   ],
+   "specular": [
+    0.9,
+    0.75,
+    0.4
+   ],
+   "shininess": 48
+  },
+  "glaze": {
+   "color": [
+    0.15,
+    0.55,
+    0.55
+   ],
+   "specular": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "shininess": 80
+  }
+ },
+ "meshes": {
+  "column": {
+   "shape": "cylinder",
+   "size": [
+    0.9,
+    5,
+    0.9
+   ]
+  }
+ },
+ "animations": {
+  "turn": {
+   "movement": "turn"
+  },
+  "walk": {
+   "movement": "walk"
+  }
+ },
+ "objects": [
+  {
+   "name": "floor",
+   "mesh": {
+    "shape": "box",
+    "size": [
+     24,
+     1,
+     24
+    ],
+    "repeat": 0.35
+   },
+   "position": [
+    0,
+    -0.5,
+    0
+   ],
+   "material": "stone"
+  },
+  {
+   "name": "back wall",
+   "mesh": {
+    "shape": "box",
+    "size": [
+     24,
+     7,
+     1
+    ],
+    "repeat": 0.3
+   },
+   "position": [
+    0,
+    3.5,
+    9
+   ],
+   "material": "brick"
+  },
+  {
+   "name": "column",
+   "mesh": "column",
+   "position": [
+    -7.5,
+    2.5,
+    4
+   ],
+   "material": "plaster"
+  },
+  {
+   "name": "capital",
+   "mesh": {
+    "shape": "box",
+    "size": [
+     1.4,
+     0.4,
+     1.4
+    ]
+   },
+   "position": [
+    -7.5,
+    5.2,
+    4
+   ],
+   "material": "plaster"
+  },
+  {
+   "name": "column",
+   "mesh": "column",
+   "position": [
+    -4.5,
+    2.5,
+    4
+   ],
+   "material": "plaster"
+  },
+  {
+   "name": "capital",
+   "mesh": {
+    "shape": "box",
+    "size": [
+     1.4,
+     0.4,
+     1.4
+    ]
+   },
+   "position": [
+    -4.5,
+    5.2,
+    4
+   ],
+   "material": "plaster"
+  },
+  {
+   "name": "column",
+   "mesh": "column",
+   "position": [
+    4.5,
+    2.5,
+    4
+   ],
+   "material": "plaster"
+  },
+  {
+   "name": "capital",
+   "mesh": {
+    "shape": "box",
+    "size": [
+     1.4,
+     0.4,
+     1.4
+    ]
+   },
+   "position": [
+    4.5,
+    5.2,
+    4
+   ],
+   "material": "plaster"
+  },
+  {
+   "name": "column",
+   "mesh": "column",
+   "position": [
+    7.5,
+    2.5,
+    4
+   ],
+   "material": "plaster"
+  },
+  {
+   "name": "capital",
+   "mesh": {
+    "shape": "box",
+    "size": [
+     1.4,
+     0.4,
+     1.4
+    ]
+   },
+   "position": [
+    7.5,
+    5.2,
+    4
+   ],
+   "material": "plaster"
+  },
+  {
+   "name": "plinth",
+   "mesh": {
+    "shape": "cylinder",
+    "size": [
+     3,
+     0.6,
+     3
+    ]
+   },
+   "position": [
+    0,
+    0.3,
+    1
+   ],
+   "material": "plaster"
+  },
+  {
+   "name": "spinner",
+   "position": [
+    0,
+    2.2,
+    1
+   ],
+   "animations": [
+    {
+     "animation": "turn",
+     "time": 0.6
+    }
+   ],
+   "children": [
+    {
+     "name": "ring",
+     "mesh": {
+      "shape": "torus",
+      "size": [
+       2.8,
+       0.7,
+       2.8
+      ]
+     },
+     "angles": [
+      0,
+      70,
+      0
+     ],
+     "material": "brass"
+    },
+    {
+     "name": "ball",
+     "mesh": {
+      "shape": "sphere",
+      "size": [
+       1.1,
+       1.1,
+       1.1
+      ]
+     },
+     "material": "glaze"
+    }
+   ]
+  },
+  {
+   "name": "walker",
+   "mesh": {
+    "shape": "figure",
+    "size": [
+     0.66,
+     1.8,
+     0.4
+    ]
+   },
+   "position": [
+    -3.2,
+    0.9,
+    -1
+   ],
+   "angles": [
+    120,
+    0,
+    0
+   ],
+   "animations": [
+    {
+     "animation": "walk",
+     "time": 0.3
+    }
+   ]
+  },
+  {
+   "name": "pot",
+   "mesh": {
+    "shape": "cone",
+    "size": [
+     1.2,
+     1.6,
+     1.2
+    ]
+   },
+   "position": [
+    4,
+    0.8,
+    -0.5
+   ],
+   "material": "glaze"
+  },
+  {
+   "name": "bush",
+   "mesh": {
+    "shape": "plant",
+    "size": [
+     2,
+     2.6,
+     2
+    ],
+    "seed": 8
+   },
+   "position": [
+    -8,
+    1.3,
+    0
+   ]
+  },
+  {
+   "name": "bush",
+   "mesh": {
+    "shape": "plant",
+    "size": [
+     2.4,
+     3.12,
+     2.4
+    ],
+    "seed": 9
+   },
+   "position": [
+    8,
+    1.56,
+    1
+   ]
+  },
+  {
+   "name": "bush",
+   "mesh": {
+    "shape": "plant",
+    "size": [
+     1.6,
+     2.08,
+     1.6
+    ],
+    "seed": 12
+   },
+   "position": [
+    -6,
+    1.04,
+    6
+   ]
+  },
+  {
+   "name": "bush",
+   "mesh": {
+    "shape": "plant",
+    "size": [
+     1.5,
+     1.9500000000000002,
+     1.5
+    ],
+    "seed": 12
+   },
+   "position": [
+    6,
+    0.9750000000000001,
+    6.5
+   ]
+  },
+  {
+   "name": "lamp",
+   "light": "point",
+   "position": [
+    -6,
+    3.5,
+    1
+   ],
+   "range": 14,
+   "color": [
+    1.1,
+    0.55,
+    0.25
+   ],
+   "shadows": true
+  },
+  {
+   "name": "lamp",
+   "light": "point",
+   "position": [
+    6,
+    3.5,
+    1
+   ],
+   "range": 14,
+   "color": [
+    0.3,
+    0.55,
+    1.2
+   ],
+   "shadows": true
+  },
+  {
+   "name": "lamp",
+   "light": "point",
+   "position": [
+    0,
+    5.5,
+    5
+   ],
+   "range": 14,
+   "color": [
+    0.9,
+    0.8,
+    0.55
+   ],
+   "shadows": true
+  },
+  {
+   "name": "moon",
+   "light": "directional",
+   "angles": [
+    -35,
+    50,
+    0
+   ],
+   "color": [
+    0.25,
+    0.27,
+    0.35
+   ],
+   "shadows": true,
+   "shadow_distance": 40
+  }
+ ]
+}

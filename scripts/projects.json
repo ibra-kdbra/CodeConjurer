@@ -125,6 +125,23 @@
       ]
     },
     {
+      "dir": "simple_turso",
+      "title": "Simple Turso",
+      "category": "engines",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Small real-time 3D renderer: a library, a viewer and commands that draw without a window.",
+      "tech": "C++17, OpenGL 3.3, SDL2",
+      "apt": [
+        "libpng-dev",
+        "libgl-dev",
+        "libegl-dev",
+        "libsdl2-dev",
+        "libgtest-dev",
+        "xvfb"
+      ]
+    },
+    {
       "dir": "simplesdl2_game_template",
       "title": "SimpleSDL2 Game Template",
       "category": "engines",

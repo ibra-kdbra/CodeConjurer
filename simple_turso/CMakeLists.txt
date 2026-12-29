@@ -1,59 +1,123 @@
-# Set CMake minimum version
-cmake_minimum_required (VERSION 2.8.12)
-set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+cmake_minimum_required(VERSION 3.16...4.0)
+project(lanthorn VERSION 1.0.0 DESCRIPTION "Real-time 3D renderer for many lights and shadows" LANGUAGES CXX)
 
-# Set project name
-project (Turso3D)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Debug, Release, RelWithDebInfo or MinSizeRel" FORCE)
+endif()
 
-# Define CMake options
-include (CMakeDependentOption)
-option (TURSO3D_TRACY "Enable Tracy profiler" FALSE)
+add_library(lanthorn_options INTERFACE)
+target_compile_options(lanthorn_options INTERFACE -Wall -Wextra
+  # The same numbers with every compiler: no fused multiplications that round differently.
+  -ffp-contract=off)
 
-# Set default configuration to Release for single-configuration generators
-if (NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
-    set (CMAKE_BUILD_TYPE Release)
-endif ()
+find_package(Threads REQUIRED)
+find_package(PNG REQUIRED)
 
-# Compiler-specific setup
-if (MSVC)
-    set (RELEASE_RUNTIME /MT)
-    set (DEBUG_RUNTIME /MTd)
-    add_definitions (-D_CRT_SECURE_NO_WARNINGS)
-    set (CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} ${DEBUG_RUNTIME}")
-    set (CMAKE_C_FLAGS_RELWITHDEBINFO "${CMAKE_C_FLAGS_RELEASE} ${RELEASE_RUNTIME} /fp:fast /Zi /GS-")
-    set (CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELWITHDEBINFO}")
-    set (CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} ${DEBUG_RUNTIME} /W4")
-    set (CMAKE_CXX_FLAGS_RELWITHDEBINFO "${CMAKE_CXX_FLAGS_RELEASE} ${RELEASE_RUNTIME} /W4 /fp:fast /Zi /GS- ")
-    set (CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELWITHDEBINFO}")
-    set (CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "${CMAKE_EXE_LINKER_FLAGS_RELEASE} /OPT:REF /OPT:ICF /DEBUG")
-    set (CMAKE_EXE_LINKER_FLAGS_RELEASE "${CMAKE_EXE_LINKER_FLAGS_RELEASE} /OPT:REF /OPT:ICF")
-elseif (NOT XCODE)
-    set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -ffast-math")
-    set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -Wall -Wno-invalid-offsetof -ffast-math")
-    if (WIN32)
-        set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -static-libgcc -static")
-        set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static-libstdc++ -static-libgcc -static")
-        set (CMAKE_C_FLAGS_RELWITHDEBINFO "-O3 -g -DNDEBUG")
-        set (CMAKE_CXX_FLAGS_RELWITHDEBINFO "-O3 -g -DNDEBUG")
-        set (CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG")
-        set (CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG")
-    endif ()
-endif ()
+add_library(lanthorn_core STATIC
+  src/core/animation.cpp
+  src/core/blocks.cpp
+  src/core/box_tree.cpp
+  src/core/builtin.cpp
+  src/core/figure.cpp
+  src/core/font.cpp
+  src/core/files.cpp
+  src/core/frame.cpp
+  src/core/json.cpp
+  src/core/math.cpp
+  src/core/mesh.cpp
+  src/core/model_file.cpp
+  src/core/patterns.cpp
+  src/core/picture.cpp
+  src/core/picture_files.cpp
+  src/core/png_file.cpp
+  src/core/pool.cpp
+  src/core/scene.cpp
+  src/core/scene_file.cpp
+  src/core/shader_text.cpp
+  src/core/shapes.cpp)
+target_compile_features(lanthorn_core PUBLIC cxx_std_17)
+target_include_directories(lanthorn_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(lanthorn_core PUBLIC Threads::Threads PRIVATE PNG::PNG lanthorn_options)
 
-# Macro to set output directories on all configurations
-macro (set_output_directories OUTPUT_PATH)
-    foreach (TYPE ${ARGN})
-        set (CMAKE_${TYPE}_OUTPUT_DIRECTORY ${OUTPUT_PATH})
-        foreach (CONFIG ${CMAKE_CONFIGURATION_TYPES})
-            string (TOUPPER ${CONFIG} CONFIG)
-            set (CMAKE_${TYPE}_OUTPUT_DIRECTORY_${CONFIG} ${OUTPUT_PATH})
-        endforeach ()
-    endforeach ()
-endmacro ()
+option(LANTHORN_RENDER "Draw with OpenGL" ON)
+if(LANTHORN_RENDER)
+  find_path(LANTHORN_GLCOREARB GL/glcorearb.h)
+  if(LANTHORN_GLCOREARB)
+    set(shader_dir ${CMAKE_CURRENT_SOURCE_DIR}/src/render/shaders)
+    set(shader_source ${CMAKE_CURRENT_BINARY_DIR}/shaders.cpp)
+    file(GLOB shader_files CONFIGURE_DEPENDS ${shader_dir}/*.glsl)
+    add_custom_command(OUTPUT ${shader_source}
+      COMMAND ${CMAKE_COMMAND} -DFROM=${shader_dir} -DTO=${shader_source} -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed.cmake
+      DEPENDS ${shader_files} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed.cmake VERBATIM)
+    add_library(lanthorn_render STATIC src/render/renderer.cpp ${shader_source})
+    target_include_directories(lanthorn_render PRIVATE src/core src/render ${LANTHORN_GLCOREARB})
+    target_link_libraries(lanthorn_render PUBLIC lanthorn_core PRIVATE lanthorn_options)
+  else()
+    message(STATUS "lanthorn: no GL/glcorearb.h (libgl-dev), drawing is left out")
+  endif()
+endif()
+if(TARGET lanthorn_render)
+  find_path(LANTHORN_EGL EGL/egl.h)
+  find_library(LANTHORN_EGL_LIBRARY EGL)
+  if(LANTHORN_EGL AND LANTHORN_EGL_LIBRARY)
+    target_sources(lanthorn_render PRIVATE src/render/headless.cpp)
+    target_include_directories(lanthorn_render PRIVATE ${LANTHORN_EGL})
+    target_link_libraries(lanthorn_render PUBLIC $<BUILD_INTERFACE:${LANTHORN_EGL_LIBRARY}> $<INSTALL_INTERFACE:EGL>)
+    set(LANTHORN_HAS_EGL ON)
+  else()
+    message(STATUS "lanthorn: no EGL (libegl-dev), pictures without a screen are left out")
+  endif()
+endif()
 
-# Set output directory for executables
-set_output_directories (${PROJECT_SOURCE_DIR}/Bin RUNTIME PDB)
+add_library(lanthorn_app STATIC src/app/options.cpp)
+target_include_directories(lanthorn_app PUBLIC src/app)
+target_link_libraries(lanthorn_app PUBLIC lanthorn_core PRIVATE lanthorn_options)
 
-add_subdirectory (ThirdParty)
-add_subdirectory (Turso3D)
-add_subdirectory (Turso3DTest)
+add_executable(lanthorn src/app/main.cpp src/app/files.cpp src/app/graphics.cpp src/app/view.cpp)
+target_compile_definitions(lanthorn PRIVATE LANTHORN_VERSION="${PROJECT_VERSION}")
+target_link_libraries(lanthorn PRIVATE lanthorn_app lanthorn_options)
+if(TARGET lanthorn_render)
+  target_link_libraries(lanthorn PRIVATE lanthorn_render)
+  if(LANTHORN_HAS_EGL)
+    target_compile_definitions(lanthorn PRIVATE LANTHORN_HAS_EGL)
+  endif()
+  find_package(SDL2 QUIET)
+  if(SDL2_FOUND)
+    target_compile_definitions(lanthorn PRIVATE LANTHORN_HAS_WINDOW)
+    if(TARGET SDL2::SDL2)
+      target_link_libraries(lanthorn PRIVATE SDL2::SDL2)
+    else()
+      target_include_directories(lanthorn PRIVATE ${SDL2_INCLUDE_DIRS})
+      target_link_libraries(lanthorn PRIVATE ${SDL2_LIBRARIES})
+    endif()
+  else()
+    message(STATUS "lanthorn: no SDL2 (libsdl2-dev), the window is left out")
+  endif()
+endif()
+
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+set(installed lanthorn lanthorn_core lanthorn_options)
+if(TARGET lanthorn_render)
+  list(APPEND installed lanthorn_render)
+endif()
+set_target_properties(lanthorn_core PROPERTIES EXPORT_NAME core)
+if(TARGET lanthorn_render)
+  set_target_properties(lanthorn_render PROPERTIES EXPORT_NAME render)
+  add_library(lanthorn::render ALIAS lanthorn_render)
+endif()
+add_library(lanthorn::core ALIAS lanthorn_core)
+target_include_directories(lanthorn_core SYSTEM INTERFACE $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+set_property(TARGET lanthorn_core PROPERTY INTERFACE_INCLUDE_DIRECTORIES $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+install(TARGETS ${installed} EXPORT lanthornTargets RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR} LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+install(DIRECTORY include/lanthorn DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(EXPORT lanthornTargets NAMESPACE lanthorn:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/lanthorn)
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/lanthornConfig.cmake
+  "include(CMakeFindDependencyMacro)\nfind_dependency(Threads)\nfind_dependency(PNG)\ninclude(\"\${CMAKE_CURRENT_LIST_DIR}/lanthornTargets.cmake\")\n")
+write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/lanthornConfigVersion.cmake COMPATIBILITY SameMajorVersion)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lanthornConfig.cmake ${CMAKE_CURRENT_BINARY_DIR}/lanthornConfigVersion.cmake DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/lanthorn)
+
+include(CTest)
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()

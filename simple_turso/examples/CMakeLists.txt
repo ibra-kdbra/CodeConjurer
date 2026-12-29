@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16...4.0)
+project(draw LANGUAGES CXX)
+find_package(lanthorn REQUIRED)
+add_executable(draw draw.cpp)
+target_link_libraries(draw PRIVATE lanthorn::render)

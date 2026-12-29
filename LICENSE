@@ -32,9 +32,9 @@ Scope. "The Software" above means:
     NaiveCircuitSimulator/, ofxAsync/, OpenGL_examples/, PFAD/,
     Pipes_ScreenSaver/, POng/, Random_Utility_tools/,
     Regular_Expression_Convertors/, SFML_Multithread_verlet/, Simple-Code/,
-    simplesdl2_game_template/, staticpagegen/, SystemMonitor/,
-    Template_Language_Generator/, Terminal_File_Manager/, Thread_Pool/,
-    Tokenizer_tok/, Trigonometric-Functions/, ViteFA_config/,
+    simple_turso/, simplesdl2_game_template/, staticpagegen/,
+    SystemMonitor/, Template_Language_Generator/, Terminal_File_Manager/,
+    Thread_Pool/, Tokenizer_tok/, Trigonometric-Functions/, ViteFA_config/,
     volumetric-clouds/ and WordProc/
 
 This repository also contains projects by other authors. Every other directory
