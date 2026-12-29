@@ -1,0 +1,37 @@
+list
+set target 25
+call step 2.5
+get heating
+get target
+call heating
+get current
+set current 5
+set target warm
+set target
+call step x
+call step 1 2
+call step
+call clamp 30 5 25
+call clamp 30 5
+call clamp 1 2 z
+set room "living room"
+get room
+set room "x
+set floor 40000
+set floor 2.5
+set floor -2
+get floor
+help target
+help step
+help
+help foo
+get foo
+call target
+frob
+get serial
+set step 1
+call reset
+# comment
+
+quit
+get x

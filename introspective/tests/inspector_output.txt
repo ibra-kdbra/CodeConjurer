@@ -1,0 +1,83 @@
+> list
+target          number    read, write
+current         number    read
+room            text      read, write
+floor           number    read, write
+step            (number) -> number
+step            () -> number
+heating         () -> boolean
+clamp           (number, number, number) -> number
+reset           ()
+> set target 25
+> call step 2.5
+27.5
+> get heating
+heating is a function, use: call heating
+> get target
+27.5
+> call heating
+true
+> get current
+18
+> set current 5
+current can only be read
+> set target warm
+target: number expected, got 'warm'
+> set target
+write it like this: set NAME VALUE
+> call step x
+step: no form fits these arguments, possible are:
+  step(number)
+  step()
+> call step 1 2
+step: no form fits these arguments, possible are:
+  step(number)
+  step()
+> call step
+28
+> call clamp 30 5 25
+25
+> call clamp 30 5
+clamp: 3 arguments expected, got 2
+> call clamp 1 2 z
+clamp: argument 3: number expected, got 'z'
+> set room "living room"
+> get room
+living room
+> set room "x
+the quotation mark " at the end is missing
+> set floor 40000
+floor: whole number from -32768 to 32767 expected, got '40000'
+> set floor 2.5
+floor: whole number from -32768 to 32767 expected, got '2.5'
+> set floor -2
+> get floor
+-2
+> help target
+the wanted temperature in degrees Celsius
+> help step
+changes the target, by 0.5 degrees if nothing else is given
+> help
+list                    all members
+get NAME                shows a variable
+set NAME VALUE          changes a variable
+call NAME ARGUMENT...   calls a function
+help NAME               what is known about a member
+quit                    ends the program
+A value with spaces stands in quotation marks: "two words".
+> help foo
+there is no member 'foo', try: list
+> get foo
+there is no member 'foo', try: list
+> call target
+target is a variable, use: get target
+> frob
+unknown command 'frob', try: help
+> get serial
+there is no member 'serial', try: list
+> set step 1
+step is a function, use: call step
+> call reset
+> # comment
+> 
+> quit

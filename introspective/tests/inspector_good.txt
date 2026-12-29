@@ -1,0 +1,5 @@
+# Nothing fails here.
+set target 25
+call step 2.5
+quit
+this line is not read any more

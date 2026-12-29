@@ -1,66 +1,69 @@
-cmake_minimum_required(VERSION 3.21)
+cmake_minimum_required(VERSION 3.16...3.28)
 
-project(introspective)
+# The version is written down once, in the header.
+file(STRINGS include/introspective.h version_line REGEX "^#define INTROSPECTIVE_VERSION \"")
+string(REGEX REPLACE ".*\"([0-9.]+)\".*" "\\1" introspective_version "${version_line}")
+
+project(introspective VERSION ${introspective_version} LANGUAGES CXX
+    DESCRIPTION "Reflection for C++20 classes at compile time, and bindings for script languages")
+
 include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
 
-
-# Leave either of them empty to disable compilation of Lua example.
-set(INTSPEC_LUA_HEADER_PATH CACHE PATH "Path to Lua headers for example executable")
-set(INTSPEC_LUA_LIBRARY_PATH CACHE PATH "Path to the compiled Lua Library files for example executable")
-
-
-# Leave either of them empty to disable compilation of Wren example.
-set(INTSPEC_WREN_HEADER_PATH CACHE PATH "Path to Wren headers for example executable")
-set(INTSPEC_WREN_LIBRARY_PATH CACHE PATH "Path to the compiled Wren Library files for example executable")
-
-
-# Leave either of them empty to disable compilation of Julia example.
-set(INTSPEC_JULIA_HEADER_PATH CACHE PATH "Path to Julia headers for example executable")
-set(INTSPEC_JULIA_LIBRARY_PATH CACHE PATH "Path to the compiled Julia Library files for example executable")
-
-
-set(INTSPEC_HEADERS "include/introspective.h")
+set(introspective_is_main OFF)
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    set(introspective_is_main ON)
+    if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+        set(CMAKE_BUILD_TYPE Release CACHE STRING "Debug, Release, RelWithDebInfo or MinSizeRel" FORCE)
+    endif()
+endif()
+option(INTROSPECTIVE_BUILD_EXAMPLES "Build the examples" ${introspective_is_main})
+option(INTROSPECTIVE_BUILD_TESTS "Build the tests" ${introspective_is_main})
+option(INTROSPECTIVE_INSTALL "Generate the install rules" ${introspective_is_main})
 
 add_library(introspective INTERFACE)
+add_library(introspective::introspective ALIAS introspective)
+target_compile_features(introspective INTERFACE cxx_std_20)
+target_include_directories(introspective INTERFACE
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
 
-set_target_properties(introspective PROPERTIES
-    CXX_STANDARD 20
-    CXX_STANDARD_REQUIRED TRUE
-    PUBLIC_HEADER "${INTSPEC_HEADERS}")
+if(INTROSPECTIVE_BUILD_EXAMPLES OR INTROSPECTIVE_BUILD_TESTS)
+    # Both are optional. LUA_INCLUDE_DIR and LUA_LIBRARIES can be given if Lua is at an unusual place.
+    find_package(Lua 5.4)
+    if(CMAKE_VERSION VERSION_LESS 3.18)
+        find_package(Python3 COMPONENTS Interpreter Development)
+    else()
+        find_package(Python3 COMPONENTS Interpreter Development.Module)
+    endif()
 
-target_include_directories(introspective
-    INTERFACE ${PROJECT_SOURCE_DIR}/include)
-
-if((IS_DIRECTORY ${INTSPEC_LUA_HEADER_PATH}) AND (IS_DIRECTORY ${INTSPEC_LUA_LIBRARY_PATH}))
-    add_executable(luaexample example/LuaExample.cpp)
-    set_target_properties(luaexample PROPERTIES
-        CXX_STANDARD 20
-        CXX_STANDARD_REQUIRED 20
-        RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/example)
-    target_include_directories(luaexample PUBLIC ${INTSPEC_LUA_HEADER_PATH})
-    find_library(LUA_LIBRARY lua PATHS ${INTSPEC_LUA_LIBRARY_PATH})
-    target_link_libraries(luaexample introspective ${LUA_LIBRARY})
+    add_library(introspective_warnings INTERFACE)
+    target_compile_options(introspective_warnings INTERFACE
+        $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall;-Wextra;-Wpedantic>)
 endif()
 
-if((IS_DIRECTORY ${INTSPEC_WREN_HEADER_PATH}) AND (IS_DIRECTORY ${INTSPEC_WREN_LIBRARY_PATH}))
-    add_executable(wrenexample example/WrenExample.cpp)
-    set_target_properties(wrenexample PROPERTIES
-        CXX_STANDARD 20
-        CXX_STANDARD_REQUIRED 20
-        RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/example)
-    target_include_directories(wrenexample PUBLIC ${INTSPEC_WREN_HEADER_PATH})
-    find_library(WREN_LIBRARY wren PATHS ${INTSPEC_WREN_LIBRARY_PATH})
-    target_link_libraries(wrenexample introspective ${WREN_LIBRARY})
+if(INTROSPECTIVE_BUILD_EXAMPLES)
+    add_subdirectory(examples)
 endif()
 
-if((IS_DIRECTORY ${INTSPEC_JULIA_HEADER_PATH}) AND (IS_DIRECTORY ${INTSPEC_JULIA_LIBRARY_PATH}))
-    add_executable(juliaexample example/JuliaExample.cpp)
-    set_target_properties(juliaexample PROPERTIES
-        CXX_STANDARD 20
-        CXX_STANDARD_REQUIRED 20
-        RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/example)
-    target_include_directories(juliaexample PUBLIC ${INTSPEC_JULIA_HEADER_PATH})
-    find_library(JULIA_LIBRARY julia PATHS ${INTSPEC_JULIA_LIBRARY_PATH})
-    target_link_libraries(juliaexample introspective ${JULIA_LIBRARY})
+if(INTROSPECTIVE_INSTALL)
+    install(FILES include/introspective.h include/introspective_lua.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+    install(TARGETS introspective EXPORT introspectiveTargets)
+    install(EXPORT introspectiveTargets NAMESPACE introspective::
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/cmake/introspective)
+    configure_package_config_file(cmake/introspectiveConfig.cmake.in introspectiveConfig.cmake
+        INSTALL_DESTINATION ${CMAKE_INSTALL_DATADIR}/cmake/introspective)
+    write_basic_package_version_file(introspectiveConfigVersion.cmake
+        COMPATIBILITY SameMajorVersion ARCH_INDEPENDENT)
+    install(FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/introspectiveConfig.cmake
+        ${CMAKE_CURRENT_BINARY_DIR}/introspectiveConfigVersion.cmake
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/cmake/introspective)
 endif()
 
+if(INTROSPECTIVE_BUILD_TESTS)
+    include(CTest)
+    if(BUILD_TESTING)
+        add_subdirectory(tests)
+    endif()
+endif()

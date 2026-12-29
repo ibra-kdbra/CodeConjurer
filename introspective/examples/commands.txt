@@ -1,0 +1,6 @@
+list
+set target 25
+call step 2.5
+get heating
+call heating
+set target warm

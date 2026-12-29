@@ -214,6 +214,29 @@
       ]
     },
     {
+      "dir": "introspective",
+      "title": "introspective",
+      "category": "libraries",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Header that lets a C++20 program list the members of its classes, with a complete binding for Lua.",
+      "tech": "C++20",
+      "apt_optional": [
+        "liblua5.4-dev",
+        "python3-dev",
+        "catch2",
+        "doctest-dev"
+      ],
+      "programs": [
+        "first",
+        "foreign",
+        "binding",
+        "inspector",
+        "json",
+        "lua_example"
+      ]
+    },
+    {
       "dir": "Customized_Operators",
       "title": "Customized Operators",
       "category": "libraries",
