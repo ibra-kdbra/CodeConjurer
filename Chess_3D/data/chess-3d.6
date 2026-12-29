@@ -1,0 +1,105 @@
+.TH CHESS\-3D 6 "" "chess\-3d 1.0.0" "Games"
+.SH NAME
+chess\-3d \- chess against the computer on a three\-dimensional board
+.SH SYNOPSIS
+.B chess\-3d
+.RI [ options ]
+.br
+.B chess\-3d \-\-headless
+.I command
+.RI [ options ]
+.SH DESCRIPTION
+.B chess\-3d
+opens a window with a chess board that can be turned and zoomed.
+The first click on a piece decides who plays what.
+Two people can also play at the same computer.
+With
+.B \-\-headless
+it works in the terminal and needs no display.
+.SH OPTIONS FOR THE WINDOW
+.TP
+.BR \-\-side " white|black|random|ask"
+Side of the player.
+.B ask
+is the default: the first click decides.
+.TP
+.B \-\-two\-players
+Two people play at the same computer.
+.TP
+.BI \-\-level " N"
+Strength of the computer from 1 to 10.
+.TP
+.BI \-\-time " SECONDS"
+Upper limit for one move of the computer, from 0.05 to 600.
+.TP
+.BI \-\-fen " TEXT"
+Start from this position.
+.TP
+.BI \-\-open " FILE"
+Continue the last game of a PGN file.
+.TP
+.BI \-\-seed " N"
+Fix all random choices.
+.TP
+.BI \-\-size " WIDTHxHEIGHT"
+Size of the window or of the picture, from 320x240 to 16384x16384.
+.TP
+.B \-\-fullscreen
+Begin in full screen.
+.TP
+.BR \-\-quality " low|normal|high"
+Smooth edges, shadows and surfaces.
+.TP
+.B \-\-no\-animation
+Pieces and view jump.
+.TP
+.BI \-\-screenshot " FILE"
+Write one picture of the position to a .png or .ppm file and end.
+.TP
+.B \-\-verbose
+Report what happens on standard error.
+.TP
+.BR \-\-help ", " \-\-version
+Print a summary or the version.
+.SH COMMANDS WITHOUT A DISPLAY
+.TP
+.BI perft " DEPTH \fR[\fP\-\-fen TEXT\fR] [\fP\-\-divide\fR]\fP"
+Count the sequences of legal moves.
+.TP
+.BI moves " \fR[\fP\-\-fen TEXT\fR]\fP"
+List all legal moves.
+.TP
+.BI bestmove " \fR[\fP\-\-fen TEXT\fR] [\fP\-\-level N\fR] [\fP\-\-time S\fR] [\fP\-\-depth N\fR] [\fP\-\-seed N\fR]\fP"
+Let the computer choose a move.
+.TP
+.BI play " \fR[\fP\-\-side SIDE\fR] [\fPoptions of bestmove\fR]\fP"
+Play in the terminal.
+.TP
+.BI check " FILE"
+Replay all games of a PGN file.
+.TP
+.B selftest
+Test the program itself.
+.TP
+.BI icon " FILE"
+Write the icon of the program as an SVG picture.
+.SH KEYS
+Press
+.B H
+in the window for a list of all keys.
+.SH FILES
+.TP
+.I $XDG_CONFIG_HOME/chess\-3d/settings
+Level, size of the window and whether the list of moves is shown.
+Without the variable the directory is
+.IR ~/.config .
+.TP
+.I $XDG_STATE_HOME/chess\-3d/game\-N.pgn
+The game that was running when the program ended.
+Without the variable the directory is
+.IR ~/.local/state .
+.TP
+.I chess\-3d\-DATE\-N.pgn
+A saved game in the current directory.
+.SH EXIT STATUS
+0 after success, 1 if something could not be done, 2 after a wrong option or value.

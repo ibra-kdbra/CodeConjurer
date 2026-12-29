@@ -1,93 +1,111 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.16)
+project(Chess_3D VERSION 1.0.0 LANGUAGES CXX)
 
-project(chess-3d LANGUAGES CXX)
+# As a part of another project only the library "chess3d" is made.
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  set(CHESS3D_ALONE ON)
+else()
+  set(CHESS3D_ALONE OFF)
+endif()
 
-set(CMAKE_CXX_STANDARD 20)
+if(CHESS3D_ALONE AND NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Debug, Release, RelWithDebInfo or MinSizeRel" FORCE)
+endif()
+
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(glm CONFIG REQUIRED)
-find_package(glfw3 CONFIG REQUIRED)
-find_package(OpenGL REQUIRED)
+option(CHESS3D_WINDOW "Build the window (needs GLFW and the OpenGL headers)" ON)
+set(CHESS3D_SANITIZE "" CACHE STRING "Sanitizers for GCC and Clang, for example address,undefined")
 
-set(MSVC_WARNINGS
-        /W4 # Baseline reasonable warnings
-        /w14242 # 'identifier': conversion from 'type1' to 'type1', possible loss of data
-        /w14254 # 'operator': conversion from 'type1:field_bits' to 'type2:field_bits', possible loss of data
-        /w14263 # 'function': member function does not override any base class virtual member function
-        /w14265 # 'classname': class has virtual functions, but destructor is not virtual instances of this class may not be destructed correctly
-        /w14287 # 'operator': unsigned/negative constant mismatch
-        /we4289 # nonstandard extension used: 'variable': loop control variable declared in the for-loop is used outside the for-loop scope
-        /w14296 # 'operator': expression is always 'boolean_value'
-        /w14311 # 'variable': pointer truncation from 'type1' to 'type2'
-        /w14545 # expression before comma evaluates to a function which is missing an argument list
-        /w14546 # function call before comma missing argument list
-        /w14547 # 'operator': operator before comma has no effect; expected operator with side-effect
-        /w14549 # 'operator': operator before comma has no effect; did you intend 'operator'?
-        /w14555 # expression has no effect; expected expression with side- effect
-        /w14619 # pragma warning: there is no warning number 'number'
-        /w14640 # Enable warning on thread un-safe static member initialization
-        /w14826 # Conversion from 'type1' to 'type_2' is sign-extended. This may cause unexpected runtime behavior.
-        /w14905 # wide string literal cast to 'LPSTR'
-        /w14906 # string literal cast to 'LPWSTR'
-        /w14928 # illegal copy-initialization; more than one user-defined conversion has been implicitly applied
-        /permissive- # standards conformance mode for MSVC compiler.
+include(GNUInstallDirs)
+find_package(Threads REQUIRED)
 
-        # /WX
-        )
+add_library(chess3d_options INTERFACE)
+if(MSVC)
+  target_compile_options(chess3d_options INTERFACE /W4 /utf-8)
+else()
+  target_compile_options(chess3d_options INTERFACE -Wall -Wextra -Wshadow -Wconversion)
+endif()
+if(CHESS3D_SANITIZE)
+  target_compile_options(chess3d_options INTERFACE -fsanitize=${CHESS3D_SANITIZE} -fno-sanitize-recover=all -fno-omit-frame-pointer -g)
+  target_link_options(chess3d_options INTERFACE -fsanitize=${CHESS3D_SANITIZE})
+endif()
 
-set(CLANG_WARNINGS
-        -Wall
-        -Wextra # reasonable and standard
-        -Wnon-virtual-dtor # warn the user if a class with virtual functions has a non-virtual destructor. This helps catch hard to track down memory errors
-        -Wold-style-cast # warn for c-style casts
-        -Wcast-align # warn for potential performance problem casts
-        -Wunused # warn on anything being unused
-        -Woverloaded-virtual # warn if you overload (not override) a virtual function
-        -Wpedantic # warn if non-standard C++ is used
-        -Wconversion # warn on type conversions that may lose data
-        -Wsign-conversion # warn on sign conversions
-        -Wnull-dereference # warn if a null dereference is detected
-        -Wdouble-promotion # warn if float is implicit promoted to double
-        -Wformat=2 # warn on security issues around functions that format output (ie printf)
-        -Wimplicit-fallthrough # warn on statements that fallthrough without an explicit annotation
+# Rules, notation, search, geometry and the state of a game. No display code in here.
+add_library(chess3d STATIC
+  lib/chess3d/base/files.cpp
+  lib/chess3d/base/image.cpp
+  lib/chess3d/base/numbers.cpp
+  lib/chess3d/engine/evaluate.cpp
+  lib/chess3d/engine/search.cpp
+  lib/chess3d/engine/thinker.cpp
+  lib/chess3d/play/picture.cpp
+  lib/chess3d/play/session.cpp
+  lib/chess3d/play/storage.cpp
+  lib/chess3d/rules/bits.cpp
+  lib/chess3d/rules/game.cpp
+  lib/chess3d/rules/notation.cpp
+  lib/chess3d/rules/pgn.cpp
+  lib/chess3d/rules/position.cpp
+  lib/chess3d/scene/camera.cpp
+  lib/chess3d/scene/layout.cpp
+  lib/chess3d/scene/lettering.cpp
+  lib/chess3d/scene/picking.cpp
+  lib/chess3d/scene/shapes.cpp)
+target_include_directories(chess3d PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/lib)
+target_compile_features(chess3d PUBLIC cxx_std_17)
+if(CHESS3D_SANITIZE)
+  target_link_options(chess3d PUBLIC -fsanitize=${CHESS3D_SANITIZE})
+endif()
+target_link_libraries(chess3d PUBLIC Threads::Threads PRIVATE $<BUILD_INTERFACE:chess3d_options>)
 
-        # -Werror
-        )
+if(NOT CHESS3D_ALONE)
+  return()
+endif()
 
-set(GCC_WARNINGS
-        ${CLANG_WARNINGS}
-        -Wmisleading-indentation # warn if indentation implies blocks where blocks do not exist
-        -Wduplicated-cond # warn if if / else chain has duplicated conditions
-        -Wduplicated-branches # warn if if / else branches have duplicated code
-        -Wlogical-op # warn about logical operations being used where bitwise were probably wanted
-        -Wuseless-cast # warn if you perform a cast to the same type
-        )
+set(CHESS3D_HAS_WINDOW OFF)
+if(CHESS3D_WINDOW)
+  find_package(glfw3 3.3 QUIET)
+  find_path(CHESS3D_GL_HEADERS GL/glcorearb.h)
+  if(glfw3_FOUND AND CHESS3D_GL_HEADERS)
+    set(CHESS3D_HAS_WINDOW ON)
+  else()
+    message(STATUS "chess-3d: no window, because GLFW 3.3 or GL/glcorearb.h is missing (Debian and Ubuntu: libglfw3-dev libgl-dev). "
+                   "The library, the --headless commands and their tests are built.")
+  endif()
+endif()
 
-if (MSVC)
-    set(PROJECT_WARNINGS_CXX ${MSVC_WARNINGS})
-elseif (CMAKE_CXX_COMPILER_ID MATCHES ".*Clang")
-    list(APPEND CLANG_WARNINGS -Wshadow)
-    set(PROJECT_WARNINGS_CXX ${CLANG_WARNINGS})
-elseif (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-    list(APPEND GCC_WARNINGS -Wshadow=compatible-local)
-    set(PROJECT_WARNINGS_CXX ${GCC_WARNINGS})
-else ()
-    message(AUTHOR_WARNING "No compiler warnings set for CXX compiler: '${CMAKE_CXX_COMPILER_ID}'")
-endif ()
+add_executable(chess-3d app/commands.cpp app/main.cpp app/options.cpp app/selftest.cpp)
+target_compile_definitions(chess-3d PRIVATE CHESS3D_VERSION="${PROJECT_VERSION}")
+target_link_libraries(chess-3d PRIVATE chess3d chess3d_options)
 
-file(GLOB SOURCES ${CMAKE_SOURCE_DIR}/src/*)
-add_executable(chess-3d ${SOURCES})
-target_link_libraries(chess-3d glm::glm glfw)
-target_include_directories(chess-3d PUBLIC ${CMAKE_SOURCE_DIR}/external/include ${CMAKE_SOURCE_DIR}/include)
-target_compile_options(chess-3d PUBLIC $<$<COMPILE_LANGUAGE:CXX>:${PROJECT_WARNINGS_CXX}>)
+if(CHESS3D_HAS_WINDOW)
+  add_library(chess3d_window STATIC window/gl.cpp window/renderer.cpp window/window.cpp)
+  target_include_directories(chess3d_window PUBLIC window)
+  target_include_directories(chess3d_window SYSTEM PUBLIC ${CHESS3D_GL_HEADERS})
+  target_link_libraries(chess3d_window PUBLIC chess3d glfw PRIVATE chess3d_options)
+  target_link_libraries(chess-3d PRIVATE chess3d_window)
+  target_compile_definitions(chess-3d PRIVATE CHESS3D_WINDOW)
+endif()
 
-set_target_properties(chess-3d PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
-set_target_properties(chess-3d PROPERTIES RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CMAKE_SOURCE_DIR}/bin)
-set_target_properties(chess-3d PROPERTIES RUNTIME_OUTPUT_DIRECTORY_RELEASE ${CMAKE_SOURCE_DIR}/bin)
-set_target_properties(chess-3d PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
+install(TARGETS chess-3d RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+if(UNIX AND NOT APPLE)
+  install(FILES data/chess-3d.6 DESTINATION ${CMAKE_INSTALL_MANDIR}/man6)
+  if(CHESS3D_HAS_WINDOW)
+    # The program draws its own icon.
+    if(NOT CMAKE_CROSSCOMPILING)
+      set(CHESS3D_ICON ${CMAKE_CURRENT_BINARY_DIR}/chess-3d.svg)
+      add_custom_command(OUTPUT ${CHESS3D_ICON} COMMAND chess-3d --headless icon ${CHESS3D_ICON} DEPENDS chess-3d VERBATIM)
+      add_custom_target(chess3d_icon ALL DEPENDS ${CHESS3D_ICON})
+      install(FILES ${CHESS3D_ICON} DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+    endif()
+    install(FILES data/chess-3d.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+  endif()
+endif()
 
-add_custom_command(TARGET chess-3d POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E create_symlink
-        ${CMAKE_SOURCE_DIR}/resources ${CMAKE_SOURCE_DIR}/bin/resources
-        )
+include(CTest)
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()

@@ -24,15 +24,15 @@ SOFTWARE.
 Scope. "The Software" above means:
 
   - the files in the main directory and in .github/, scripts/ and wiki/
-  - Atari-Games/, Beneficial-C_programming/, Chess_Engine/, Collatz/,
-    Customized_Operators/, Design-Patterns/, Dump_c++/, FileLockSocket/,
-    GenXPassword/, Hangman/, introspective/, JS-compiler/, JsonConverter/,
-    Kalman-Filtering-Simulation/, KeyToValue/, Matrix_ScreenSaver/, Mojan/,
-    NaiveCircuitSimulator/, ofxAsync/, PFAD/, Pipes_ScreenSaver/, POng/,
-    Random_Utility_tools/, Regular_Expression_Convertors/,
-    SFML_Multithread_verlet/, Simple-Code/, staticpagegen/, SystemMonitor/,
-    Template_Language_Generator/, Terminal_File_Manager/, Thread_Pool/ and
-    Tokenizer_tok/
+  - Atari-Games/, Beneficial-C_programming/, Chess_3D/, Chess_Engine/,
+    Collatz/, Customized_Operators/, Design-Patterns/, Dump_c++/,
+    FileLockSocket/, GenXPassword/, Hangman/, introspective/, JS-compiler/,
+    JsonConverter/, Kalman-Filtering-Simulation/, KeyToValue/,
+    Matrix_ScreenSaver/, Mojan/, NaiveCircuitSimulator/, ofxAsync/, PFAD/,
+    Pipes_ScreenSaver/, POng/, Random_Utility_tools/,
+    Regular_Expression_Convertors/, SFML_Multithread_verlet/, Simple-Code/,
+    staticpagegen/, SystemMonitor/, Template_Language_Generator/,
+    Terminal_File_Manager/, Thread_Pool/ and Tokenizer_tok/
 
 This repository also contains projects by other authors. Every other directory
 is covered only by the license file it contains, if any. Bundled libraries,

@@ -1,0 +1,10 @@
+# Memory that the drivers of graphics card and display keep until the end of the program.
+leak:libgallium
+leak:libGLX_mesa
+leak:libEGL_mesa
+leak:libLLVM
+leak:swrast_dri
+leak:libX11
+leak:libxcb
+leak:libfontconfig
+leak:libdbus-1

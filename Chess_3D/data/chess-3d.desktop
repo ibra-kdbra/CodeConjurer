@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Chess 3D
+GenericName=Chess
+GenericName[de]=Schach
+Comment=Play chess against the computer on a three-dimensional board
+Comment[de]=Schach gegen den Computer auf einem räumlichen Brett
+Exec=chess-3d
+Icon=chess-3d
+Terminal=false
+Categories=Game;BoardGame;
+Keywords=chess;board;game;

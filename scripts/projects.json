@@ -430,6 +430,22 @@
       ]
     },
     {
+      "dir": "Chess_3D",
+      "title": "Chess 3D",
+      "category": "games",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Chess against the computer on a 3D board that can be turned, with PGN games and commands without a window.",
+      "tech": "C++20, OpenGL",
+      "apt": [
+        "libglfw3-dev",
+        "libgl-dev"
+      ],
+      "apt_optional": [
+        "xvfb"
+      ]
+    },
+    {
       "dir": "Hangman",
       "title": "Hangman",
       "category": "games",
