@@ -828,18 +828,21 @@ An experimental 3D/game engine technology partially based on the Urho3D codebase
 
 ### [Simple Code](./Simple-Code)
 
-A collection of algorithms and data structures implemented in C++ for educational purposes and practical applications.
+Classic algorithms and data structures to run, to read and to watch. `algo` solves 36 well-known problems in the terminal, shows how the method gets there and explains why it is right:
 
-**Brief View of Contents:**
-- ALgorithms
-- Data Structures
-- Plain Approaches
+```console
+$ ./conjure run Simple-Code algo sort --method quick --steps 5 3 9 1 5 2>&1
+positions 0 to 4, pivot 9: 5 3 1 5 9
+positions 0 to 3, pivot 5: 3 1 5 5 9
+positions 0 to 1, pivot 3: 1 3 5 5 9
+1 3 5 5 9
+$ ./conjure run Simple-Code algo edit-distance garden warden2
+2
+```
 
-**Preview:**
+`algoview` draws linked lists, queues, heaps, search trees and tries in a window and shows step by step what each operation does.
 
-<img src="./Simple-Code/Plain_Approaches/Tree/screenshots/1.png" height="250" alt="draw tree"> <img src="./Simple-Code/Algorithms/Backtracking/screenshots/1.png" height="250" alt="A* Four Wheels">
-
-_Images above showcase the GUI of a **Binary Tree** implementation, as detailed in the [Plain Approaches](./Simple-Code/Plain_Approaches/Tree) section, as well as **A\*** implementation on Four Wheels problem as detailed in the [Algorithms](./Simple-Code/Algorithms/Backtracking/) section._
+&emsp; <img alt="The window of algoview with a search tree" width="600" src="./Simple-Code/docs/pictures/window.png">
 
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
