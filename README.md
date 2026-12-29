@@ -87,7 +87,7 @@
     </tr>
     <tr>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#design-patterns">Design-Patterns</a></td>
-      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#ofx-async">ofx Async</a></td>
+      <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#ofxasync">ofxAsync</a></td>
       <td style="padding:4px 8px; text-align:center; border:1px solid #ddd;"><a href="#thread-pool">Thread Pool</a></td>
     </tr>
     <tr>
@@ -589,8 +589,39 @@ power: 24 W delivered, 24 W absorbed
 
 #
 
-### [Ofx Async](./ofxAsync)
-An [openFrameworks](https://openframeworks.cc/) addon compatible with versions 0.9.8 to 0.10.1, designed to simplify multi-threading through a straightforward wrapper around [ofThread](https://openframeworks.cc/documentation/utils/ofThread/).
+### [ofxAsync](./ofxAsync)
+
+An addon for openFrameworks that runs functions in the background, so that `update()` and `draw()` stay fast. A task can be cancelled, and its result or its error arrives in the main thread. The part that does the work is a small library in C++17 without dependencies, which can be used in any program:
+
+```cpp
+background::Pool pool(2);
+
+pool.submit([] { return loadHeights("heights.txt"); })
+    .onSuccess([&](std::vector<float> values) { heights = std::move(values); })
+    .onFailure([&](std::exception_ptr error) { message = background::messageOf(error); });
+
+pool.dispatch();  // in the main thread, once per frame: runs the callbacks
+```
+
+```console
+$ ./conjure run ofxAsync console-example
+counting: 25 % 50 % 75 % 100 %
+there are 25997 prime numbers below 300000
+the endless task was cancelled
+loading failed: the file does not exist
+                                     ....+++#.
+                                 .....++####++.....
+                         .......++#++##########++++++.
+                ...+.........+++###################+++.
+            ......+++#######++######################+..
+     #############################################++...
+            ......+++#######++######################+..
+                ...+.........+++###################+++.
+                         .......++#++##########++++++.
+                                 .....++####++.....
+                                     ....+++#.
+```
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
