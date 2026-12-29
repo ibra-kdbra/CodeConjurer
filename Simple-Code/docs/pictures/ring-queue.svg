@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="430.73" height="395.55" viewBox="-181.17 -201.27 430.73 395.55" font-family="sans-serif" text-anchor="middle">
+<rect x="-181.17" y="-201.27" width="430.73" height="395.55" fill="#f3f8fd"/>
+<rect x="-21.82" y="-130.28" width="43.64" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="0" y="-108.03" font-size="15" fill="#0f2742">110</text>
+<rect x="43.24" y="-108.64" width="46.69" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="66.58" y="-86.39" font-size="15" fill="#0f2742">120</text>
+<rect x="84.73" y="-52" width="46" height="34" rx="7" fill="none" stroke="#56708c" stroke-width="1.50" stroke-dasharray="4.50 3"/>
+<rect x="86.73" y="18" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="107.73" y="40.25" font-size="15" fill="#0f2742">40</text>
+<rect x="45.58" y="74.64" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="66.58" y="96.89" font-size="15" fill="#0f2742">50</text>
+<rect x="-21" y="96.28" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="0" y="118.53" font-size="15" fill="#0f2742">60</text>
+<rect x="-87.58" y="74.64" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="-66.58" y="96.89" font-size="15" fill="#0f2742">70</text>
+<rect x="-128.73" y="18" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="-107.73" y="40.25" font-size="15" fill="#0f2742">80</text>
+<rect x="-128.73" y="-52" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="-107.73" y="-29.75" font-size="15" fill="#0f2742">90</text>
+<rect x="-90.08" y="-108.64" width="47" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="-66.58" y="-86.39" font-size="15" fill="#0f2742">100</text>
+<text x="0" y="-153.03" font-size="15" fill="#1d3f66">0</text>
+<text x="93.04" y="-122.80" font-size="15" fill="#1d3f66">1</text>
+<text x="150.53" y="-43.66" font-size="15" fill="#1d3f66">2</text>
+<text x="150.53" y="54.16" font-size="15" fill="#1d3f66">3</text>
+<text x="93.04" y="133.30" font-size="15" fill="#1d3f66">4</text>
+<text x="0" y="163.53" font-size="15" fill="#1d3f66">5</text>
+<text x="-93.04" y="133.30" font-size="15" fill="#1d3f66">6</text>
+<text x="-150.53" y="54.16" font-size="15" fill="#1d3f66">7</text>
+<text x="-150.53" y="-43.66" font-size="15" fill="#1d3f66">8</text>
+<text x="-93.04" y="-122.80" font-size="15" fill="#1d3f66">9</text>
+<text x="194.28" y="68.38" font-size="15" font-weight="bold" fill="#1d3f66">FRONT</text>
+<text x="120.07" y="-160.02" font-size="15" font-weight="bold" fill="#1d3f66">REAR</text>
+</svg>

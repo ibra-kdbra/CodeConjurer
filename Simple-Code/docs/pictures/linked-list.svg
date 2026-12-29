@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480.40" height="164" viewBox="-32.40 -65 480.40 164" font-family="sans-serif" text-anchor="middle">
+<rect x="-32.40" y="-65" width="480.40" height="164" fill="#f3f8fd"/>
+<line x1="42" y1="17" x2="65" y2="17" stroke="#1d3f66" stroke-width="1.80"/>
+<polygon points="76,17 65,22.50 65,11.50" fill="#1d3f66"/>
+<line x1="118" y1="17" x2="141" y2="17" stroke="#1d3f66" stroke-width="1.80"/>
+<polygon points="152,17 141,22.50 141,11.50" fill="#1d3f66"/>
+<line x1="194" y1="17" x2="217" y2="17" stroke="#1d3f66" stroke-width="1.80"/>
+<polygon points="228,17 217,22.50 217,11.50" fill="#1d3f66"/>
+<line x1="270" y1="17" x2="293" y2="17" stroke="#1d3f66" stroke-width="1.80"/>
+<polygon points="304,17 293,22.50 293,11.50" fill="#1d3f66"/>
+<line x1="346" y1="17" x2="369" y2="17" stroke="#1d3f66" stroke-width="1.80"/>
+<polygon points="380,17 369,22.50 369,11.50" fill="#1d3f66"/>
+<rect x="0" y="0" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="21" y="22.25" font-size="15" fill="#0f2742">12</text>
+<rect x="76" y="0" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="97" y="22.25" font-size="15" fill="#0f2742">7</text>
+<rect x="152" y="0" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="173" y="22.25" font-size="15" fill="#0f2742">31</text>
+<rect x="228" y="0" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="249" y="22.25" font-size="15" fill="#0f2742">7</text>
+<rect x="304" y="0" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="325" y="22.25" font-size="15" fill="#0f2742">25</text>
+<rect x="380" y="0" width="42" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="401" y="22.25" font-size="15" fill="#0f2742">3</text>
+<text x="21" y="-23.75" font-size="15" font-weight="bold" fill="#1d3f66">START</text>
+<text x="401" y="68.25" font-size="15" font-weight="bold" fill="#1d3f66">END</text>
+</svg>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Algoview
+GenericName=Data Structure Viewer
+Comment=Watch lists, queues, heaps, trees and a wheel puzzle at work
+Exec=algoview
+Icon=algoview
+Terminal=false
+Categories=Education;ComputerScience;
+Keywords=algorithm;tree;heap;queue;stack;trie;

@@ -1,0 +1,7 @@
+# A binary tree for the page "Binary tree": values by level, null for a missing child.
+# Try "Diameter": the longest way does not go through the root.
+5,
+2, 9,
+null, null, 7, 14,
+6, 8, 11, null,
+null, null, null, null, 10, null

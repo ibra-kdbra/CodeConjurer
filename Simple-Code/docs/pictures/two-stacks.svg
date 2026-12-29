@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="289" viewBox="-101 -145 402 289" font-family="sans-serif" text-anchor="middle">
+<rect x="-101" y="-145" width="402" height="289" fill="#f3f8fd"/>
+<rect x="-75" y="-5" width="150" height="10" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<rect x="-55" y="-43" width="110" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="0" y="-20.75" font-size="15" fill="#0f2742">5</text>
+<rect x="-55" y="-81" width="110" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="0" y="-58.75" font-size="15" fill="#0f2742">6</text>
+<rect x="125" y="-5" width="150" height="10" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<rect x="145" y="-43" width="110" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="200" y="-20.75" font-size="15" fill="#0f2742">4</text>
+<rect x="145" y="-81" width="110" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="200" y="-58.75" font-size="15" fill="#0f2742">3</text>
+<rect x="145" y="-119" width="110" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="200" y="-96.75" font-size="15" fill="#0f2742">2</text>
+<rect x="0" y="84" width="42" height="34" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="21" y="106.25" font-size="15" fill="#0f2742">2</text>
+<rect x="42" y="84" width="42" height="34" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="63" y="106.25" font-size="15" fill="#0f2742">3</text>
+<rect x="84" y="84" width="42" height="34" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="105" y="106.25" font-size="15" fill="#0f2742">4</text>
+<rect x="126" y="84" width="42" height="34" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="147" y="106.25" font-size="15" fill="#0f2742">5</text>
+<rect x="168" y="84" width="42" height="34" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="189" y="106.25" font-size="15" fill="#0f2742">6</text>
+<text x="0" y="29.25" font-size="15" font-weight="bold" fill="#1d3f66">INPUT</text>
+<text x="200" y="29.25" font-size="15" font-weight="bold" fill="#1d3f66">OUTPUT</text>
+<text x="100" y="67.25" font-size="15" fill="#1d3f66">Order of the queue, the oldest first:</text>
+</svg>

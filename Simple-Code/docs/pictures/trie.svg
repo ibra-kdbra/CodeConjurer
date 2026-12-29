@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="382" viewBox="-19 -26 206 382" font-family="sans-serif" text-anchor="middle">
+<rect x="-19" y="-26" width="206" height="382" fill="#f3f8fd"/>
+<line x1="84" y1="17" x2="56" y2="91" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="84" y1="17" x2="140" y2="91" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="56" y1="91" x2="56" y2="165" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="140" y1="91" x2="140" y2="165" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="56" y1="165" x2="28" y2="239" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="56" y1="165" x2="84" y2="239" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="140" y1="165" x2="140" y2="239" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="28" y1="239" x2="28" y2="313" stroke="#1d3f66" stroke-width="1.80"/>
+<ellipse cx="84" cy="17" rx="27.05" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="84" y="22.25" font-size="15" fill="#0f2742">start</text>
+<ellipse cx="56" cy="91" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="56" y="96.25" font-size="15" fill="#0f2742">c</text>
+<ellipse cx="140" cy="91" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="140" y="96.25" font-size="15" fill="#0f2742">d</text>
+<ellipse cx="56" cy="165" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="56" y="170.25" font-size="15" fill="#0f2742">a</text>
+<ellipse cx="140" cy="165" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<ellipse cx="140" cy="165" rx="17" ry="13" fill="none" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="140" y="170.25" font-size="15" fill="#0f2742">o</text>
+<ellipse cx="28" cy="239" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<ellipse cx="28" cy="239" rx="17" ry="13" fill="none" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="28" y="244.25" font-size="15" fill="#0f2742">r</text>
+<ellipse cx="84" cy="239" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<ellipse cx="84" cy="239" rx="17" ry="13" fill="none" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="84" y="244.25" font-size="15" fill="#0f2742">t</text>
+<ellipse cx="140" cy="239" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<ellipse cx="140" cy="239" rx="17" ry="13" fill="none" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="140" y="244.25" font-size="15" fill="#0f2742">g</text>
+<ellipse cx="28" cy="313" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<ellipse cx="28" cy="313" rx="17" ry="13" fill="none" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="28" y="318.25" font-size="15" fill="#0f2742">e</text>
+</svg>

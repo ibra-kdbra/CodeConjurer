@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="308" viewBox="-26 -26 486 308" font-family="sans-serif" text-anchor="middle">
+<rect x="-26" y="-26" width="486" height="308" fill="#f3f8fd"/>
+<line x1="77" y1="91" x2="21" y2="165" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="77" y1="91" x2="133" y2="165" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="189" y1="17" x2="77" y2="91" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="189" y1="17" x2="301" y2="91" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="301" y1="91" x2="245" y2="165" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="301" y1="91" x2="413" y2="165" stroke="#1d3f66" stroke-width="1.80"/>
+<line x1="413" y1="165" x2="357" y2="239" stroke="#1d3f66" stroke-width="1.80"/>
+<ellipse cx="21" cy="165" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="21" y="170.25" font-size="15" fill="#0f2742">10</text>
+<ellipse cx="77" cy="91" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="77" y="96.25" font-size="15" fill="#0f2742">25</text>
+<ellipse cx="133" cy="165" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="133" y="170.25" font-size="15" fill="#0f2742">33</text>
+<ellipse cx="189" cy="17" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="189" y="22.25" font-size="15" fill="#0f2742">40</text>
+<ellipse cx="245" cy="165" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="245" y="170.25" font-size="15" fill="#0f2742">50</text>
+<ellipse cx="301" cy="91" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="301" y="96.25" font-size="15" fill="#0f2742">60</text>
+<ellipse cx="357" cy="239" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="357" y="244.25" font-size="15" fill="#0f2742">65</text>
+<ellipse cx="413" cy="165" rx="21" ry="17" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="413" y="170.25" font-size="15" fill="#0f2742">71</text>
+</svg>

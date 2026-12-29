@@ -30,7 +30,7 @@ Scope. "The Software" above means:
     Kalman-Filtering-Simulation/, KeyToValue/, Matrix_ScreenSaver/, Mojan/,
     NaiveCircuitSimulator/, ofxAsync/, PFAD/, Pipes_ScreenSaver/, POng/,
     Random_Utility_tools/, Regular_Expression_Convertors/,
-    SFML_Multithread_verlet/, staticpagegen/, SystemMonitor/,
+    SFML_Multithread_verlet/, Simple-Code/, staticpagegen/, SystemMonitor/,
     Template_Language_Generator/, Terminal_File_Manager/, Thread_Pool/ and
     Tokenizer_tok/
 

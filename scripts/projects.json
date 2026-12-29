@@ -249,6 +249,22 @@
       ]
     },
     {
+      "dir": "Simple-Code",
+      "title": "Simple-Code",
+      "category": "algorithms",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "algo solves 36 classic problems and shows how; algoview draws lists, heaps and trees and what happens to them.",
+      "tech": "C++17, Qt",
+      "programs": [
+        "algo",
+        "algoview"
+      ],
+      "apt_optional": [
+        "qt6-base-dev"
+      ]
+    },
+    {
       "dir": "Design-Patterns",
       "title": "Design Patterns",
       "category": "algorithms",

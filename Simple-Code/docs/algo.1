@@ -1,0 +1,157 @@
+.TH ALGO 1 2026-12-28 "algo" "User Commands"
+.SH NAME
+algo \- solve classic problems of algorithms from the command line
+.SH SYNOPSIS
+.B algo
+.I PROBLEM
+.RI [ OPTIONS ]
+.RI [ VALUE ...]
+.br
+.B algo list
+.br
+.B algo help
+.RI [ PROBLEM ]
+.br
+.B algo example
+.I PROBLEM
+.br
+.B algo \-\-version
+|
+.B \-\-help
+.SH DESCRIPTION
+.B algo
+reads a small input, solves one problem with a known method and prints the answer.
+It is made for people who learn these methods: to check a solution made by hand, to compare it with
+an own program, and to look at the intermediate states.
+.PP
+Without a
+.I VALUE
+the input comes from standard input or from the file given with
+.BR \-\-file .
+A list has its number of elements in front. On the command line it has none:
+.B algo sort 30 7 7 12
+.PP
+.B algo list
+shows all problems,
+.B algo help
+.I PROBLEM
+explains one of them, and
+.B algo example
+.I PROBLEM
+prints an input to try.
+.SH PROBLEMS
+.TP
+.B Texts
+edit-distance, lcs, missing-subsequence
+.TP
+.B Amounts and numbers
+squares, change-ways, change, factorial, multiply, reduce, brackets
+.TP
+.B Graphs and trees
+bellman-ford, dijkstra, floyd-warshall, dfs, bfs, bipartite, components, centroid, rotting
+.TP
+.B Lists
+min-jumps, max-subarray, window-max, inversions, ropes, balance, refuel, knapsack, lca-bst, sort
+.TP
+.B Searching
+linear-search, binary-search, jump-search, find-all, matrix-search, grid-path, wheels
+.SH OPTIONS OF ALL PROBLEMS
+.TP
+.BR \-f ", " \-\-file " " \fIFILE\fR
+Read the input from
+.IR FILE .
+.TP
+.B \-\-no\-count
+The list has no number of elements in front and goes to the end of the input.
+Only for problems with a list.
+.TP
+.BR \-q ", " \-\-quiet
+Print only the first line of the result.
+.TP
+.B \-\-steps
+Show the intermediate states of the method on standard error.
+.TP
+.B \-\-json
+Print the result and its details as one JSON object.
+.TP
+.BI \-\-max\-memory " SIZE"
+End with status 3 before more memory than this is used. The default is 1G.
+.TP
+.BR \-h ", " \-\-help
+Explain the problem.
+.TP
+.B \-\-
+The rest are values, not options.
+.SH OPTIONS OF SINGLE PROBLEMS
+.TP
+.BI \-\-coins " LIST"
+change: the coins, separated by commas.
+.TP
+.B \-\-count
+brackets: print only how many sequences there are.
+.TP
+.BR \-\-directed ", " \-\-undirected
+Graphs: how the edges can be used.
+.TP
+.BI \-\-start " S"
+dfs, bfs: the node to begin with.
+.TP
+.B \-\-all
+dfs, bfs: go on with the next node that was not visited.
+.TP
+.B \-\-distances
+bfs: print the number of edges to each node.
+.TP
+.BI \-\-to " T"
+bellman-ford, dijkstra: print the distance of node
+.I T
+and the way to it.
+.TP
+.BI \-\-from " ROW,COLUMN" "\fR, \fP" \-\-to " ROW,COLUMN"
+grid-path: start and goal, counted from 0.
+.TP
+.B \-\-visited
+grid-path: mark the other cells that the search looked at.
+.TP
+.BI \-\-symbols " SET"
+grid-path: ascii or unicode.
+.TP
+.B \-\-path
+wheels: print the combinations from the start to the target.
+.TP
+.B \-\-many
+wheels: the input holds several puzzles, with their number in front.
+.TP
+.BI \-\-method " M"
+sort: bubble, selection, insertion, merge, quick, heap or counting.
+.TP
+.B \-\-descending
+sort: largest number first.
+.TP
+.B \-\-one\-per\-line
+sort: print each number in a line of its own.
+.TP
+.B \-\-stats
+sort: print the number of comparisons and moves on standard error.
+.SH EXIT STATUS
+.TP
+.B 0
+The problem was solved.
+.TP
+.B 1
+The input is valid, but there is no solution, or the value was not found. The output is
+.BR none .
+.TP
+.B 2
+Wrong use or invalid input. There is a message on standard error and no output.
+.TP
+.B 3
+A limit was reached, or reading or writing failed.
+.SH EXAMPLES
+.nf
+algo change \-\-coins 1,7,10 14
+algo sort \-\-method quick \-\-steps 5 3 9 1 5
+algo example dijkstra | algo dijkstra \-\-to 4
+.fi
+.SH SEE ALSO
+.BR algoview (1)

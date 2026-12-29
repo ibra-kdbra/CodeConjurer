@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="239.40" height="252" viewBox="-101 -221 239.40 252" font-family="sans-serif" text-anchor="middle">
+<rect x="-101" y="-221" width="239.40" height="252" fill="#f3f8fd"/>
+<rect x="-75" y="-5" width="150" height="10" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<rect x="-55" y="-43" width="110" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="0" y="-20.75" font-size="15" fill="#0f2742">5</text>
+<rect x="-55" y="-81" width="110" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="0" y="-58.75" font-size="15" fill="#0f2742">18</text>
+<rect x="-55" y="-119" width="110" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="0" y="-96.75" font-size="15" fill="#0f2742">2</text>
+<rect x="-55" y="-157" width="110" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="0" y="-134.75" font-size="15" fill="#0f2742">44</text>
+<rect x="-55" y="-195" width="110" height="34" rx="7" fill="#cfe2f7" stroke="#1f5fa8" stroke-width="1.50"/>
+<text x="0" y="-172.75" font-size="15" fill="#0f2742">9</text>
+<text x="95" y="-172.75" font-size="15" font-weight="bold" fill="#1d3f66">TOP</text>
+</svg>

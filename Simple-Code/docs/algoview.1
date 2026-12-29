@@ -1,0 +1,70 @@
+.TH ALGOVIEW 1 2026-12-28 "algoview" "User Commands"
+.SH NAME
+algoview \- watch data structures at work
+.SH SYNOPSIS
+.B algoview
+.RI [ OPTIONS ]
+.SH DESCRIPTION
+.B algoview
+draws data structures and shows step by step what their operations do.
+It has pages for a linked list, a stack, a ring queue, a heap, a search tree,
+a trie, a queue made of two stacks, operations on any binary tree,
+and a puzzle with four number wheels that is solved by a search.
+.SH OPTIONS
+.TP
+.BI \-\-page " NAME"
+Begin with this page: linked-list, stack, ring-queue, heap, search-tree, trie,
+two-stacks, binary-tree or four-wheels.
+.TP
+.BI \-\-open " FILE"
+Open a file that was saved by this program, a list or a tree.
+Without
+.B \-\-page
+the page is chosen by the content of the file.
+.TP
+.BI \-\-theme " NAME"
+blue, green, light or dark.
+.TP
+.B \-\-example
+Fill the page with its example.
+.TP
+.BI \-\-size " WIDTHxHEIGHT"
+Size of the window; 1200x800 if it is left out.
+.TP
+.BI \-\-screenshot " FILE"
+Save a picture of the window and end. This needs no display.
+If the name ends with .svg, only the drawing is saved.
+.TP
+.BR \-h ", " \-\-help
+Show the options.
+.TP
+.B \-\-version
+Show the version.
+.SH FILES
+A page is saved as text. The first line names the version and the structure:
+.PP
+.nf
+# algoview 1 ring-queue
+capacity: 10
+front: 0
+DATA:
+4,8,15
+.fi
+.PP
+A file without this line is read as a list if it has a line DATA:, otherwise as a
+binary tree: values by level, separated by commas, with null for a missing child.
+.PP
+The theme, the speed and the size of the window are kept in
+.IR ~/.config/algoview/algoview.ini .
+.SH EXIT STATUS
+.TP
+.B 0
+Good.
+.TP
+.B 2
+Wrong arguments.
+.TP
+.B 3
+A file cannot be read or written.
+.SH SEE ALSO
+.BR algo (1)
