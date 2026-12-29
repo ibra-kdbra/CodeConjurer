@@ -218,12 +218,21 @@ It works with GCC, Clang and TCC, with several files at once, and hands over inp
 
 ### [Chess 3 D](./Chess_3D)
 
-A simple 3D chess game that depends on GLFW and GLM, with U-R-C-F for game controls.
+Chess against the computer or against each other, on a board that can be turned and zoomed. The computer plays on ten levels, knows all rules and lets you take back moves. Games are saved and opened as PGN files. Everything on the screen, from the pieces to the letters, is calculated by the program.
 
-&emsp; **Preview:**  
+&emsp; <img alt="The board of chess-3d in the middle of a game" width="600" src="./Chess_3D/doc/board.png">
 
-&emsp; <img alt="chess3d" width="400" src="./Chess_3D/images/screenshot.png">
+It also works without a display, for example to find the best move:
 
+```console
+$ ./conjure run Chess_3D chess-3d --headless bestmove --level 6 --seed 1 --fen "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1" 2>&1
+move Rd8#
+coordinates d1d8
+score mate 1
+depth 1
+nodes 20
+time 0.000
+```
 
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
