@@ -202,6 +202,18 @@
       ]
     },
     {
+      "dir": "ofxAsync",
+      "title": "ofxAsync",
+      "category": "libraries",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Library and openFrameworks addon for tasks in the background, with results, errors and cancellation in the main thread.",
+      "tech": "C++17",
+      "programs": [
+        "console-example"
+      ]
+    },
+    {
       "dir": "Customized_Operators",
       "title": "Customized Operators",
       "category": "libraries",
