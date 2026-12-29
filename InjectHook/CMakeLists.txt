@@ -15,6 +15,9 @@ option(HOOK_BUILD_TOOLS "Build hookinfo and the examples" ${is_main_project})
 option(HOOK_BUILD_TESTS "Build the tests" ${is_main_project})
 option(HOOK_INSTALL "Create the install rules" ${is_main_project})
 set(HOOK_SANITIZE "" CACHE STRING "Sanitizers for everything, for example address,undefined or thread")
+if(NOT HOOK_SANITIZE AND CMAKE_CXX_FLAGS MATCHES "-fsanitize=([^ ]+)")
+  set(HOOK_SANITIZE "${CMAKE_MATCH_1}")  # chosen with the general flags of the compiler
+endif()
 
 include(GNUInstallDirs)
 

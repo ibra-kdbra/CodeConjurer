@@ -402,11 +402,15 @@ ssize_t read_nothing(int, void*, std::size_t) { return 0; }
 
 TEST(SystemFunctions, AreFoundByName) {
     for (const char* library : {static_cast<const char*>("libc.so.6"), static_cast<const char*>(nullptr)}) {
-        ASSERT_TRUE(succeeded(read_hook.install(library, "read", &read_nothing)));
+        // The compiler may replace a direct call by one of a checked variant. The first call also makes
+        // the system look up the address, if another library stands in for the function.
+        ssize_t (*volatile call)(int, void*, std::size_t) = &read;
         char byte = 0;
-        EXPECT_EQ(read(-1, &byte, 1), 0);
+        EXPECT_EQ(call(-1, &byte, 1), -1);
+        ASSERT_TRUE(succeeded(read_hook.install(library, "read", &read_nothing)));
+        EXPECT_EQ(call(-1, &byte, 1), 0);
         ASSERT_TRUE(succeeded(read_hook.remove()));
-        EXPECT_EQ(read(-1, &byte, 1), -1);
+        EXPECT_EQ(call(-1, &byte, 1), -1);
     }
 }
 

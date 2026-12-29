@@ -8,6 +8,9 @@ endif()
 option(NODEWISE_BUILD_EDITOR "Build the graphical editor if SDL2 is available" ON)
 option(NODEWISE_BUILD_BENCHMARK "Build the program nodewise-bench" ON)
 set(NODEWISE_SANITIZE "" CACHE STRING "Value for -fsanitize=, for example address,undefined or thread")
+if(NOT NODEWISE_SANITIZE AND CMAKE_CXX_FLAGS MATCHES "-fsanitize=([^ ]+)")
+  set(NODEWISE_SANITIZE "${CMAKE_MATCH_1}")  # chosen with the general flags of the compiler
+endif()
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

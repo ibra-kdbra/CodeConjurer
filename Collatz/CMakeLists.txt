@@ -7,6 +7,9 @@ endif()
 
 option(HAILSTONE_BUILD_BENCHMARK "Build the program hailstone-bench" ON)
 set(HAILSTONE_SANITIZE "" CACHE STRING "Value for -fsanitize=, for example address,undefined or thread")
+if(NOT HAILSTONE_SANITIZE AND CMAKE_CXX_FLAGS MATCHES "-fsanitize=([^ ]+)")
+  set(HAILSTONE_SANITIZE "${CMAKE_MATCH_1}")  # chosen with the general flags of the compiler
+endif()
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
