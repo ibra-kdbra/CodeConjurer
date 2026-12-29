@@ -1,0 +1,25 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 8
+name = Leaning Rock
+sum = 82ceed0a070af1ac
+result = 278
+inputs
+12 sd 37993
+12 d 37993
+24 w 37993
+48 wd 37993
+12 w 37993
+12 sd 37993
+12 d 37993
+12 w 37993
+12 wd 37993
+24 w 37993
+12 s 37993
+12 w 37993
+24 a 37993
+12 w 37993
+12 a 37993
+12 sa 37993
+14 w 37993
+end

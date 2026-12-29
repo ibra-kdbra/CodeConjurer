@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Marble Marcher
+GenericName=Marble game
+Comment=Roll a glass marble over a fractal to the flag
+Comment[de]=Eine Glasmurmel über ein Fraktal zur Fahne rollen
+Exec=MarbleMarcher
+Icon=marblemarcher
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=marble;fractal;time;

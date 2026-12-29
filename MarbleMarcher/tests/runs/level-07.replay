@@ -1,0 +1,25 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 7
+name = Stone Flower
+sum = 7a7ee8290af32b0a
+result = 258
+inputs
+12 sa 30529
+36 a 30529
+24 wa 30529
+12 w 30529
+12 wa 30529
+12 a 30529
+12 w 30529
+12 wa 30529
+24 w 30529
+12 wd 30529
+12 d 30529
+12 w 30529
+12 wd 30529
+12 d 30529
+12 sd 30529
+24 wd 30529
+6 w 30529
+end

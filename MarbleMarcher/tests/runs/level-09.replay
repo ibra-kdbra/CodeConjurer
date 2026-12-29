@@ -1,0 +1,23 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 9
+name = Bubble Grove
+sum = 3972a47ea4ee40a3
+result = 257
+inputs
+12 sa 32167
+12 a 32167
+12 w 32167
+12 wa 32167
+48 w 32167
+12 a 32167
+12 w 32167
+12 wa 32167
+24 w 32167
+24 a 32167
+24 wd 32167
+24 w 32167
+12 wd 32167
+12 d 32167
+5 w 32167
+end

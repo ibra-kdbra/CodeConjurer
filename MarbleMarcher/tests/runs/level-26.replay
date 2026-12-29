@@ -1,0 +1,24 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 26
+name = Red Cellar
+sum = dff8ebe009dce1f6
+result = 227
+inputs
+12 wd 20389
+12 w 20389
+12 a 20389
+12 w 20389
+12 sa 20389
+12 a 20389
+12 w 20389
+12 a 20389
+12 sd 20389
+12 sa 20389
+24 w 20389
+12 wd 20389
+12 sd 20389
+12 d 20389
+36 w 20389
+11 wd 20389
+end

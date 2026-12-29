@@ -1,0 +1,29 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 36
+name = Fault Lines
+sum = df4f4987ff6f3d54
+result = 571
+inputs
+18 sa 52065
+36 s 52065
+18 sa 52065
+36 s 52065
+18 wd 52065
+18 sa 52065
+18 a 52065
+36 s 52065
+18 sa 52065
+18 w 52065
+18 s 52065
+18 sd 52065
+18 wd 52065
+36 s 52065
+18 w 52065
+36 wd 52065
+54 w 52065
+18 wd 52065
+90 w 52065
+18 wd 52065
+18 d 52065
+end

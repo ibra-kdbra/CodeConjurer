@@ -1,0 +1,15 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 18
+name = Giant Drum
+sum = 60b56c16b374c756
+result = 206
+inputs
+12 d 17895
+12 w 17895
+12 wa 17895
+24 a 17895
+120 w 17895
+24 wa 17895
+2 w 17895
+end

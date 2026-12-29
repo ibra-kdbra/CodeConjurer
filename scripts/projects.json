@@ -541,6 +541,20 @@
       ]
     },
     {
+      "dir": "MarbleMarcher",
+      "title": "Marble Marcher",
+      "category": "games",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Game: roll a glass marble over fractals that are calculated while you play, in 36 levels.",
+      "tech": "C++20, SDL2, OpenGL 3.3",
+      "apt": [
+        "libsdl2-dev",
+        "libgtest-dev",
+        "xvfb"
+      ]
+    },
+    {
       "dir": "POng",
       "title": "Pong",
       "category": "games",

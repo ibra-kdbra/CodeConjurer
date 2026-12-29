@@ -1,0 +1,18 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 4
+name = Moth Table
+sum = f511b65312ab6fcb
+result = 156
+inputs
+12 sd 19333
+12 s 19333
+24 a 19333
+36 w 19333
+12 d 19333
+12 wd 19333
+12 w 19333
+12 d 19333
+12 w 19333
+12 wd 19333
+end

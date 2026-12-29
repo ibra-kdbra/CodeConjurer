@@ -1,0 +1,16 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 25
+name = Basalt Pavement
+sum = 71c56e07010bd59a
+result = 199
+inputs
+24 s 44546
+12 a 44546
+12 w 44546
+12 wa 44546
+12 a 44546
+84 w 44546
+12 wa 44546
+31 w 44546
+end

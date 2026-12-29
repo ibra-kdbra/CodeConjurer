@@ -1,0 +1,22 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 23
+name = Sponge Roof
+sum = cff6f48118ed0f81
+result = 315
+inputs
+18 s 52065
+36 wd 52065
+18 w 52065
+36 s 52065
+18 wd 52065
+36 w 52065
+18 sa 52065
+18 w 52065
+18 sa 52065
+18 s 52065
+18 sd 52065
+36 d 52065
+18 s 52065
+18 wd 52065
+end

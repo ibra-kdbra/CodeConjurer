@@ -1,0 +1,20 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 15
+name = Grain of Dust
+sum = 7e5e6a5d564d059c
+result = 335
+inputs
+54 w 47951
+36 a 47951
+18 sa 47951
+36 s 47951
+36 sd 47951
+18 w 47951
+18 sa 47951
+18 s 47951
+36 d 47951
+36 a 47951
+18 sa 47951
+18 a 47951
+end

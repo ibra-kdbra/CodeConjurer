@@ -1,0 +1,20 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 24
+name = Canals
+sum = 9b055f24eabad7ed
+result = 319
+inputs
+18 a 43709
+18 wa 43709
+18 w 43709
+18 wd 43709
+36 w 43709
+54 sd 43709
+36 sa 43709
+54 sd 43709
+18 s 43709
+18 d 43709
+18 s 43709
+18 sd 43709
+end

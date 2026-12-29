@@ -1,0 +1,17 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 1
+name = Round the Rock
+sum = e48bfc1a4a162740
+result = 218
+inputs
+24 a 15692
+12 wd 15692
+12 w 15692
+24 wd 15692
+12 d 15692
+12 w 15692
+12 d 15692
+24 wd 15692
+86 w 15692
+end

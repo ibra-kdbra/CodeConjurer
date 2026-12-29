@@ -1,0 +1,17 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 10
+name = Pale Moon
+sum = 2e6facf094afe1e0
+result = 264
+inputs
+18 sa 56416
+18 s 56416
+54 sd 56416
+18 d 56416
+36 s 56416
+18 sd 56416
+54 d 56416
+36 w 56416
+18 wd 56416
+end

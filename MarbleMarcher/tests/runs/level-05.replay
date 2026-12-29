@@ -1,0 +1,22 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 5
+name = Torn Sails
+sum = ded09f1b4f35729b
+result = 226
+inputs
+12 wa 45548
+48 w 45548
+24 wa 45548
+12 w 45548
+12 d 45548
+12 w 45548
+12 sa 45548
+12 a 45548
+12 sa 45548
+12 w 45548
+24 s 45548
+12 a 45548
+12 w 45548
+10 d 45548
+end

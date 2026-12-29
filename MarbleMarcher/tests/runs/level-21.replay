@@ -1,0 +1,28 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 21
+name = Swaying Arches
+sum = 4d92931d78e3b674
+result = 494
+inputs
+18 w 52065
+18 a 52065
+54 w 52065
+18 wa 52065
+36 wd 52065
+54 d 52065
+18 sa 52065
+18 sd 52065
+18 s 52065
+18 a 52065
+18 sa 52065
+18 s 52065
+18 sa 52065
+36 s 52065
+18 sa 52065
+18 a 52065
+18 w 52065
+18 a 52065
+36 w 52065
+36 wd 52065
+end

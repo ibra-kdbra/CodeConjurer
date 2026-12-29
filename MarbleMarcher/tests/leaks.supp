@@ -1,0 +1,2 @@
+# Memory that the system library for the message bus keeps after SDL has used it.
+leak:libdbus-1

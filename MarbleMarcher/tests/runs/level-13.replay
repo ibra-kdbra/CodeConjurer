@@ -1,0 +1,23 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 13
+name = Window Yard
+sum = e7115d7e06ceb893
+result = 280
+inputs
+18 sa 52065
+18 s 52065
+18 d 52065
+18 w 52065
+18 d 52065
+36 w 52065
+18 d 52065
+18 s 52065
+18 w 52065
+18 s 52065
+18 sd 52065
+18 s 52065
+18 sd 52065
+18 s 52065
+18 wd 52065
+end

@@ -1,0 +1,22 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 34
+name = Split Keep
+sum = eb72e91f833e5ef8
+result = 315
+inputs
+36 wd 24230
+18 sa 24230
+18 d 24230
+18 sd 24230
+18 s 24230
+18 w 24230
+18 s 24230
+18 d 24230
+18 sa 24230
+54 w 24230
+18 sa 24230
+18 a 24230
+36 w 24230
+18 wd 24230
+end

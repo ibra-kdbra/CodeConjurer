@@ -1,0 +1,27 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 29
+name = Restless Blocks
+sum = 7b25d65b390dc1e7
+result = 386
+inputs
+18 w 58746
+18 wd 58746
+18 sd 58746
+18 s 58746
+18 sd 58746
+18 d 58746
+18 sd 58746
+18 wd 58746
+18 w 58746
+36 wa 58746
+18 a 58746
+18 sa 58746
+18 s 58746
+18 a 58746
+18 sa 58746
+18 wd 58746
+18 s 58746
+54 sd 58746
+18 w 58746
+end

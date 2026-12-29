@@ -1,0 +1,23 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 17
+name = Hollow World
+sum = 143176eedd5ac482
+result = 389
+inputs
+18 sd 55997
+18 wd 55997
+108 w 55997
+18 a 55997
+36 sa 55997
+18 a 55997
+36 w 55997
+18 wd 55997
+18 sd 55997
+18 wd 55997
+18 d 55997
+18 sa 55997
+18 a 55997
+18 wa 55997
+18 sa 55997
+end

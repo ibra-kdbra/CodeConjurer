@@ -1,0 +1,15 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 12
+name = Floating Rocks
+sum = 5a27a91ef938410d
+result = 299
+inputs
+18 w 58746
+90 d 58746
+36 sa 58746
+36 s 58746
+36 d 58746
+36 w 58746
+54 a 58746
+end

@@ -1,0 +1,23 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 14
+name = Frozen Sponge
+sum = 1339a4ab322efe80
+result = 351
+inputs
+54 w 52065
+18 d 52065
+18 w 52065
+18 sd 52065
+36 s 52065
+36 sd 52065
+18 s 52065
+18 sd 52065
+18 s 52065
+18 sa 52065
+18 a 52065
+18 sa 52065
+18 w 52065
+18 wa 52065
+36 w 52065
+end

@@ -1,0 +1,26 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 30
+name = Green Decks
+sum = 40f9ded7528caa97
+result = 368
+inputs
+18 w 58800
+18 wa 58800
+18 a 58800
+18 sa 58800
+18 sd 58800
+18 sa 58800
+18 sd 58800
+18 s 58800
+18 sa 58800
+18 sd 58800
+18 d 58800
+18 s 58800
+18 w 58800
+36 d 58800
+54 w 58800
+18 wa 58800
+18 a 58800
+18 w 58800
+end

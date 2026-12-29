@@ -1,0 +1,20 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 16
+name = Inner City
+sum = 674bf117e0e2a072
+result = 391
+inputs
+36 w 46895
+18 d 46895
+54 wd 46895
+18 d 46895
+18 w 46895
+18 d 46895
+54 wd 46895
+54 sd 46895
+72 s 46895
+18 sa 46895
+18 s 46895
+18 sd 46895
+end

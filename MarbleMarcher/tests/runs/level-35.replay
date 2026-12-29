@@ -1,0 +1,22 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 35
+name = Cliff Garden
+sum = 3d939bb081458917
+result = 515
+inputs
+36 sa 52065
+18 sd 52065
+18 s 52065
+36 sa 52065
+36 w 52065
+18 sa 52065
+54 s 52065
+18 d 52065
+36 sa 52065
+126 w 52065
+18 wd 52065
+72 w 52065
+18 wd 52065
+18 sd 52065
+end

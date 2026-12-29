@@ -1,0 +1,23 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 6
+name = Coral World
+sum = 1e3e4eaf644cdf84
+result = 239
+inputs
+24 sd 37410
+12 sa 37410
+12 wa 37410
+12 a 37410
+24 wa 37410
+12 a 37410
+48 w 37410
+12 a 37410
+12 wa 37410
+12 w 37410
+12 d 37410
+12 w 37410
+12 d 37410
+12 wd 37410
+11 w 37410
+end

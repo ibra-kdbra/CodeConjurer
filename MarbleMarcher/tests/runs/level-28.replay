@@ -1,0 +1,26 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 28
+name = Mossy Boulders
+sum = 1d6a0309b043e413
+result = 282
+inputs
+12 sd 53139
+12 wd 53139
+12 d 53139
+24 w 53139
+12 wd 53139
+12 wa 53139
+12 wd 53139
+24 w 53139
+12 wd 53139
+12 wa 53139
+12 sd 53139
+12 wa 53139
+12 a 53139
+12 w 53139
+12 a 53139
+12 sa 53139
+12 a 53139
+54 w 53139
+end

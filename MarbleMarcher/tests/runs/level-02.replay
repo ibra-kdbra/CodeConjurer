@@ -1,0 +1,21 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 2
+name = The Sieve
+sum = 5b2ff8a06502f19a
+result = 162
+inputs
+12 w 65500
+12 wa 65500
+12 w 65500
+12 wd 65500
+12 w 65500
+24 wd 65500
+12 sd 65500
+12 sa 65500
+12 s 65500
+12 sd 65500
+12 sa 65500
+12 s 65500
+6 w 65500
+end

@@ -1,0 +1,23 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 19
+name = Hanging Boulder
+sum = f02b3260f51458f9
+result = 226
+inputs
+12 wd 42562
+12 w 42562
+24 wa 42562
+12 w 42562
+12 a 42562
+12 w 42562
+12 wa 42562
+12 w 42562
+12 a 42562
+12 sa 42562
+48 w 42562
+12 d 42562
+12 sd 42562
+12 d 42562
+10 w 42562
+end

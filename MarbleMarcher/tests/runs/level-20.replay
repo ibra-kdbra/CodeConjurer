@@ -1,0 +1,20 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 20
+name = Shifting Grid
+sum = e5adff1f407c7a36
+result = 335
+inputs
+36 wd 39813
+18 d 39813
+18 w 39813
+36 s 39813
+54 sa 39813
+18 a 39813
+18 w 39813
+18 s 39813
+18 sd 39813
+36 d 39813
+18 wd 39813
+54 w 39813
+end

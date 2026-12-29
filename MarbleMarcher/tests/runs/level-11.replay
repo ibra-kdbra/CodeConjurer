@@ -1,0 +1,21 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 11
+name = Weathered Table
+sum = e8a4c6f56dffa356
+result = 235
+inputs
+24 wd 56743
+12 w 56743
+12 wd 56743
+12 wa 56743
+24 w 56743
+12 wd 56743
+36 w 56743
+24 s 56743
+36 sd 56743
+12 s 56743
+12 sd 56743
+12 wd 56743
+7 w 56743
+end

@@ -1,0 +1,26 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 27
+name = Cracked Keep
+sum = 3f88f2129cae0953
+result = 375
+inputs
+18 sa 52065
+18 s 52065
+18 d 52065
+18 wd 52065
+18 sd 52065
+18 d 52065
+18 wa 52065
+18 w 52065
+18 wa 52065
+36 a 52065
+18 s 52065
+36 wa 52065
+18 a 52065
+54 w 52065
+18 sa 52065
+18 s 52065
+18 d 52065
+18 sd 52065
+end

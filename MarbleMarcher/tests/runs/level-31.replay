@@ -1,0 +1,28 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 31
+name = Crater Field
+sum = 05e793989c900bb9
+result = 463
+inputs
+18 d 58746
+18 sd 58746
+18 w 58746
+18 d 58746
+18 w 58746
+18 wd 58746
+18 d 58746
+54 w 58746
+18 sa 58746
+18 wa 58746
+36 s 58746
+18 sa 58746
+18 w 58746
+18 wa 58746
+18 sa 58746
+36 s 58746
+18 d 58746
+18 sd 58746
+18 s 58746
+54 sd 58746
+end

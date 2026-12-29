@@ -1,0 +1,19 @@
+marblemarcher replay 1
+program = 1.0.0
+level = 22
+name = Night Offices
+sum = 3d3a8d504b970995
+result = 315
+inputs
+54 sd 34006
+36 sa 34006
+18 s 34006
+18 w 34006
+18 d 34006
+18 w 34006
+18 d 34006
+18 a 34006
+18 w 34006
+18 d 34006
+90 w 34006
+end

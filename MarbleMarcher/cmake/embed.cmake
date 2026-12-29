@@ -1,0 +1,22 @@
+# Writes text files into a C++ source file, so that the program needs no files next to it.
+#   cmake -DOUTPUT=file.cpp -DNAME=variable -DFILES=a,b,c -P embed.cmake
+# The result is an array `const char* const NAME[]` with one text per file and `const int NAMECount`.
+string(REPLACE "," ";" FILES "${FILES}")
+set(source "// Generated from text files; do not edit.\n#include \"embedded.hpp\"\n\nnamespace marble {\n\n")
+set(names "")
+set(count 0)
+foreach(file IN LISTS FILES)
+  file(READ "${file}" text)
+  string(APPEND source "static const char text${count}[] = R\"~~~(${text})~~~\";\n")
+  string(APPEND names "text${count}, ")
+  math(EXPR count "${count} + 1")
+endforeach()
+string(APPEND source "\nconst char* const ${NAME}[] = {${names}nullptr};\nconst int ${NAME}Count = ${count};\n\n}  // namespace marble\n")
+if(EXISTS "${OUTPUT}")
+  file(READ "${OUTPUT}" old)
+else()
+  set(old "")
+endif()
+if(NOT old STREQUAL source)
+  file(WRITE "${OUTPUT}" "${source}")
+endif()
