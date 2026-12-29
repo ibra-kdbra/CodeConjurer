@@ -34,7 +34,7 @@ Scope. "The Software" above means:
     Regular_Expression_Convertors/, SFML_Multithread_verlet/, Simple-Code/,
     simplesdl2_game_template/, staticpagegen/, SystemMonitor/,
     Template_Language_Generator/, Terminal_File_Manager/, Thread_Pool/,
-    Tokenizer_tok/, Trigonometric-Functions/ and WordProc/
+    Tokenizer_tok/, Trigonometric-Functions/, ViteFA_config/ and WordProc/
 
 This repository also contains projects by other authors. Every other directory
 is covered only by the license file it contains, if any. Bundled libraries,

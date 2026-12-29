@@ -1,0 +1,4 @@
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/vitefa_reader-targets.cmake")
+check_required_components(vitefa_reader)

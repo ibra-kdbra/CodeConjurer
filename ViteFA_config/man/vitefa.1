@@ -1,0 +1,202 @@
+.TH VITEFA 1 "2026-12-29" "vitefa 1.0.0" "User Commands"
+.SH NAME
+vitefa \- configuration centre: server, agent and administration
+.SH SYNOPSIS
+.B vitefa
+.I COMMAND
+.RI [ ARGUMENTS ]
+.RI [ OPTIONS ]
+.br
+.B vitefa help
+.RI [ COMMAND ]
+.br
+.B vitefa \-\-version
+.SH DESCRIPTION
+A primary server keeps the settings of any number of environments. An agent on each machine receives the settings of one
+environment and keeps them in a shared memory file, where programs read them without a network request. Followers are
+servers with a copy of the primary; they serve agents and answer reading commands.
+.PP
+Options can stand before or after the arguments.
+.BI \-\-name " VALUE"
+and
+.BI \-\-name= VALUE
+are the same.
+.B \-\-
+ends the options.
+.SH COMMANDS
+.SS Services
+.TP
+.BI init " DIR" " \-\-name" " NAME"
+Create the store of a new primary. The key of the first administrator is written to
+.IR DIR /admin.key.
+.TP
+.BI "server \-\-config" " FILE"
+Run a primary or follower in the foreground. When the store and all ports are open, it prints
+.B ready, listening on
+and the addresses.
+.TP
+.BI "agent \-\-config" " FILE"
+Run an agent in the foreground. It prints
+.B ready
+when the last known state is in the shared memory.
+.TP
+.BI check\-config " FILE"
+Report every problem of a configuration file and start nothing.
+.TP
+.BI "promote \-\-store" " DIR" " \-\-yes"
+Turn the store of a stopped follower into that of a primary. Changes that the follower had not received are lost.
+.SS Environments and settings
+.TP
+.BI "env add" " ENV"
+Create an environment.
+.TP
+.BI "env delete" " ENV " [ \-\-force ]
+Delete an environment. If it has settings, this needs
+.BR \-\-force .
+.TP
+.B env list
+List the environments.
+.TP
+.BI "env show" " ENV"
+Show revision, size and times.
+.TP
+.BI set " ENV NAME " [ VALUE "] [" \-\-type " TYPE] [" \-\-file " FILE] [" \-\-if\-revision " N] [" \-\-comment " TEXT]"
+Create or change a setting. TYPE is
+.BR string ", " json ", " list " or " map ;
+the last three are checked. The value is stored byte for byte.
+.B \-\-file \-
+reads standard input. With
+.B \-\-if\-revision
+the setting is only changed if it has this revision now; 0 means that it does not exist.
+.TP
+.BI get " ENV NAME " [ \-\-raw "] [" \-\-long ]
+Print a value and a line break; with
+.B \-\-raw
+exactly the bytes of the value; with
+.B \-\-long
+also type, revision, times and administrator.
+.TP
+.BI list " ENV " [ \-\-match " PATTERN] [" \-\-limit " N] [" \-\-names ]
+List settings, one in each line. In PATTERN * stands for any text and ? for one character.
+.TP
+.BI delete " ENV NAME " [ \-\-if\-revision " N] [" \-\-comment " TEXT]"
+Delete a setting.
+.TP
+.BI watch " ENV " "[NAME]"
+Print every change from now on until Ctrl-C.
+.SS Files and history
+.TP
+.BI export " ENV " [ \-\-output " FILE]"
+Print all settings as a JSON document.
+.TP
+.BI diff " ENV FILE " [ \-\-prune ]
+Show what
+.B apply
+would change.
+.TP
+.BI apply " ENV FILE " [ \-\-prune "] [" \-\-dry\-run "] [" \-\-comment " TEXT]"
+Take over an exported file in one revision. With
+.B \-\-prune
+settings that are not in the file are deleted.
+.TP
+.BI history " ENV " "[NAME] [" \-\-limit " N]"
+Show the last changes, newest first.
+.TP
+.BI rollback " ENV " \-\-to " N [" \-\-comment " TEXT]"
+Restore the state of revision N as a new revision.
+.SS State and keys
+.TP
+.BI agents " [ENV]"
+List the agents that are connected to the server that was asked.
+.TP
+.B status
+Show role, version, connections and environments, and for a follower the distance to its primary.
+.TP
+.BI "key add" " NAME " \-\-role " ROLE [" \-\-env " ENV]... [" \-\-output " FILE]"
+Create a key and write it to NAME.key. ROLE is
+.BR admin ", " reader ", " agent " or " follower .
+Keys for readers and agents can be limited to environments.
+.TP
+.B key list
+List the keys without their secrets.
+.TP
+.BI "key delete" " NAME"
+Delete a key and end its connections.
+.TP
+.BI read " [NAME] " "[" \-\-shm " FILE] [" \-\-env " ENV] [" \-\-all "] [" \-\-state "] [" \-\-raw ]
+Read from the shared memory of this machine, without a server and without a key. Without
+.BR \-\-shm " and " \-\-env
+the machine must have exactly one agent.
+.SH OPTIONS
+.TP
+.BI \-\-server " HOST:PORT"
+Server to ask. Can be repeated; the first one that answers is used.
+.TP
+.BI \-\-key " FILE"
+Key file. Only its owner may be able to read it.
+.TP
+.BI \-\-config " FILE"
+File with a section [client], see
+.BR vitefa.conf (5).
+.TP
+.B \-\-json
+Print one JSON document with exact values.
+.TP
+.B \-\-local
+Show times in local time with offset instead of UTC.
+.TP
+.BR \-v ", " \-\-verbose
+Say what a change has done.
+.TP
+.BR \-h ", " \-\-help
+Explain the command.
+.SH SIGNALS
+SIGTERM and SIGINT end server and agent in order. SIGHUP makes them read the configuration again and reopen the log file.
+.SH EXIT STATUS
+.TP
+.B 0
+Done, also if nothing had to be changed.
+.TP
+.B 1
+Refused or failed; for
+.BR diff :
+there are differences.
+.TP
+.B 2
+Wrong usage, invalid name or value, wrong configuration or key file.
+.TP
+.B 3
+Environment, setting, key or revision does not exist.
+.TP
+.B 4
+.B \-\-if\-revision
+does not match.
+.TP
+.B 5
+No server can be reached, or the connection was lost before the answer.
+.TP
+.B 6
+The key is unknown, wrong or has no permission.
+.TP
+.B 130
+.B watch
+was ended with Ctrl-C.
+.SH ENVIRONMENT
+.TP
+.B VITEFA_SERVER
+Servers, separated by commas. Used if there is no
+.BR \-\-server .
+.TP
+.B VITEFA_KEY_FILE
+Key file. Used if there is no
+.BR \-\-key .
+.SH FILES
+.TP
+.IR $XDG_CONFIG_HOME/vitefa/client.conf ", " /etc/vitefa/client.conf
+Connection data of the administrator, used if neither options nor variables give them.
+.TP
+.I /dev/shm/vitefa\-ENV
+Shared memory file of the agent for the environment ENV.
+.SH SEE ALSO
+.BR vitefa.conf (5),
+.BR vitefa_reader (3)

@@ -1,0 +1,34 @@
+[Unit]
+Description=vitefa agent
+Documentation=man:vitefa(1) man:vitefa.conf(5)
+Wants=network-online.target
+After=network-online.target
+
+# The program of on_change runs with the same user and the same restrictions.
+[Service]
+Type=notify
+ExecStart=@bindir@/vitefa agent --config @sysconfdir@/vitefa/agent.conf
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+User=vitefa
+Group=vitefa
+StateDirectory=vitefa
+StateDirectoryMode=0750
+LogsDirectory=vitefa
+# For shm_file = /run/vitefa/NAME, where no other user can take the name. It outlives a restart of the agent.
+RuntimeDirectory=vitefa
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+UMask=0027
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

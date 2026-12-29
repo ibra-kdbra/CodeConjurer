@@ -1,0 +1,7 @@
+#pragma once
+
+namespace vitefa {
+
+constexpr const char* kVersion = "@PROJECT_VERSION@";
+
+}  // namespace vitefa

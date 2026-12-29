@@ -1,0 +1,31 @@
+[Unit]
+Description=vitefa server
+Documentation=man:vitefa(1) man:vitefa.conf(5)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=notify
+ExecStart=@bindir@/vitefa server --config @sysconfdir@/vitefa/server.conf
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+User=vitefa
+Group=vitefa
+StateDirectory=vitefa
+StateDirectoryMode=0750
+LogsDirectory=vitefa
+UMask=0027
+LimitNOFILE=65536
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

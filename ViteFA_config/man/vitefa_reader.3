@@ -1,0 +1,79 @@
+.TH VITEFA_READER 3 "2026-12-29" "vitefa 1.0.0" "Library Functions"
+.SH NAME
+vitefa_reader \- read settings from the shared memory of a vitefa agent
+.SH SYNOPSIS
+.nf
+.B #include <vitefa/reader.h>
+.PP
+.B vitefa_result vitefa_open(const char *environment, vitefa_reader **reader);
+.B vitefa_result vitefa_open_file(const char *path, vitefa_reader **reader);
+.B void vitefa_close(vitefa_reader *reader);
+.PP
+.B vitefa_result vitefa_get(vitefa_reader *reader, const char *name,
+.B "                         char *buffer, size_t size, vitefa_value *value);"
+.B vitefa_result vitefa_get_int(vitefa_reader *reader, const char *name,
+.B "                             int64_t fallback, int64_t *target);"
+.B vitefa_result vitefa_get_double(vitefa_reader *reader, const char *name,
+.B "                                double fallback, double *target);"
+.B vitefa_result vitefa_get_bool(vitefa_reader *reader, const char *name,
+.B "                              int fallback, int *target);"
+.PP
+.B vitefa_result vitefa_snapshot_take(vitefa_reader *reader, vitefa_snapshot **snapshot);
+.B void vitefa_snapshot_release(vitefa_snapshot *snapshot);
+.B uint64_t vitefa_snapshot_revision(const vitefa_snapshot *snapshot);
+.B size_t vitefa_snapshot_count(const vitefa_snapshot *snapshot);
+.B vitefa_result vitefa_snapshot_get(const vitefa_snapshot *snapshot, const char *name,
+.B "                                  vitefa_value *value);"
+.B vitefa_result vitefa_snapshot_at(const vitefa_snapshot *snapshot, size_t index,
+.B "                                 const char **name, vitefa_value *value);"
+.PP
+.B int vitefa_changed_since(vitefa_reader *reader, uint64_t revision);
+.B vitefa_result vitefa_wait(vitefa_reader *reader, uint64_t revision, int milliseconds);
+.B vitefa_result vitefa_get_state(vitefa_reader *reader, vitefa_state *state);
+.PP
+.B const char *vitefa_result_text(vitefa_result result);
+.B const char *vitefa_last_error(void);
+.fi
+.PP
+Link with
+.IR \-lvitefa_reader .
+The header
+.I <vitefa/reader.hpp>
+has C++ classes with the same functions.
+.SH DESCRIPTION
+.B vitefa_open
+opens the shared memory file of an environment in its usual place,
+.B vitefa_open_file
+any file. The reader follows the agent from then on, also after the agent was started again.
+.PP
+.B vitefa_get
+copies the newest value of a setting and a zero byte into the buffer. If the buffer is too small, the result is
+.B VITEFA_NO_FIT
+and
+.I value->length
+tells the length that is needed, without the zero byte. The typed functions convert the text; if that is not possible or
+if there is no such setting, the target gets the fallback and the result tells why.
+.PP
+A snapshot shows one revision until it is released. Its texts stay valid as long, also after
+.BR vitefa_close .
+.PP
+.B vitefa_changed_since
+returns 1 if the newest revision is not the given one.
+.B vitefa_wait
+sleeps until this is the case or the time is over; a negative time waits without limit.
+.PP
+No function waits for the agent or writes to the shared memory. Several threads can use one reader; only closing and
+releasing must not happen while another thread uses the same object.
+.SH RETURN VALUE
+.BR VITEFA_OK ;
+.B VITEFA_NOT_FOUND
+if there is no such setting;
+.B VITEFA_UNREADABLE
+if the file is missing, damaged or not from an agent;
+.B VITEFA_NO_FIT
+if the text is not a number or boolean, or the buffer is too small;
+.BR VITEFA_TIMEOUT ", " VITEFA_INVALID " (wrong argument) and " VITEFA_NO_MEMORY .
+.B vitefa_last_error
+describes the last failure in the calling thread.
+.SH SEE ALSO
+.BR vitefa (1)

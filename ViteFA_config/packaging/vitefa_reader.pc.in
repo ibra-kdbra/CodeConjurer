@@ -1,0 +1,9 @@
+prefix=@prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: vitefa_reader
+Description: Reads settings from the shared memory of a vitefa agent
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lvitefa_reader
+Cflags: -I${includedir}

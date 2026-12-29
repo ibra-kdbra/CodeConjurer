@@ -1,0 +1,108 @@
+.TH VITEFA.CONF 5 "2026-12-29" "vitefa 1.0.0" "File Formats"
+.SH NAME
+vitefa.conf \- configuration of vitefa server, agent and client
+.SH DESCRIPTION
+A text file in UTF-8 with lines
+.IB name " = " value
+in the sections
+.BR [server] ", " [agent] " and " [client] .
+A
+.B #
+at the start of a line or after a space starts a comment. Relative paths start at the directory of the file. Sizes are
+written like 512K, 64M or 1G, times like 500ms, 30s or 5m. Unknown names, duplicates and invalid values are errors;
+.B vitefa check\-config
+reports all of them.
+.SH SERVER
+.TP
+.BR role " (primary)"
+.B primary
+or
+.BR follower .
+.TP
+.B primary
+Address of the primary. Required for a follower.
+.TP
+.B key_file
+Key with the role follower. Required for a follower.
+.TP
+.BR store " (required)"
+Directory of the store.
+.TP
+.BR listen " (127.0.0.1:20000, [::1]:20000)"
+Address to listen on; can be repeated. Port 0 takes a free port and prints it.
+.TP
+.BR max_connections " (10000)"
+More connections of administrators, agents and followers are refused. Who has proved no key yet does not count.
+.TP
+.BR max_environment_size " (64M)"
+Limit for names and values of one environment. A change that would exceed it is refused.
+.TP
+.BR history " (1000)"
+Changes that are kept for each environment.
+.TP
+.BR heartbeat " (15s)"
+Time between two signs of life. A connection that is silent three times as long is closed.
+.TP
+.BR log_level " (info)"
+.BR error ", " warning ", " info " or " debug .
+.TP
+.BR log_file " (standard error)"
+File for messages.
+.SH AGENT
+.TP
+.BR server " (required)"
+Address of a server; can be repeated. Without a port it is 20000.
+.TP
+.BR environment " (required)"
+Environment of this machine.
+.TP
+.BR key_file " (required)"
+Key with the role agent.
+.TP
+.BR name " (name of the machine)"
+Name in
+.BR "vitefa agents" .
+.TP
+.BR shm_file " (/dev/shm/vitefa\-ENV)"
+Shared memory file.
+.TP
+.BR shm_size " (no limit)"
+Limit for names and values. If a state needs more, the last one that fits stays.
+.TP
+.BR shm_mode " (0640), " shm_group " (group of the agent)"
+Mode and group of the shared memory file.
+.TP
+.BR cache_file " (/var/lib/vitefa/ENV.cache)"
+Last known state, for a start without a server.
+.TP
+.B on_change
+Program to start after a change, without a shell. It gets the names of the changed settings on standard input, one in a
+line, and the variables
+.BR VITEFA_ENVIRONMENT " and " VITEFA_REVISION .
+Only one runs at a time.
+.TP
+.BR on_change_timeout " (30s)"
+The program gets SIGTERM after this time, and SIGKILL two seconds later.
+.TP
+.BR takeover_delay " (60s)"
+If all servers that answer have had an older state than the agent for so long, the agent takes it over.
+.TP
+.BR log_level " (info), " log_file " (standard error)"
+As for the server.
+.SH CLIENT
+.TP
+.BR server " (127.0.0.1:20000)"
+Server for the commands; can be repeated.
+.TP
+.B key_file
+Key with the role admin or reader.
+.SH EXAMPLE
+.nf
+[agent]
+server = config-1.example.org
+server = config-2.example.org
+environment = shop
+key_file = /etc/vitefa/agent.key
+.fi
+.SH SEE ALSO
+.BR vitefa (1)

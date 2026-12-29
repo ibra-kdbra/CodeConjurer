@@ -1,0 +1,2 @@
+# The user of both services. Programs that read the shared memory need the group, or shm_group in agent.conf.
+u vitefa - "vitefa configuration centre" /var/lib/vitefa

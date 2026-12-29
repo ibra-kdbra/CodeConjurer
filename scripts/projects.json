@@ -450,6 +450,19 @@
       ]
     },
     {
+      "dir": "ViteFA_config",
+      "title": "ViteFA config",
+      "category": "tools",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Configuration service that brings settings to shared memory on many machines, encrypted and crash-safe.",
+      "tech": "C++17, OpenSSL",
+      "apt": [
+        "libssl-dev",
+        "libgtest-dev"
+      ]
+    },
+    {
       "dir": "WordProc",
       "title": "WordProc",
       "category": "tools",
