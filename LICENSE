@@ -29,9 +29,10 @@ Scope. "The Software" above means:
     GenXPassword/, Hangman/, introspective/, JS-compiler/, JsonConverter/,
     Kalman-Filtering-Simulation/, KeyToValue/, Matrix_ScreenSaver/, Mojan/,
     NaiveCircuitSimulator/, ofxAsync/, PFAD/, Pipes_ScreenSaver/, POng/,
-    Regular_Expression_Convertors/, SFML_Multithread_verlet/,
-    staticpagegen/, SystemMonitor/, Template_Language_Generator/,
-    Terminal_File_Manager/, Thread_Pool/ and Tokenizer_tok/
+    Random_Utility_tools/, Regular_Expression_Convertors/,
+    SFML_Multithread_verlet/, staticpagegen/, SystemMonitor/,
+    Template_Language_Generator/, Terminal_File_Manager/, Thread_Pool/ and
+    Tokenizer_tok/
 
 This repository also contains projects by other authors. Every other directory
 is covered only by the license file it contains, if any. Bundled libraries,

@@ -338,6 +338,26 @@
       ]
     },
     {
+      "dir": "Random_Utility_tools",
+      "title": "Random Utility tools",
+      "category": "tools",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Converters for FM instruments of old sound cards and for MIDI patch lists that report everything the target cannot hold.",
+      "tech": "C++17",
+      "programs": [
+        "bnk2mml",
+        "bnk2opl",
+        "bnk2sbi",
+        "ibk2mml",
+        "ibk2opl",
+        "ibk2sbi",
+        "csvtowjini",
+        "opndumper",
+        "fmdemo"
+      ]
+    },
+    {
       "dir": "staticpagegen",
       "title": "Static page generator",
       "category": "tools",
