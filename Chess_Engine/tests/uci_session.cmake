@@ -41,3 +41,13 @@ foreach (command "bench 0" "bench x" "junk")
     message(FATAL_ERROR "chess_uci ${command}: exit code ${result}\n${output}")
   endif()
 endforeach()
+
+# On a full disk the answer is lost, and that isn't a success
+if (EXISTS /dev/full)
+  foreach (arguments "bench;3" "--help")
+    execute_process(COMMAND ${PROGRAM} ${arguments} OUTPUT_FILE /dev/full ERROR_VARIABLE message RESULT_VARIABLE result)
+    if (NOT result EQUAL 1 OR NOT message MATCHES "cannot write the answer")
+      message(FATAL_ERROR "chess_uci ${arguments} on a full disk\nexit code: ${result}\n${message}")
+    endif()
+  endforeach()
+endif()

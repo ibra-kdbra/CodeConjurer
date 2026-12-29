@@ -31,3 +31,13 @@ check(1 "Unexpected argument '.\\[2J'" 3 std "${escape}[2J")
 if (output MATCHES "${escape}")
   message(FATAL_ERROR "the output contains an escape character:\n${output}")
 endif()
+
+# On a full disk the result is lost, and that isn't a success
+if (EXISTS /dev/full)
+  foreach (arguments "2" "--divide;2" "--help")
+    execute_process(COMMAND ${PROGRAM} ${arguments} OUTPUT_FILE /dev/full ERROR_VARIABLE message RESULT_VARIABLE result)
+    if (NOT result EQUAL 1 OR NOT message MATCHES "Cannot write the result")
+      message(FATAL_ERROR "chess_perft ${arguments} on a full disk\nexit code: ${result}\n${message}")
+    endif()
+  endforeach()
+endif()

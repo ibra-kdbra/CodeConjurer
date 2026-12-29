@@ -68,6 +68,14 @@ static void timed_perft(Chess::Position& pos, int depth, bool divide) {
    std::cout << std::endl;
 }
 
+// A result that couldn't be written, for example on a full disk, isn't a success.
+static int finish() {
+   std::cout.flush();
+   if (std::cout) return 0;
+   std::cerr << "Cannot write the result\n";
+   return 1;
+}
+
 static Chess::Position load(const string& fen) {
    return fen == "std" ? Chess::Position{} : Chess::Position{ fen };
 }
@@ -86,7 +94,7 @@ static int interactive(bool divide) {
       else if (*depth == -1) break;
       else if (is_valid_depth(*depth)) timed_perft(pos, *depth, divide);
    }
-   return 0;
+   return finish();
 }
 
 int main(int argc, char** argv) {
@@ -97,7 +105,7 @@ int main(int argc, char** argv) {
       const string arg = argv[i];
       if (arg == "-h" || arg == "--help") {
          std::cout << usage;
-         return 0;
+         return finish();
       }
       const auto number = parse_depth(arg);
       if (arg == "-d" || arg == "--divide") divide = true;
@@ -118,10 +126,10 @@ int main(int argc, char** argv) {
       if (!is_valid_depth(*depth)) return 1;
       Chess::Position pos = load(fen.value_or("std"));
       timed_perft(pos, *depth, divide);
+      return finish();
    }
    catch (const Chess::FenError& e) {
       std::cerr << "Invalid fen string: " << e.what() << '\n';
       return 1;
    }
-   return 0;
 }

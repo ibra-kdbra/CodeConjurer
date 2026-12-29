@@ -4,6 +4,13 @@
 
 #include "uci.hpp"
 
+// The exit code of a single command: also an answer that couldn't be written, for example on a full disk, is an error.
+static int exit_code(bool errors) {
+   if (std::cout.flush()) return errors ? 1 : 0;
+   std::cerr << "chess_uci: cannot write the answer\n";
+   return 1;
+}
+
 static int run(int argc, char** argv) {
    std::ios::sync_with_stdio(false);
    // By default, reading from cin flushes cout. That would happen without any lock
@@ -25,13 +32,13 @@ static int run(int argc, char** argv) {
                 << "add this program as an engine in a chess interface to play against it.\n"
                 << "With arguments, execute a single command, for example: chess_uci bench 10\n\n";
       uci.execute("help");
-      return 0;
+      return exit_code(false);
    }
    std::string command = first;
    for (int i = 2; i < argc; ++i) command += std::string(" ") + argv[i];
    uci.execute(command);
    uci.finish();
-   return uci.had_errors() ? 1 : 0;
+   return exit_code(uci.had_errors());
 }
 
 int main(int argc, char** argv) {
