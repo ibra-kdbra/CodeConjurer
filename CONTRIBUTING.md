@@ -51,7 +51,7 @@ You need a compiler for C++17 (some projects need C++20), CMake 3.16 or newer an
 - Resources belong to objects (RAII); what is not changed is `const`.
 - Input from outside is checked, and a wrong one gets a message that says what is wrong and where.
 - No warnings with `-Wall -Wextra`, with GCC and Clang.
-- New code comes under the [MIT license](LICENSE), so contribute only what you have written yourself. The same is true for pictures, sounds and data. Libraries come from the system and are not copied into the repository.
+- Everything is under the [MIT license](LICENSE), so contribute only what you have written yourself. The same is true for pictures, sounds and data. Libraries come from the system and are not copied into the repository.
 
 ## Add a project
 

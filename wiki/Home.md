@@ -1,6 +1,6 @@
 # CodeConjurer
 
-A collection of C and C++ projects: engines, compilers, cryptography tools, simulations, games, libraries and learning material. The projects have tests and can be built with one command.
+A collection of C and C++ projects: engines, compilers, cryptography tools, simulations, games, libraries and learning material. Every project is written from scratch for this repository, has tests and can be built with one command.
 
 ```bash
 git clone https://github.com/ibra-kdbra/CodeConjurer.git
@@ -26,7 +26,7 @@ In the repository: [Code of Conduct](https://github.com/ibra-kdbra/CodeConjurer/
 
 | You want to | Look at |
 |---|---|
-| play | [Atari games](Project-Overview#atari-games), [Pong](Project-Overview#pong), [Hangman](Project-Overview#hangman), [Chess 3D](Project-Overview#chess-3d) |
+| play | [Marble Marcher](Project-Overview#marble-marcher), [Atari games](Project-Overview#atari-games), [Pong](Project-Overview#pong), [Hangman](Project-Overview#hangman), [Chess 3D](Project-Overview#chess-3d) |
 | use a tool every day | [GenXPassword](Project-Overview#genxpassword), [File Lock Socket](Project-Overview#file-lock-socket), [System monitor](Project-Overview#system-monitor), [Terminal File Manager](Project-Overview#terminal-file-manager) |
 | see how a language works inside | [JavaScript compiler](Project-Overview#javascript-compiler), [Regular Expression Convertors](Project-Overview#regular-expression-convertors), [Tokenizer Tok](Project-Overview#tokenizer-tok) |
 | learn C++ and algorithms | [Design-Patterns](Project-Overview#design-patterns), [Simple-Code](Project-Overview#simple-code), [Collatz](Project-Overview#collatz) |

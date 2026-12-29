@@ -132,7 +132,7 @@
 </details>
 
 ## Overview
-This repository collects C and C++ projects: engines, compilers, cryptography tools, simulations, games, libraries and learning material. The projects named in the [LICENSE](./LICENSE) file are written from scratch for this repository.
+This repository collects C and C++ projects: engines, compilers, cryptography tools, simulations, games, libraries and learning material. All of them are written from scratch for this repository, and they use only libraries that a system provides.
 
 It started as a playground. The goal now is that every project here can be built, trusted and used: one command builds and tests any of them, and [CI](./.github/workflows/ci.yml) does so for every change.
 
@@ -1204,7 +1204,7 @@ git checkout -b feature/your-feature-name
 
 ## License
 
-The tools, the documentation and the projects named in the [LICENSE](./LICENSE) file are under the MIT license.
+Everything in this repository is under the [MIT license](./LICENSE). The only exceptions are the texts of well-known licenses that the [project generator](./Template_Language_Generator) copies into new projects: they were written by others and are passed on unchanged.
 
 ## 🌟 Community
 
