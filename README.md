@@ -662,6 +662,30 @@ main()   shop.cpp:13
 
 #
 
+### [Pipes Screen Saver](./Pipes_ScreenSaver)
+
+`pipes`, a screen saver for the terminal: a pipe grows over the window in straight pieces and bends, and comes in again at the opposite side in another colour. It can repeat a picture exactly and write pictures as text.
+
+```console
+$ ./conjure run Pipes_ScreenSaver pipes --print 64x10 --seed 5 --pipes 3 --style round --cross join --frames 100
+    │     │ │         │        ╭┼──    ────────┼────┼─╮  ││  ││
+    │     ├─┤         │ ╭───┬─╮││              ╰─╮  │ ╰──┼┼──╯│
+    │     │ │         ├─╯   │ │││                │  │ ╭──┼╯   │
+    ╰─────┼─┼─────────┼─────┤ ├┼╯                ╰──┤ ╰──┼────┤
+          │ │         ├─────┼─┤│╭────╮              │    │    │
+          │ │         │     │  ││    │              │    │    │
+          │ │         │     │  ││    │            ╭─┼┬──┬╯    │
+          │ │         │     │  ││    ╰─────────╮  │ ││  ╰╮╭──╮│
+────╮     │ │         │     │  ││              │  ╰─┤│   ││  │├─
+    │     │ │         │     ╰──╯│              │    ├╯   ││  ││
+```
+
+<div align="right"> 
+<a href="#projects-titles"> 📚 </a>
+</div>
+
+#
+
 ### [Pong](./POng)
 
 The classic table tennis game, for one player against the computer or for two at one keyboard, with mouse, keys or controller. Where the ball meets the paddle decides where it goes.
