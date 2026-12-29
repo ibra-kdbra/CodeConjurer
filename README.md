@@ -194,13 +194,21 @@ right
 #
 
 ### [Beneficial C Programming](./Beneficial-C_programming)
-*Compile and execute C "scripts" in one go!*
 
- A shell script designed to streamline the process of compiling and executing C (and C++) scripts with unparalleled speed. This tool allows users to run C code directly from the command line or via shebang, making it as convenient as running shell scripts. With support for multiple files and customizable compiler options.
+`c` runs C and C++ files like scripts. It compiles the file and starts the program at once; the next time it takes the finished program from a cache, which costs about a millisecond. If a source, a header, a library, an option or the compiler has changed, it is compiled again.
 
-&emsp; **Preview:**  
+```console
+$ ./conjure run Beneficial-C_programming c Beneficial-C_programming/examples/greeting.cpp
+Good day from C++!
+```
 
-&emsp; <img alt="demo" width="400" src="./Beneficial-C_programming/demo.gif">
+With a special first line a source file becomes a command of its own, with its options if it needs any:
+
+```c
+#!/usr/bin/c circle.c -lm --
+```
+
+It works with GCC, Clang and TCC, with several files at once, and hands over input, output, signals and the exit status unchanged. Among the examples are a walking robot with a shadow and a mirror image, and tunes that are made from one short formula.
 
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
