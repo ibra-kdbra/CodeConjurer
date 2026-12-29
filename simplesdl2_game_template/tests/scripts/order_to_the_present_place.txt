@@ -1,0 +1,16 @@
+# A unit is sent to the place where it already stands.
+unit 500 500
+select 1
+go 500 500
+expect-state 1 resting
+step 1
+expect 1 500 500 0
+go 500 500
+go 500 500
+step 100
+expect 1 500 500 0
+# With the mouse as well: a right click on the unit itself.
+mouse down right 500 500
+mouse up right 500 500
+step 100
+expect 1 500 500 0

@@ -1,0 +1,24 @@
+# Eight units on an arc around the lower right corner, with one opening. Unit 10 is on its way into the opening when units
+# 9 and 10 are both sent into the corner.
+unit 645 975
+unit 650.013 917.696
+unit 664.901 862.133
+unit 692.135 805.037
+unit 805.037 692.135
+unit 862.133 664.901
+unit 917.696 650.013
+unit 975 645
+unit 300 300
+unit 640 640
+select 10
+go 900 900
+step 60
+select 9 10
+go 975 975
+rest 60
+expect-state 9 resting
+expect-state 10 resting
+expect 10 975 975 0
+# at (925, 975) or (975, 925)
+expect 9 950 950 35.36
+expect-no-overlap

@@ -1,0 +1,22 @@
+# A row of units along the lower edge, edge to edge, and orders to places at and below the edge.
+unit 100 975
+unit 200 975
+unit 250 975
+unit 300 975
+unit 350 975
+unit 350 925
+unit 400 975
+select 1
+go 500 1000
+rest 60
+expect 1 500 975 0
+go 250 5000
+rest 60
+expect-no-overlap
+expect 1 250 925
+go 999.9 999.9
+rest 60
+expect 1 975 975 0
+go -20 1200
+rest 60
+expect 1 25 975 0

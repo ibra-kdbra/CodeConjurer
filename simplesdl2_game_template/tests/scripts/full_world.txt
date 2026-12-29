@@ -1,0 +1,30 @@
+# options: --world 150x150
+# Nine units fill the world. There is no free place, and all stand exactly edge to edge.
+unit 25 25
+unit 75 25
+unit 125 25
+unit 25 75
+unit 75 75
+unit 125 75
+unit 25 125
+unit 75 125
+unit 125 125
+select 5
+go 0 0
+rest 10
+expect 5 75 75 0
+select 1 2 3 4 5 6 7 8 9
+go 75 75
+rest 10
+expect-no-overlap
+expect 5 75 75 0
+go 149 149
+rest 10
+expect-no-overlap
+# No room for another one.
+mouse move 500 500
+key N
+select 1 2 3 4 5 6 7 8 9
+key Delete
+unit 75 75
+expect 10 75 75 0

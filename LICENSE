@@ -31,9 +31,9 @@ Scope. "The Software" above means:
     KeyToValue/, Matrix_ScreenSaver/, Mojan/, NaiveCircuitSimulator/,
     ofxAsync/, PFAD/, Pipes_ScreenSaver/, POng/, Random_Utility_tools/,
     Regular_Expression_Convertors/, SFML_Multithread_verlet/, Simple-Code/,
-    staticpagegen/, SystemMonitor/, Template_Language_Generator/,
-    Terminal_File_Manager/, Thread_Pool/, Tokenizer_tok/ and
-    Trigonometric-Functions/
+    simplesdl2_game_template/, staticpagegen/, SystemMonitor/,
+    Template_Language_Generator/, Terminal_File_Manager/, Thread_Pool/,
+    Tokenizer_tok/ and Trigonometric-Functions/
 
 This repository also contains projects by other authors. Every other directory
 is covered only by the license file it contains, if any. Bundled libraries,

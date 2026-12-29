@@ -1,0 +1,11 @@
+# Two units cross at the moment when one of them arrives.
+unit 400 500
+unit 600 500
+select 1
+go 500 500
+step 10
+select 2
+go 300 500
+rest 30
+expect 1 500 500 0
+expect 2 300 500 0

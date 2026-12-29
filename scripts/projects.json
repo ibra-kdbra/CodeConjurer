@@ -125,6 +125,18 @@
       ]
     },
     {
+      "dir": "simplesdl2_game_template",
+      "title": "SimpleSDL2 Game Template",
+      "category": "engines",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "A base for real-time strategy games: selecting units, ways around walls, a map editor.",
+      "tech": "C++20, SDL2",
+      "apt": [
+        "libsdl2-dev"
+      ]
+    },
+    {
       "dir": "JS-compiler",
       "title": "JavaScript compiler",
       "category": "languages",

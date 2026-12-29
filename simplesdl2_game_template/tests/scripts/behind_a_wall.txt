@@ -1,0 +1,18 @@
+# Units are created with N, selected with an area and sent behind a wall with the mouse.
+wall 480 0 40 600
+mouse move 200 300
+key N
+key N
+key N
+key N
+mouse down left 60 100
+mouse move 400 450
+mouse up left 400 450
+mouse down right 800 300
+mouse up right 800 300
+rest 60
+expect-no-overlap
+expect 1 800 300 50.01
+expect 2 800 300 50.01
+expect 3 800 300 50.01
+expect 4 800 300 50.01

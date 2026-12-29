@@ -1,0 +1,26 @@
+# The first unit of a group has the place in the middle. After it has gone away, the place is free.
+unit 500 600
+unit 500 200
+unit 200 500
+select 1 2 3
+go 500 500
+rest 60
+expect 1 500 500 0
+select 1
+go 100 900
+rest 60
+unit 500 800
+select 4
+go 500 500
+rest 60
+expect 4 500 500 0
+# Also when it has not arrived yet.
+select 1
+go 900 900
+step 10
+go 100 100
+select 4
+go 900 900
+rest 60
+expect 4 900 900 0
+expect 1 100 100 0

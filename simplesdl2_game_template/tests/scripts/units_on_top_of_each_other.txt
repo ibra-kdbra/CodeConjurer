@@ -1,0 +1,26 @@
+# Ten new units at the same place, and a group that is sent to one place.
+mouse move 500 500
+key N
+key N
+key N
+key N
+key N
+key N
+key N
+key N
+key N
+key N
+expect-no-overlap
+expect 1 500 500 0
+expect 2 500 450 0
+key Ctrl+A
+go 200 200
+rest 60
+expect-no-overlap
+go 900 200
+step 20
+go 25 975
+step 100
+go 200 900
+rest 60
+expect-no-overlap

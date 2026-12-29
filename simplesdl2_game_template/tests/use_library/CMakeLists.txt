@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16...4.0)
+project(use_library LANGUAGES CXX)
+find_package(muster REQUIRED)
+add_executable(use_library main.cpp)
+target_link_libraries(use_library PRIVATE muster::muster)

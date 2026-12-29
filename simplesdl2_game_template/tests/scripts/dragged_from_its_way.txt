@@ -1,0 +1,17 @@
+# options: --drag-units
+# A moving unit is dragged with the mouse. When it is released it stays there and its order is forgotten.
+unit 100 500
+select 1
+go 900 500
+step 30
+expect 1 200 500
+expect-state 1 moving
+mouse down left 200 500
+mouse move 300 700
+expect-state 1 held
+step 10
+expect 1 300 700
+mouse up left 300 700
+expect-state 1 resting
+step 100
+expect 1 300 700
