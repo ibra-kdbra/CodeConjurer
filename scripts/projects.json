@@ -507,6 +507,24 @@
       "programs": [
         "pipes"
       ]
+    },
+    {
+      "dir": "Trigonometric-Functions",
+      "title": "Trigonometric-Functions",
+      "category": "graphics",
+      "status": "tested",
+      "build": "cmake",
+      "summary": "Graphs and exact values of sine, cosine, tangent and their inverse functions, in a window or as files.",
+      "tech": "C++17, OpenGL",
+      "apt_optional": [
+        "xvfb",
+        "libxml2-utils"
+      ],
+      "apt": [
+        "libglfw3-dev",
+        "libgl-dev",
+        "libpng-dev"
+      ]
     }
   ]
 }

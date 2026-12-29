@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Trigonometric Functions
+Comment=Graphs and values of sine, cosine, tangent and their inverse functions
+Exec=TrigonometricFunctions
+Icon=TrigonometricFunctions
+Terminal=false
+Categories=Education;Math;
+Keywords=sine;cosine;tangent;graph;
