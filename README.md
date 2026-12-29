@@ -739,13 +739,22 @@ The classic table tennis game, for one player against the computer or for two at
 
 ### [Random Utility Tools](./Random_Utility_tools)
 
-This subdirectory provides an overview of several converters used for instrument conversion between different formats such as BNK, IBK, and OPN. Each converter serves a specific purpose in processing sound patches and instrument banks.
+Converters for the instruments of the first sound cards, with FM synthesis from the time of AdLib and Sound Blaster. They turn `.BNK` and `.IBK` banks into text for the music languages VGMCK and SiON, into banks for OPL3 drivers or into `.SBI` files, and say what the target cannot hold:
 
-&emsp; **Implemented converters:**
-- OPN Dumper Converter
-- BNK Patch Converters
-- CSV Patch Set Converter
-- IBK to OPL
+```console
+$ ./conjure run Random_Utility_tools fmdemo bnk /tmp/demo.bnk
+$ ./conjure run Random_Utility_tools bnk2mml /tmp/demo.bnk --select flute --to sion-opl 2>&1
+bnk2mml: 1 instrument uses vibrato, which #OPL@ has no place for; it is lost (1 "FLUTE")
+#TITLE{Patches from demo.bnk};
+
+#OPL@0{0 2 // FLUTE
+  00 06 04 06 01 02 30 00 00 02 00
+  00 08 04 07 01 01 04 00 00 01 00
+};
+```
+
+Two more programs make patch lists for MIDI sequencers and read the instruments of an old PC-98 sound driver. `fmdemo` writes small examples, so everything can be tried without old files.
+
 <div align="right"> 
 <a href="#projects-titles"> 📚 </a>
 </div>
