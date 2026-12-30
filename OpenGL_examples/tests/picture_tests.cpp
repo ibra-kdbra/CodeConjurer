@@ -21,12 +21,26 @@ namespace {
 
 using glm::vec3;
 
-// Mean colour from 0 to 1 of a part of the picture. The limits are parts of width and height, y down.
+// The pixels of a part of the picture. The limits are parts of width and height, y down. A test that looks beside the
+// picture is wrong and fails.
+struct Part {
+  int left, top, right, bottom;
+  Part(const kit::Image& image, float l, float t, float r, float b)
+      : left(int(std::floor(l * float(image.width)))), top(int(std::floor(t * float(image.height)))),
+        right(int(std::ceil(r * float(image.width)))), bottom(int(std::ceil(b * float(image.height)))) {
+    if (left >= 0 && top >= 0 && right <= image.width && bottom <= image.height && left < right && top < bottom) return;
+    ADD_FAILURE() << "no part of the picture: " << l << ", " << t << " to " << r << ", " << b;
+    left = top = right = bottom = 0;
+  }
+};
+
+// Mean colour from 0 to 1 of a part of the picture.
 vec3 mean(const kit::Image& image, float left, float top, float right, float bottom) {
+  const Part part(image, left, top, right, bottom);
   vec3 sum(0);
   int count = 0;
-  for (int y = int(top * float(image.height)); y < int(std::ceil(bottom * float(image.height))); ++y)
-    for (int x = int(left * float(image.width)); x < int(std::ceil(right * float(image.width))); ++x) {
+  for (int y = part.top; y < part.bottom; ++y)
+    for (int x = part.left; x < part.right; ++x) {
       const uint8_t* p = image.at(x, y);
       sum += vec3(p[0], p[1], p[2]) / 255.0f;
       ++count;
@@ -47,10 +61,11 @@ float difference(const kit::Image& a, const kit::Image& b) {
 
 // Mean difference between neighbouring pixels: large for a picture with much detail.
 float detail(const kit::Image& image, float left, float top, float right, float bottom) {
+  const Part part(image, left, top, right, bottom);
   double sum = 0;
   int count = 0;
-  for (int y = int(top * float(image.height)); y < int(bottom * float(image.height)) - 1; ++y)
-    for (int x = int(left * float(image.width)); x < int(right * float(image.width)) - 1; ++x) {
+  for (int y = part.top; y < part.bottom - 1; ++y)
+    for (int x = part.left; x < part.right - 1; ++x) {
       sum += std::abs(image.at(x, y)[1] - image.at(x + 1, y)[1]) + std::abs(image.at(x, y)[1] - image.at(x, y + 1)[1]);
       count += 2;
     }
@@ -60,10 +75,11 @@ float detail(const kit::Image& image, float left, float top, float right, float 
 // Mean square of these differences. A blurred edge has the same sum of differences as a sharp one, but a
 // smaller sum of squares.
 float sharpness(const kit::Image& image, float left = 0, float top = 0, float right = 1, float bottom = 1) {
+  const Part part(image, left, top, right, bottom);
   double sum = 0;
   int count = 0;
-  for (int y = int(top * float(image.height)); y < int(bottom * float(image.height)) - 1; ++y)
-    for (int x = int(left * float(image.width)); x < int(right * float(image.width)) - 1; ++x, ++count) {
+  for (int y = part.top; y < part.bottom - 1; ++y)
+    for (int x = part.left; x < part.right - 1; ++x, ++count) {
       const int here = image.at(x, y)[1], a = here - image.at(x + 1, y)[1], b = here - image.at(x, y + 1)[1];
       sum += a * a + b * b;
     }
@@ -441,7 +457,7 @@ TEST_F(shadow_mapping, ShadowsWhereTheyBelong) {
 EXAMPLE(ambient_occlusion);
 TEST_F(ambient_occlusion, GapsAreDarkOpenSurfacesAreNot) {
   // Where the block at (4, 0, 4) meets the ground, and on the ground far from all blocks.
-  const Look look{{{6.2f, 7.4f, 8.6f}, {0, 0.6f, 0.4f}}};
+  const Look look{{{6.2f, 7.4f, 8.6f}, {4, 0, 3}}};
   const kit::Image alone = render("ambient_occlusion", look, {"--mode", "UO"});
   EXPECT_LT(light(look.colour(alone, {4, 0, 4.85f}, 0.004f)), 0.8f);
   EXPECT_GT(light(look.colour(alone, {8, 0, 0}, 0.004f)), 0.97f);
@@ -752,7 +768,7 @@ TEST_F(pbr_lighting, SevenBySevenMaterials) {
   for (int column = 0; column < 7; ++column) EXPECT_GT(ball(column, 0, image).second, 1.5f * ball(column, 6, image).second) << column;
   const vec3 gold = ball(6, 3, image).first;
   EXPECT_GT(gold.r, 1.4f * gold.b) << gold;
-  const vec3 ground = look.colour(image, {0, 0, 2.5f}, 0.01f);
+  const vec3 ground = look.colour(image, {0, 0, 1.8f}, 0.01f);
   EXPECT_GT(light(ground), 0.2f) << ground;
 }
 
