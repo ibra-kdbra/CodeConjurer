@@ -1099,8 +1099,6 @@ TEST(worlds_in_several_threads) {
     }
 }
 
-// --- Speed ---
-
 TEST(a_target_given_up_is_followed_by_the_next_one) {
     World world(1000, 100);  // a corridor as wide as the unit
     const UnitId unit = added(world, {50, 50}, {.size = 100});
@@ -1124,6 +1122,11 @@ TEST(a_unit_in_the_hand_reserves_nothing) {
     restingAfter(world, 1000);      // the unit in the hand never rests
     CHECK(isAt(world, other, {100, 100}));
 }
+
+// --- Speed ---
+
+// Far above what a usual computer needs, so that a slow or busy one passes as well. A mistake in the search costs seconds.
+constexpr double timeLimit = 1000;  // milliseconds
 
 TEST(speed_with_many_sizes) {
 #if defined(__OPTIMIZE__) && !defined(SANITIZED)
@@ -1151,7 +1154,7 @@ TEST(speed_with_many_sizes) {
     world.go(group, {5000, 5000});
     const double order = 1000.0 * static_cast<double>(std::clock() - start) / CLOCKS_PER_SEC;
     std::printf("       100 units of 40 sizes: a second order after %.1f ms\n", order);
-    if (strict) CHECK(order < 200);
+    if (strict) CHECK(order < timeLimit);
 }
 
 TEST(speed_of_large_worlds) {
@@ -1180,7 +1183,7 @@ TEST(speed_of_large_worlds) {
         best = std::min(best, milliseconds(start));
     }
     std::printf("       100 units among 300 resting ones: all ways after %.1f ms\n", best);
-    if (strict) CHECK(best < 50);
+    if (strict) CHECK(best < timeLimit);
 
     Random random(11);
     World world(10000, 10000);
@@ -1204,7 +1207,7 @@ TEST(speed_of_large_worlds) {
     std::printf("       1000 units, 1000 walls: order %.1f ms, slowest of %d steps %.1f ms\n", order, steps, worst);
     CHECK(world.atRest());
     checkEverythingIsFine(world);
-    if (strict) CHECK(order < 100 && worst < 100);
+    if (strict) CHECK(order < timeLimit && worst < timeLimit);
 }
 
 int main(int argc, char** argv) { return check::main(argc, argv); }

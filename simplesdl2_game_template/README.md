@@ -106,10 +106,10 @@ unit with a size becomes a point when all obstacles grow by half of that size.
 
 2000 units, 2000 walls, worlds from 100x100 to 20000x20000, units with an edge from 8 to 200 and a speed from 1 to 5000 pixels
 per second. Coordinates of walls must lie inside the world. Long calculations are spread over several steps: with 1000 units
-and 1000 walls in a world of 10000x10000, the test for the speed allows no order and no step to take more than 100
-milliseconds. That holds for a few sizes of units. Every size has a graph of its own, up to 48 sizes are kept: with 1000
-units of 40 different sizes an order for 100 of them can take over 100 milliseconds, with many more than 48 sizes about a
-second.
+and 1000 walls in a world of 10000x10000, an order for all units took about 50 milliseconds and the slowest step 25 on an Intel
+Xeon at 2.10 GHz. The test for the speed prints these times and only fails above one second. They hold for a few sizes of
+units. Every size has a graph of its own, up to 48 sizes are kept: with 1000 units of 40 different sizes an order for 100 of
+them can take over 100 milliseconds, with many more than 48 sizes about a second.
 
 ## Maps
 
