@@ -245,22 +245,21 @@ checksums. `--discs`, `--threads`, `--seconds`, `--warm-up` and `--csv` change w
 $ verlet-bench --seconds 2
 processors: 4
     discs  threads   steps  median ms    lowest   highest  million/s*  speed-up  checksum
-     2000        1     960      0.313     0.253     0.738         6.38      1.00  fdee1575cfccef72
-     2000        2     960      0.207     0.187     0.539         9.67      1.52  fdee1575cfccef72
-     2000        4     960      0.196     0.182     0.446        10.22      1.60  fdee1575cfccef72
-    10000        1     960      1.962     1.167    11.717         5.10      1.00  bd23ce7e6535f79e
-    10000        2     960      2.314     1.081     8.289         4.32      0.85  bd23ce7e6535f79e
-    10000        4     960      1.961     1.003     7.398         5.10      1.00  bd23ce7e6535f79e
-    40000        1     960     17.942     5.657    62.979         2.23      1.00  cd7bde206c38b04a
-    40000        2     960     16.206     4.869    43.439         2.47      1.11  cd7bde206c38b04a
-    40000        4     960     29.588     7.223    85.116         1.35      0.61  cd7bde206c38b04a
+     2000        1     960      0.393     0.322     0.923         5.09      1.00  fdee1575cfccef72
+     2000        2     960      0.256     0.207     0.514         7.81      1.54  fdee1575cfccef72
+     2000        4     960      0.207     0.181     0.410         9.68      1.90  fdee1575cfccef72
+    10000        1     960      2.482     1.713     9.823         4.03      1.00  bd23ce7e6535f79e
+    10000        2     960      1.464     1.065     5.775         6.83      1.70  bd23ce7e6535f79e
+    10000        4     960      0.854     0.632     3.392        11.71      2.90  bd23ce7e6535f79e
+    40000        1     960     16.986     7.354    40.605         2.35      1.00  cd7bde206c38b04a
+    40000        2     960      9.360     4.332    21.855         4.27      1.81  cd7bde206c38b04a
+    40000        4     960      4.957     2.337    11.190         8.07      3.43  cd7bde206c38b04a
 * discs moved by one step per second, in millions
 ```
 
-This was a virtual machine with 4 processors (Intel Xeon, 2.1 GHz), GCC 13.3, build type `Release`. **Other programs kept
-it busy**: the load average was 5.9 at the start and 8.5 at the end. The threads often had to wait for a processor, so the
-medians are far above the lowest times, and the speed-up says next to nothing about a free machine. The column `lowest`
-comes closest to one.
+This was a virtual machine with 4 processors (Intel Xeon, 2.1 GHz), GCC 13.3, build type `Release`, with nothing else
+running. More threads help more the more discs there are, because the threads have to wait for each other several times in
+every step.
 
 ## Tests
 

@@ -368,29 +368,34 @@ Scans are compared between different numbers of threads and different divisions 
 
 ## Speed
 
-`hailstone-bench [THREADS]` measures. The machine is a shared virtual one (Intel Xeon, 2.1 GHz) on which other programs
-were running, so single figures vary by a factor of about two. With one thread:
+`hailstone-bench [THREADS]` measures. This is a virtual machine (Intel Xeon, 2.1 GHz) on which nothing else was running:
 
 ```text
-$ hailstone-bench 1
+$ hailstone-bench 4
 compiler    GCC 13.3.0
 build type  Release
 processors  4
-threads     up to 1
+threads     up to 4
 best of three runs each
 
-scan 1 .. 10^7         1 thread     0.1269 s      78.8 million starts/s
-scan 10^12 .. + 10^7   1 thread     0.3881 s      25.8 million starts/s
-scan 2^70 .. + 10^6    1 thread     0.1129 s       8.9 million starts/s
+scan 1 .. 10^7         1 thread     0.1514 s      66.1 million starts/s
+scan 1 .. 10^7         2 threads    0.0927 s     107.9 million starts/s
+scan 1 .. 10^7         4 threads    0.0621 s     161.0 million starts/s
+scan 10^12 .. + 10^7   1 thread     0.4468 s      22.4 million starts/s
+scan 10^12 .. + 10^7   2 threads    0.2462 s      40.6 million starts/s
+scan 10^12 .. + 10^7   4 threads    0.1385 s      72.2 million starts/s
+scan 2^70 .. + 10^6    1 thread     0.1174 s       8.5 million starts/s
+scan 2^70 .. + 10^6    2 threads    0.0634 s      15.8 million starts/s
+scan 2^70 .. + 10^6    4 threads    0.0352 s      28.4 million starts/s
 
-  1000 digits, 22752 steps: summarize 0.0001 s (251.1 million steps/s), Walker 0.0023 s (9.7)
- 10000 digits, 240522 steps: summarize 0.0020 s (118.4 million steps/s), Walker 0.1786 s (1.3)
+  1000 digits, 22752 steps: summarize 0.0001 s (213.6 million steps/s), Walker 0.0024 s (9.4)
+ 10000 digits, 240522 steps: summarize 0.0022 s (107.0 million steps/s), Walker 0.2007 s (1.2)
 
-100000 digits: to decimal 0.0849 s, from decimal 0.0101 s
+100000 digits: to decimal 0.0997 s, from decimal 0.0114 s
 ```
 
-`summarize` is the function behind `info`, `Walker` the one behind `seq`. How much several threads gain could not be
-measured on this machine, because all its processors were busy. A sequence with a start of 2000 digits, which has 48639
+`summarize` is the function behind `info`, `Walker` the one behind `seq`. Four threads scan about
+three times as fast as one. A sequence with a start of 2000 digits, which has 48639
 steps and makes 48 MB of text, takes 0.03 to 0.06 seconds of processor time:
 
 ```sh

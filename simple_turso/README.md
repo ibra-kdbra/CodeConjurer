@@ -162,21 +162,20 @@ A ray counts both sides of a triangle: from inside a closed body it hits the far
 
 ## Measured
 
-Intel Xeon at 2.10 GHz (virtual machine, 4 processors), no graphics card, Mesa 25.2.8 llvmpipe, GCC 13.3, Release. The machine was
-shared and busy (load 8 to 12), so these are rough figures.
+Intel Xeon at 2.10 GHz (virtual machine, 4 processors), no graphics card, Mesa 25.2.8 llvmpipe, GCC 13.3, Release. Nothing else was
+running on the machine. The pictures are drawn by the processor; a graphics card was not tried.
 
 | `lanthorn bench`, 640x360, 30 frames | median per frame |
 |---|---|
-| `rooms` | 144 ms, of which collecting 13 ms and the picture 128 ms |
-| `crowd` | 304 ms, of which shadow maps 127 ms and the picture 160 ms |
+| `rooms` | 76 ms, of which collecting 7 ms and the picture 67 ms |
+| `crowd` | 85 ms, of which shadow maps 44 ms and the picture 39 ms |
 
 | `lanthorn bench --core`, median per frame | 1 thread | 2 threads | 4 threads |
 |---|---|---|---|
-| `boxes`, 63001 turning boxes | 20 ms | 20 ms | 20 ms |
-| `crowd`, 500 figures | 1.5 ms | 1.4 ms | 1.5 ms |
+| `boxes`, 63001 turning boxes | 19.9 ms | 13.7 ms | 11.1 ms |
+| `crowd`, 500 figures | 1.4 ms | 1.0 ms | 0.8 ms |
 
-On this busy machine, where four threads got little more than the time of one processor, more threads did not help, and `boxes`
-did not reach 16 ms per frame.
+More threads speed up the movement. Finding the visible objects of `boxes` takes 3 ms with any number of them.
 
 ## Limits
 
