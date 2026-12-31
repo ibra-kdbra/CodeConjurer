@@ -927,9 +927,10 @@ static char *__goto_next_val(const char *_Nonnull p)
 		}
 		if (quote == 2) {
 			if (strchr(&p[i], ',') == NULL) {
-				return &p[i];
+				return NULL;
 			}
 			ret = strchr(&p[i], ',') + 1;
+			break;
 		}
 	}
 	return ret;
