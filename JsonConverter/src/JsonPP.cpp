@@ -3,17 +3,30 @@
 #include <iostream>
 #include <sstream>
 #include <list>
+#include <charconv>
+#include <stdexcept>
 
 using namespace std;
 
 namespace ccd {
 namespace Json {
 
+namespace {
+double parseDecimal(const std::string& text)
+{
+	double value{};
+	const auto end = text.data() + text.size();
+	const auto result = std::from_chars(text.data(), end, value);
+	if (result.ec == std::errc::result_out_of_range)
+		throw std::out_of_range("stod");
+	if (result.ec != std::errc{} || result.ptr != end)
+		throw std::invalid_argument("stod");
+	return value;
+}
+}
+
 Value arrayFromString(const std::string& jsonString)
 {
-	// make shure that decimal delimiter is a dot '.'
-	std::setlocale(LC_NUMERIC, "C");
-
 	auto arrayValues = std::list<Value>{};
 
 	// check the borders
@@ -112,7 +125,7 @@ Value arrayFromString(const std::string& jsonString)
 					offset++;
 				}
 				//save the found double
-				auto value = stod(jsonString.substr(tempPos, offset - tempPos));
+				auto value = parseDecimal(jsonString.substr(tempPos, offset - tempPos));
 				// add the found data to the object struct map
 				arrayValues.emplace_back(value);
 			}
@@ -214,8 +227,6 @@ Value arrayFromString(const std::string& jsonString)
 
 Value objectFromString(const std::string& jsonString)
 {
-	// make shure that decimal delimiter is a dot '.'
-	std::setlocale(LC_NUMERIC, "C");
 	// prepare new struct
 	auto newJsonObject = Object();
 
@@ -359,7 +370,7 @@ Value objectFromString(const std::string& jsonString)
 					offset++;
 				}
 				//save the found double
-				auto value = stod(jsonString.substr(tempPos, offset - tempPos));
+				auto value = parseDecimal(jsonString.substr(tempPos, offset - tempPos));
 				// add the found data to the object struct map
 				newJsonObject.insert(make_pair(move(dataName), move(value)));
 			}
